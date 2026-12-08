@@ -1,0 +1,2413 @@
+{
+  "date": "2026-12-08",
+  "source": "https://github.com/trending?since=daily",
+  "repository_count": 21,
+  "repositories": [
+    {
+      "rank": 1,
+      "full_name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "language": "TypeScript",
+      "stars": 61984,
+      "forks": 5244,
+      "stars_today": 400,
+      "topics": [
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging",
+        "devtools",
+        "mcp",
+        "mcp-server",
+        "puppeteer"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2025-09-11T10:39:55Z",
+      "updated_at": "2026-12-08T11:51:02Z",
+      "open_issues": 79,
+      "default_branch": "main",
+      "readme_excerpt": "# Chrome DevTools for agents [![npm chrome-devtools-mcp package](https://img.shields.io/npm/v/chrome-devtools-mcp.svg)](https://npmjs.org/package/chrome-devtools-mcp) Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a [CLI][cli]. Both give your AI coding assistant access to the full power of Chrome DevTools for reliable automation, in-depth debugging, and performance analysis. [Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles] ## Key features - **Get performance insights**: Uses [Chrome DevTools](https://github.com/ChromeDevTools/devtools-frontend) to record traces and extract actionable performance insights. - **Advanced browser debugging**: Analyze network requests, take screenshots and check browser console messages (with source-mapped stack traces). - **Reliable automation**. Uses [puppeteer](https://github.com/puppeteer/puppeteer) to automate actions in Chrome and automatically wait for action results. ## Disclaimers `chrome-devtools-mcp` exposes content of the browser instance to the MCP clients allowing them to inspect, debug, and modify any data in the browser or DevTools. Avoid sharing sensitive or personal information that you don't want to share with MCP clients. `chrome-devtools-mcp` officially supports Google Chrome and [Chrome for Testing](https://developer.chrome.com/blog/chrome-for-testing/) only. Other Chromium-based browsers may work, but this is not guaranteed, and you may encounter unexpected behavior. Use at your own discretion. We are committed to providing fixes and support for the latest version of [Extended Stable Chrome](https://chromiumdash.appspot.com/schedule). Performance tools may send trace URLs to the Google CrUX API to fetch real-user experience data. This helps provide a holistic performance picture by presenting field data alongside lab data. This data is collected by the [Chrome User Experience Report (CrUX)](https://developer.chrome.com/docs/crux). To disable this, run with the `--no-performance-crux` flag. ## **Usage statistics** Google collects usage statistics (such as tool invocation success rates, latency, and environment information) to improve the reliability and performance of Chrome DevTools MCP. Data collection is **enabled by default**. You can opt-out by passing the `--no-usage-statistics` flag when starting the server: ```json \"args\": [\"-y\", \"chrome-devtools-mcp@latest\", \"--no-usage-statistics\"] ``` Google handles this data in accordance with the [Google Privacy Policy](https://policies.google.com/privacy). Google's collection of usage statistics for Chrome DevTools MCP is independent from the Chrome browser's usage statistics. Opting out of Chrome metrics does not automatically opt you out of this tool, and vice-versa. Collection is disabled if `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` or `CI` env variables are set. ## Update checks By default, the server periodically checks the npm registry for updates and logs a notification when a newer version is available. You can disable these update checks by setting the `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` environment variable. ## Requirements - [Node.js](https://nodejs.org/) [LTS](https://github.com/nodejs/Release#release-schedule) version. - [Chrome](https://www.google.com/chrome/) current stable version or newer. - [npm](https://www.npmjs.com/) ## Getting started Add the following config to your MCP client: ```json { \"mcpServers\": { \"chrome-devtools\": { \"command\": \"npx\", \"args\": [\"-y\", \"chrome-devtools-mcp@latest\"] } } } ``` > [!NOTE] > Using `chrome-devtools-mcp@latest` ensures that your MCP client will always use the latest version of the Chrome DevTools MCP server. ### MCP Client configuration For setup ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 7,
+      "rank_change": 6,
+      "streak_days": 4
+    },
+    {
+      "rank": 2,
+      "full_name": "helm/helm",
+      "url": "https://github.com/helm/helm",
+      "description": "The Kubernetes Package Manager",
+      "language": "Go",
+      "stars": 30648,
+      "forks": 7971,
+      "stars_today": 17,
+      "topics": [
+        "chart",
+        "charts",
+        "cncf",
+        "helm",
+        "kubernetes"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2015-10-06T01:07:32Z",
+      "updated_at": "2026-12-08T11:50:31Z",
+      "open_issues": 537,
+      "default_branch": "main",
+      "readme_excerpt": "# Helm [![Build Status](https://github.com/helm/helm/workflows/release/badge.svg)](https://github.com/helm/helm/actions?workflow=release) [![Go Report Card](https://goreportcard.com/badge/helm.sh/helm/v4)](https://goreportcard.com/report/helm.sh/helm/v4) [![GoDoc](https://img.shields.io/static/v1?label=godoc&message=reference&color=blue)](https://pkg.go.dev/helm.sh/helm/v4) [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/3131/badge)](https://bestpractices.coreinfrastructure.org/projects/3131) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/helm/helm/badge)](https://scorecard.dev/viewer/?uri=github.com/helm/helm) [![LFX Health Score](https://insights.linuxfoundation.org/api/badge/health-score?project=helm)](https://insights.linuxfoundation.org/project/helm) Helm is a tool for managing Charts. Charts are packages of pre-configured Kubernetes resources. Use Helm to: - Find and use [popular software packaged as Helm Charts](https://artifacthub.io/packages/search?kind=0) to run in Kubernetes - Share your own applications as Helm Charts - Create reproducible builds of your Kubernetes applications - Intelligently manage your Kubernetes manifest files - Manage releases of Helm packages ## Helm in a Handbasket Helm is a tool that streamlines installing and managing Kubernetes applications. Think of it like apt/yum/homebrew for Kubernetes. - Helm renders your templates and communicates with the Kubernetes API - Helm runs on your laptop, CI/CD, or wherever you want it to run. - Charts are Helm packages that contain at least two things: - A description of the package (`Chart.yaml`) - One or more templates, which contain Kubernetes manifest files - Charts can be stored on disk, or fetched from remote chart repositories (like Debian or RedHat packages) ## Helm Development and Stable Versions Helm v4 is the current stable release, developed on the `main` branch. Helm v3 is in support mode on the `dev-v3` branch: bug fixes until July 8th 2026, security fixes until November 11th 2026. ## Install Binary downloads of the Helm client can be found on [the Releases page](https://github.com/helm/helm/releases/latest). Unpack the `helm` binary and add it to your PATH and you are good to go! If you want to use a package manager: - [Homebrew](https://brew.sh/) users can use `brew install helm`. - [Chocolatey](https://chocolatey.org/) users can use `choco install kubernetes-helm`. - [Winget](https://learn.microsoft.com/en-us/windows/package-manager/) users can use `winget install Helm.Helm`. - [Scoop](https://scoop.sh/) users can use `scoop install helm`. - [Snapcraft](https://snapcraft.io/) users can use `snap install helm --classic`. - [Flox](https://flox.dev) users can use `flox install kubernetes-helm`. - [Mise-en-place](https://mise.jdx.dev/) users can use `mise use -g helm@latest` To rapidly get Helm up and running, start with the [Quick Start Guide](https://helm.sh/docs/intro/quickstart/). See the [installation guide](https://helm.sh/docs/intro/install/) for more options, including installing pre-releases. ## Docs Get started with the [Quick Start guide](https://helm.sh/docs/intro/quickstart/) or plunge into the [complete documentation](https://helm.sh/docs). ## Roadmap The [Helm roadmap uses GitHub milestones](https://github.com/helm/helm/milestones) to track the progress of the project. Helm v4 development happens on the `main` branch. Helm v3 is in support mode on the `dev-v3` branch and receives only bug and security fixes. ## Community, discussion, contribution, and support You can reach the Helm community and developers via the following channels: - [Kubernetes Slack](https://kubernetes.slack.com): - [#helm-users](https://kubernetes.slack.com/messages/helm-users) - [#helm-dev](https://kubernetes.slack.com/messages/helm-dev) - [#charts](https://kubernetes.slack.com/messages/charts) - Mailing List: - [Helm Mailing List](https://lists.cncf.io/g/cncf-helm) - Developer Call: Thursdays at 9:30-10:0",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 3,
+      "full_name": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "language": "Python",
+      "stars": 9566,
+      "forks": 909,
+      "stars_today": 1704,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2026-07-18T14:11:04Z",
+      "updated_at": "2026-12-08T11:52:21Z",
+      "open_issues": 25,
+      "default_branch": "main",
+      "readme_excerpt": "# icm-architect An agent skill that designs any process, idea, or problem into an **ICM workspace** (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one. It follows the open [Agent Skills](https://agentskills.io) format, so it works in any agent that reads `SKILL.md` (Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, GitHub Copilot and others) and in any model you hand the folder to. ICM (Interpretable Context Methodology) replaces orchestration code with structure: numbered folders carry sequencing, hierarchy carries context scoping, plain markdown files carry state. One agent, reading the right files at the right moment, does the work of a multi-agent framework, and a person can open any folder and see what state the system is in. - Paper: [Interpretable Context Methodology: Folder Structure as Agent Architecture](https://arxiv.org/abs/2603.16021) (Van Clief & McDermott) - Community: [Clief Notes](https://www.skool.com/cliefnotes) ## What it does Two modes: - **Build**: extracts the structure already present in how you describe your work (the stages, the checks, what's stable vs. per-run), picks a form, and scaffolds the smallest workspace that carries it. - **Restructure**: audits an existing folder, classifies every file (catalog / contract / factory / product / dead), finds what points at each one, proposes a migration map for approval, then migrates and validates. Every ICM is built from three primitives: a **sequence** (numbered steps, each one's output the next one's input), a **shelf** (a folder of same-shaped files), and a **catalog** (a small file that points down). The forms are recipes over them: **Pipeline**, **Record library**, **Knowledge bundle** (including one built from transcripts and research, with every quote checked against its source), **Context map**, and **System map**. They nest. Every step ends at a **check** (a person, a script, or a small model) so a wrong turn is caught before the next step amplifies it. Every result is validated with the **walk test**: an agent with no memory must orient, act, and report status from the files alone. The workspaces it builds are plain folders and markdown with `AGENTS.md` as the entry file, the name most agents read by default; tools that look for another name get a one-line pointer to it. Nothing in a workspace depends on one vendor. ## Install Keep the folder named `icm-architect`: a skill's name must match its folder. | Agent | Put the `icm-architect/` folder in | |---|---| | Codex | `~/.agents/skills/` (all projects) or `.agents/skills/` in a repo | | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/`, or install it with `gemini skills install` and this repo's Git URL | | Hermes Agent | `~/.hermes/skills/`, or list `~/.agents/skills` under `skills.external_dirs` in its config | | Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project | | Claude apps | zip the folder (the folder itself is the zip root) and upload it under Customize → Skills | | Cursor, GitHub Copilot and other Agent Skills clients | that client's skills folder | | Any other agent or model | give it the folder and say \"use this skill\", or paste `SKILL.md` and then each file it points you to | One copy in `~/.agents/skills/` serves Codex and Gemini CLI, and Hermes can be pointed at it. Then ask your agent to \"ICM this\", \"structure this for agents\", or \"build me a workspace for X\". ## What's inside - `SKILL.md`: the method. Load it first; it routes to the rest. - `references/`: the detail, read only when a step needs it. - `assets/templates/`: blank starters a workspace copies. - `scripts/`: optional standard-library Python 3 that a workspace copies into `_tools/`. They check that links and input paths resolve, draw a workspace (or several) as one interactive graph, generate indexes, and check quotes against their sources. An agent without a shell can skip them. MIT licensed, like the protocol it serves.",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 8,
+      "rank_change": 5,
+      "streak_days": 2
+    },
+    {
+      "rank": 4,
+      "full_name": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+      "language": "TypeScript",
+      "stars": 83178,
+      "forks": 9823,
+      "stars_today": 135,
+      "topics": [
+        "agent-memory",
+        "agent-orchestration",
+        "agentic-ai",
+        "agentic-workflow",
+        "ai-agents",
+        "autonomous-agents",
+        "claude",
+        "claude-code",
+        "codex",
+        "hnsw",
+        "mcp",
+        "mcp-server",
+        "multi-agent",
+        "multi-agent-systems",
+        "plugins",
+        "rvf",
+        "swarm",
+        "swarm-intelligence",
+        "typescript",
+        "vector-search"
+      ],
+      "license": "MIT",
+      "created_at": "2025-06-02T21:24:20Z",
+      "updated_at": "2026-12-08T11:50:54Z",
+      "open_issues": 596,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <a href=\"https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-neon\"><img src=\"ruflo/assets/ruflo-neon-flicker.gif\" alt=\"Ruflo animated neon sign\" width=\"100%\"></a> <a href=\"https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-workspace\"><picture><source media=\"(max-width: 760px)\" srcset=\"https://raw.githubusercontent.com/ruvnet/ruflo/6f847a38ebc8594c627bd834b967fe0c238a1623/docs/assets/readme/rupro-workspace-mobile.svg\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-workspace.svg\" alt=\"ruPro workspace tour showing project agents, provider terminals, evidence review and business dashboards\" width=\"100%\"></picture></a> <p align=\"center\"> <a href=\"https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-explore\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-explore.svg\" alt=\"Explore ruPro\" width=\"300\" height=\"76\"></a> <a href=\"https://cognitum.one/?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-demo#demo=welcome\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/rupro-demo.svg\" alt=\"Try the interactive demo\" width=\"300\" height=\"76\"></a> </p> **An agent meta-harness for Claude Code and Codex.** <!-- Try Ruflo — the 3 badges first-time visitors actually act on --> [![npm version (ruflo)](https://img.shields.io/npm/v/ruflo?label=npx%20ruflo&style=for-the-badge&logo=npm&color=cb3837)](https://www.npmjs.com/package/ruflo) [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT) [![Star on GitHub](https://img.shields.io/github/stars/ruvnet/ruflo?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/ruflo) [![Follow @rUv on X](https://img.shields.io/badge/Follow-@rUv-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/rUv) <p align=\"center\"> <a href=\"docs/harness-origins.md\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/badges/first-commit.svg\" width=\"300\" height=\"76\" alt=\"Claude Flow lineage: first commit June 2, 2025 by rUv; inspect the evidence\"></a> <a href=\"https://github.com/ruvnet/ruvnet/blob/main/data/ecosystem-running-totals.json\"><img src=\"docs/assets/readme/badges/downloads.svg\" width=\"300\" height=\"76\" alt=\"120.95 million observed npm download events since October 1, 2025, across 429 packages. Verified November 16, 2026. Lower bound; not unique users or lifetime downloads.\"></a> <br> <a href=\"https://github.com/ruvnet/claude-flow\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/badges/claude.svg\" width=\"300\" height=\"76\" alt=\"Claude Code plugin\"></a> <a href=\"https://claude.ai/customize/plugins/id/e74b8927-3c53-4082-b0d9-fe82bf1235ce%40anthropic-plugin-directory\"><img src=\"docs/assets/readme/badges/claude-directory.svg\" width=\"300\" height=\"76\" alt=\"View Claude plugin listing in the Claude plugin directory\"></a> <a href=\"https://www.npmjs.com/package/@claude-flow/codex\"><img src=\"https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/badges/codex.svg\" width=\"300\" height=\"76\" alt=\"Codex plugin\"></a> <a href=\"https://chatgpt.com/plugins/plugin_asdk_app_6ab674ff53c48191bb37040c343e31f3\"><img src=\"docs/assets/readme/badges/chatgpt.svg\" width=\"300\" height=\"76\" alt=\"ChatGPT plugin: RuFlo Federation\"></a> </p> </div> <div align=\"center\"> ### ruOS Desktop <a href=\"https://ruos.cognitum.one/dashboard/?signup=1&utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-ruos-banner\"><img src=\"ruflo/assets/ruos-animated.svg\" alt=\"ruOS — A desktop that runs itself. Get ruOS fre",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 5,
+      "full_name": "prettier/prettier",
+      "url": "https://github.com/prettier/prettier",
+      "description": "Prettier is an opinionated code formatter.",
+      "language": "JavaScript",
+      "stars": 52533,
+      "forks": 5081,
+      "stars_today": 17,
+      "topics": [
+        "angular",
+        "ast",
+        "css",
+        "flow",
+        "formatter",
+        "graphql",
+        "html",
+        "javascript",
+        "json",
+        "jsx",
+        "less",
+        "markdown",
+        "prettier",
+        "printer",
+        "scss",
+        "typescript",
+        "vue",
+        "yaml"
+      ],
+      "license": "MIT",
+      "created_at": "2016-11-29T17:13:37Z",
+      "updated_at": "2026-12-08T11:39:35Z",
+      "open_issues": 1515,
+      "default_branch": "main",
+      "readme_excerpt": "[![Prettier Banner](https://unpkg.com/prettier-logo@1.0.3/images/prettier-banner-light.svg)](https://prettier.io) <h2 align=\"center\">Opinionated Code Formatter</h2> <p align=\"center\"> <em> JavaScript · TypeScript · Flow · JSX · JSON </em> <br /> <em> CSS · SCSS · Less </em> <br /> <em> HTML · Vue · Angular </em> <br /> <em> GraphQL · Markdown · YAML </em> <br /> <em> <a href=\"https://prettier.io/docs/plugins\"> Your favorite language? </a> </em> </p> <p align=\"center\"> <a href=\"https://github.com/prettier/prettier/actions?query=branch%3Amain\"> <img alt=\"CI Status\" src=\"https://img.shields.io/github/check-runs/prettier/prettier/main?style=flat-square&label=CI\"></a> <a href=\"https://codecov.io/gh/prettier/prettier\"> <img alt=\"Coverage Status\" src=\"https://img.shields.io/codecov/c/github/prettier/prettier.svg?style=flat-square\"></a> <a href=\"https://x.com/acdlite/status/974390255393505280\"> <img alt=\"Blazing Fast\" src=\"https://img.shields.io/badge/speed-blazing%20%F0%9F%94%A5-brightgreen.svg?style=flat-square\"></a> <br/> <a href=\"https://www.npmjs.com/package/prettier\"> <img alt=\"npm version\" src=\"https://img.shields.io/npm/v/prettier.svg?style=flat-square\"></a> <a href=\"https://www.npmjs.com/package/prettier\"> <img alt=\"weekly downloads from npm\" src=\"https://img.shields.io/npm/dw/prettier.svg?style=flat-square\"></a> <a href=\"https://github.com/prettier/prettier#badge\"> <img alt=\"code style: prettier\" src=\"https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square\"></a> <a href=\"https://x.com/intent/follow?screen_name=PrettierCode\"> <img alt=\"Follow Prettier on X\" src=\"https://img.shields.io/badge/%40PrettierCode-9f9f9f?style=flat-square&logo=x&labelColor=555\"></a> </p> ## Intro Prettier is an opinionated code formatter. It enforces a consistent style by parsing your code and re-printing it with its own rules that take the maximum line length into account, wrapping code when necessary. ### Input <!-- prettier-ignore --> ```js foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne()); ``` ### Output ```js foo( reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne(), ); ``` Prettier can be run [in your editor](https://prettier.io/docs/editors) on-save, in a [pre-commit hook](https://prettier.io/docs/precommit), or in [CI environments](https://prettier.io/docs/cli#--list-different) to ensure your codebase has a consistent style without devs ever having to post a nit-picky comment on a code review ever again! --- **[Documentation](https://prettier.io/docs/)** [Install](https://prettier.io/docs/install) · [Options](https://prettier.io/docs/options) · [CLI](https://prettier.io/docs/cli) · [API](https://prettier.io/docs/api) **[Playground](https://prettier.io/playground/)** --- ## Badge Show the world you're using _Prettier_ → [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier) ```md [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier) ``` ## Contributing See [CONTRIBUTING.md](CONTRIBUTING.md).",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 6,
+      "full_name": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+      "language": "Go",
+      "stars": 8600,
+      "forks": 843,
+      "stars_today": 5,
+      "topics": [
+        "continuous-delivery",
+        "gitops",
+        "gitops-toolkit",
+        "helm",
+        "kubernetes",
+        "kustomize"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2020-04-24T09:38:21Z",
+      "updated_at": "2026-12-08T11:39:39Z",
+      "open_issues": 253,
+      "default_branch": "main",
+      "readme_excerpt": "# Flux version 2 [![release](https://img.shields.io/github/release/fluxcd/flux2/all.svg)](https://github.com/fluxcd/flux2/releases) [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/4782/badge)](https://bestpractices.coreinfrastructure.org/projects/4782) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxcd/flux2/badge)](https://scorecard.dev/viewer/?uri=github.com/fluxcd/flux2) [![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Ffluxcd%2Fflux2.svg?type=shield)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Ffluxcd%2Fflux2?ref=badge_shield) [![Artifact HUB](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/flux2)](https://artifacthub.io/packages/helm/fluxcd-community/flux2) [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://fluxcd.io/flux/security/slsa-assessment) Flux is a tool for keeping Kubernetes clusters in sync with sources of configuration (like Git repositories and OCI artifacts), and automating updates to configuration when there is new code to deploy. Flux version 2 (\"v2\") is built from the ground up to use Kubernetes' API extension system, and to integrate with Prometheus and other core components of the Kubernetes ecosystem. In version 2, Flux supports multi-tenancy and support for syncing an arbitrary number of Git repositories, among other long-requested features. Flux v2 is constructed with the [GitOps Toolkit](#gitops-toolkit), a set of composable APIs and specialized tools for building Continuous Delivery on top of Kubernetes. Flux is a Cloud Native Computing Foundation ([CNCF](https://www.cncf.io/)) graduated project, used in production by various [organisations](https://fluxcd.io/adopters) and [cloud providers](https://fluxcd.io/ecosystem). ## Quickstart and documentation To get started check out this [guide](https://fluxcd.io/flux/get-started/) on how to bootstrap Flux on Kubernetes and deploy a sample application in a GitOps manner. For more comprehensive documentation, see the following guides: - [Ways of structuring your repositories](https://fluxcd.io/flux/guides/repository-structure/) - [Manage Helm Releases](https://fluxcd.io/flux/guides/helmreleases/) - [Automate image updates to Git](https://fluxcd.io/flux/guides/image-update/) - [Manage Kubernetes secrets with Flux and SOPS](https://fluxcd.io/flux/guides/mozilla-sops/) If you need help, please refer to our **[Support page](https://fluxcd.io/support/)**. ## GitOps Toolkit The GitOps Toolkit is the set of APIs and controllers that make up the runtime for Flux v2. The APIs comprise Kubernetes custom resources, which can be created and updated by a cluster user, or by other automation tooling. ![overview](https://raw.githubusercontent.com/fluxcd/flux2/main/docs/diagrams/fluxcd-controllers.png) You can use the toolkit to extend Flux, or to build your own systems for continuous delivery -- see [the developer guides](https://fluxcd.io/flux/gitops-toolkit/source-watcher/). ### Components - [Source Controllers](https://fluxcd.io/flux/components/source/) - [GitRepository CRD](https://fluxcd.io/flux/components/source/gitrepositories/) - [OCIRepository CRD](https://fluxcd.io/flux/components/source/ocirepositories/) - [HelmRepository CRD](https://fluxcd.io/flux/components/source/helmrepositories/) - [HelmChart CRD](https://fluxcd.io/flux/components/source/helmcharts/) - [Bucket CRD](https://fluxcd.io/flux/components/source/buckets/) - [ExternalArtifact CRD](https://fluxcd.io/flux/components/source/externalartifacts/) - [ArtifactGenerator CRD](https://fluxcd.io/flux/components/source/artifactgenerators/) - [Kustomize Controller](https://fluxcd.io/flux/components/kustomize/) - [Kustomization CRD](https://fluxcd.io/flux/components/kustomize/kustomizations/) - [Helm Controller](https://fluxcd.io/flux/components/helm/) - [HelmRelease CRD](https://fluxcd.io/flux/components/helm/helmreleases/) - [Notification Controller](https://flu",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 7,
+      "full_name": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "language": "Python",
+      "stars": 82136,
+      "forks": 14837,
+      "stars_today": 219,
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-engineering",
+        "computer-vision",
+        "course",
+        "deep-learning",
+        "dsh",
+        "from-scratch",
+        "generative-ai",
+        "llm",
+        "machine-learning",
+        "mcp",
+        "python",
+        "rea",
+        "reinforcement-learning",
+        "rust",
+        "transformers",
+        "tutorial",
+        "typescript"
+      ],
+      "license": "MIT",
+      "created_at": "2026-03-18T18:38:02Z",
+      "updated_at": "2026-12-08T11:49:37Z",
+      "open_issues": 73,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/readme/header-dark.svg\"> <img src=\"assets/readme/header-light.svg\" alt=\"AI Engineering from Scratch\" width=\"840\"> </picture> </p> <p align=\"center\"> <a href=\"https://www.star-history.com/rohitg00/ai-engineering-from-scratch\"> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=rank&theme=dark\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=rank\" /><img alt=\"Star History Rank\" src=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=rank\" /></picture> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=trending&theme=dark\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=trending\" /><img alt=\"GitHub Trending Repository of the Day\" src=\"https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&type=trending\" /></picture> </a> </p> Implement model internals, retrieval pipelines, and agent runtimes. Test them, inspect failures, and keep the code and evaluation results. **[Start learning](https://aiengineeringfromscratch.com/learn/setup-and-tooling/dev-environment)** · **[Choose a path](#learning-routes)** · **[Try a lab](#interactive-lab)** · **[Build a project](#project-challenges)** · **[Browse the curriculum](#contents)** Free, open source, MIT. Learn on the website, with a coding agent, or by running local code. > 542 lessons. 20 phases. Python, TypeScript, Rust, Julia, Go. Turn your coding agent into a tutor with one command: ```bash npx skills add rohitg00/ai-engineering-from-scratch ``` <p align=\"center\"> <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-1a1a1a?style=flat-square&labelColor=fafaf5\" alt=\"MIT License\"></a> <a href=\"ROADMAP.md\"><img src=\"https://img.shields.io/badge/lessons-542-3553ff?style=flat-square&labelColor=fafaf5\" alt=\"542 lessons\"></a> <a href=\"#contents\"><img src=\"https://img.shields.io/badge/phases-20-3553ff?style=flat-square&labelColor=fafaf5\" alt=\"20 phases\"></a> <a href=\"https://github.com/rohitg00/ai-engineering-from-scratch/stargazers\"><img src=\"https://img.shields.io/github/stars/rohitg00/ai-engineering-from-scratch?style=flat-square&labelColor=fafaf5&color=3553ff\" alt=\"GitHub stars\"></a> <a href=\"https://aiengineeringfromscratch.com\"><img src=\"https://img.shields.io/badge/web-aiengineeringfromscratch.com-3553ff?style=flat-square&labelColor=fafaf5\" alt=\"Website\"></a> </p> <details> <summary>Read in your language</summary> <p align=\"center\"> <a href=\"README.md\">🇬🇧 English</a> · <a href=\"i18n/zh/README.md\">🇨🇳 简体中文</a> · <a href=\"i18n/zh-TW/README.md\">🇹🇼 繁體中文（台灣）</a> · <a href=\"i18n/ja/README.md\">🇯🇵 日本語</a> · <a href=\"i18n/ko/README.md\">🇰🇷 한국어</a> · <a href=\"i18n/pt/README.md\">🇵🇹 Português</a> · <a href=\"i18n/pt-BR/README.md\">🇧🇷 Português (Brasil)</a> · <a href=\"i18n/es/README.md\">🇪🇸 Español</a> · <a href=\"i18n/de/README.md\">🇩🇪 Deutsch</a> · <a href=\"i18n/fr/README.md\">🇫🇷 Français</a> · <a href=\"i18n/it/README.md\">🇮🇹 Italiano</a> · <a href=\"i18n/nl/README.md\">🇳🇱 Nederlands</a> · <a href=\"i18n/pl/README.md\">🇵🇱 Polski</a> · <a href=\"i18n/cs/README.md\">🇨🇿 Čeština</a> · <a href=\"i18n/ro/README.md\">🇷🇴 Română</a> · <a href=\"i18n/hu/README.md\">🇭🇺 Magyar</a> · <a href=\"i18n/el/README.md\">🇬🇷 Ελληνικά</a> · <a href=\"i18n/sv/README.md\">🇸🇪 Svenska</a> · <a href=\"i18n/da/README.md\">🇩🇰 Dansk</a> · <a href=\"i18n/no/README.md\">🇳🇴 Norsk</a> · <a href=\"i18n/fi/README.md\">🇫🇮 Suomi</a> · <a href=\"i18n/ru/README.md\">🇷🇺 Русский</a> · <a href=\"i18n/uk/README.md\">🇺🇦 Українська</a> · <a href=\"i18n/tr/README.md\">🇹🇷 Türkçe</a> · <a href=\"i18n/he/README.md\">🇮🇱 עברית</a> · <a href=\"i18n/ar/README.md\">🇸🇦 العربية</a> ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 8,
+      "full_name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "stars": 21162,
+      "forks": 1670,
+      "stars_today": 1182,
+      "topics": [
+        "ag-ui",
+        "agent",
+        "agents",
+        "ai",
+        "generative-ui",
+        "javascript",
+        "langchain",
+        "llm",
+        "mastra",
+        "react"
+      ],
+      "license": "MIT",
+      "created_at": "2024-12-02T10:40:06Z",
+      "updated_at": "2026-12-08T11:50:57Z",
+      "open_issues": 229,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <a href=\"https://www.openui.com\" target=\"_blank\" rel=\"noopener noreferrer\"> <img src=\"./assets/banner.png\" alt=\"OpenUI - The Open Standard for Generative UI\" width=\"100%\" style=\"cursor: pointer;\" > </a> # OpenUI - The Open Standard for Generative UI <p align=\"center\"> <a href=\"https://github.com/thesysdev/openui/actions/workflows/build-js.yml\"><img alt=\"Build\" src=\"https://github.com/thesysdev/openui/actions/workflows/build-js.yml/badge.svg\"></a> <a href=\"./LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/License-MIT-blue.svg\"></a> <a href=\"https://discord.com/invite/Pbv5PsqUSv\"><img alt=\"Discord\" src=\"https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FPbv5PsqUSv%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&label=Discord&suffix=%20online&logo=discord&logoColor=white&color=5865F2\"></a> </p> <a href=\"https://trendshift.io/repositories/22357\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/22357\" alt=\"thesysdev%2Fopenui | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a> </div> OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, Angular, SwiftUI, and Jetpack Compose, and `@openuidev/channels` renders the same output as native, interactive messages in Slack, Microsoft Teams, Discord, Telegram, and WhatsApp. React additionally ships built-in component libraries and ready-to-use chat interfaces. OpenUI Lang uses up to 67% fewer tokens than JSON. <div align=\"center\"> [Docs](https://openui.com) · [Playground](https://www.openui.com/playground) · [Discord](https://discord.com/invite/Pbv5PsqUSv) · [Contributing](./CONTRIBUTING.md) </div> > **Important:** OpenUI has no official cryptocurrency, token, or coin. Any asset using the OpenUI name is unaffiliated with this project and is not endorsed by its maintainers. --- ## What is OpenUI <div align=\"center\"> <img src=\"./assets/demo.gif\" alt=\"OpenUI Demo\" width=\"100%\"> </div> At the center of OpenUI is **OpenUI Lang**: a compact, streaming-first language for model-generated UI. Instead of treating model output as only text, OpenUI lets you define components, generate prompt instructions from that component library, and render structured UI as the model streams. **Core capabilities:** - **OpenUI Lang** - A compact language for structured UI generation designed for streaming output. - **Built-in component libraries** - Charts, forms, tables, layouts, and more, ready to use or extend. - **Prompt generation from your component library** - Generate model instructions directly from the components you allow. - **Streaming renderer** - Parse and render model output progressively in React, Vue, Svelte, Angular, SwiftUI, or Jetpack Compose as tokens arrive. - **Chat and app surfaces** - Use the same foundation for assistants, copilots, and broader interactive product flows. - **Chat platform messages** - Answer in Slack, Microsoft Teams, Discord, Telegram, and WhatsApp with native, interactive cards instead of markdown. ## Quick Start ```bash npx @openuidev/cli@latest create --name genui-chat-app ``` This is the fastest way to start with OpenUI. The scaffolded app gives you an end-to-end starting point with streaming, built-in UI, and OpenUI Lang support. What this gives you: - **OpenUI Lang support** - Start with structured UI generation built into the app flow. - **Library-driven prompts** - Generate instructions from your allowed component set. - **Streaming support** - Update the UI progressively as output arrives. - **Working app foundation** - Start from a ready-to-run example instead of wiring everything manually. ## How it works Your components define what the model can generate. ```mermaid flowchart LR A[\"Component Library\"] --> B[\"System Prompt\"] B --> C[\"LLM\"] C --> D[\"OpenUI Lang Stream\"] D --> E[\"Render",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 10,
+      "rank_change": 2,
+      "streak_days": 4
+    },
+    {
+      "rank": 9,
+      "full_name": "elastic/elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "description": "Free and Open Source, Distributed, RESTful Search Engine",
+      "language": "Java",
+      "stars": 79003,
+      "forks": 26143,
+      "stars_today": 40,
+      "topics": [
+        "elasticsearch",
+        "java",
+        "search-engine"
+      ],
+      "license": "NOASSERTION",
+      "created_at": "2010-02-08T13:20:56Z",
+      "updated_at": "2026-12-08T11:40:08Z",
+      "open_issues": 6778,
+      "default_branch": "main",
+      "readme_excerpt": "= Elasticsearch Elasticsearch is a distributed search and analytics engine, scalable data store and vector database optimized for speed and relevance on production-scale workloads. Elasticsearch is the foundation of Elastic's open Stack platform. Search in near real-time over massive datasets, perform vector searches, integrate with generative AI applications, and much more. Use cases enabled by Elasticsearch include: * https://www.elastic.co/search-labs/blog/retrieval-augmented-generation-rag[Retrieval Augmented Generation (RAG)] * https://www.elastic.co/search-labs/blog/category/vector-search[Vector search] * Full-text search * Logs * Metrics * Application performance monitoring (APM) * Security logs \\... and more! To learn more about Elasticsearch's features and capabilities, see our https://www.elastic.co/products/elasticsearch[product page]. To access information on https://www.elastic.co/search-labs/blog/categories/ml-research[machine learning innovations] and the latest https://www.elastic.co/search-labs/blog/categories/lucene[Lucene contributions from Elastic], more information can be found in https://www.elastic.co/search-labs[Search Labs]. [[get-started]] == Get started The simplest way to set up Elasticsearch is to create a managed deployment with https://www.elastic.co/cloud/as-a-service[Elasticsearch Service on Elastic Cloud]. If you prefer to install and manage Elasticsearch yourself, you can download the latest version from https://www.elastic.co/downloads/elasticsearch[elastic.co/downloads/elasticsearch]. === Run Elasticsearch locally //// IMPORTANT: This content is replicated in the Elasticsearch repo. See `run-elasticsearch-locally.asciidoc`. Ensure both files are in sync. https://github.com/elastic/start-local is the source of truth. //// [WARNING] ==== DO NOT USE THESE INSTRUCTIONS FOR PRODUCTION DEPLOYMENTS. This setup is intended for local development and testing only. ==== Quickly set up Elasticsearch and Kibana in Docker for local development or testing, using the https://github.com/elastic/start-local?tab=readme-ov-file#-try-elasticsearch-and-kibana-locally[`start-local` script]. ℹ️ For more detailed information about the `start-local` setup, refer to the https://github.com/elastic/start-local[README on GitHub]. ==== Prerequisites - If you don't have Docker installed, https://www.docker.com/products/docker-desktop[download and install Docker Desktop] for your operating system. - If you're using Microsoft Windows, then install https://learn.microsoft.com/en-us/windows/wsl/install[Windows Subsystem for Linux (WSL)]. ==== Trial license This setup comes with a one-month trial license that includes all Elastic features. After the trial period, the license reverts to *Free and open - Basic*. Refer to https://www.elastic.co/subscriptions[Elastic subscriptions] for more information. ==== Run `start-local` To set up Elasticsearch and Kibana locally, run the `start-local` script: [source,sh] ---- curl -fsSL https://elastic.co/start-local | sh ---- // NOTCONSOLE This script creates an `elastic-start-local` folder containing configuration files and starts both Elasticsearch and Kibana using Docker. After running the script, you can access Elastic services at the following endpoints: * *Elasticsearch*: http://localhost:9200 * *Kibana*: http://localhost:5601 The script generates a random password for the `elastic` user, which is displayed at the end of the installation and stored in the `.env` file. [CAUTION] ==== This setup is for local testing only. HTTPS is disabled, and Basic authentication is used for Elasticsearch. For security, Elasticsearch and Kibana are accessible only through `localhost`. ==== ==== API access An API key for Elasticsearch is generated and stored in the `.env` file as `ES_LOCAL_API_KEY`. Use this key to connect to Elasticsearch with a https://www.elastic.co/guide/en/elasticsearch/client/index.html[programming language client] or the https://www.elastic.co/guide/en/elasticsearch/reference/cu",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 10,
+      "full_name": "nodejs/node",
+      "url": "https://github.com/nodejs/node",
+      "description": "Node.js JavaScript runtime ✨🐢🚀✨",
+      "language": "JavaScript",
+      "stars": 123674,
+      "forks": 37970,
+      "stars_today": 79,
+      "topics": [
+        "javascript",
+        "js",
+        "linux",
+        "macos",
+        "mit",
+        "node",
+        "nodejs",
+        "runtime",
+        "windows"
+      ],
+      "license": "NOASSERTION",
+      "created_at": "2014-11-26T19:57:11Z",
+      "updated_at": "2026-12-08T11:40:04Z",
+      "open_issues": 1313,
+      "default_branch": "main",
+      "readme_excerpt": "# Node.js Node.js is an open-source, cross-platform JavaScript runtime environment. For information on using Node.js, see the [Node.js website][]. The Node.js project uses an [open governance model](./GOVERNANCE.md). The [OpenJS Foundation][] provides support for the project. Contributors are expected to act in a collaborative manner to move the project forward. We encourage the constructive exchange of contrary opinions and compromise. The [TSC](./GOVERNANCE.md#technical-steering-committee) reserves the right to limit or block contributors who repeatedly act in ways that discourage, exhaust, or otherwise negatively affect other participants. **This project has a [Code of Conduct][].** ## Table of contents * [Support](#support) * [Release types](#release-types) * [Download](#download) * [LTS, Current and Alpha releases](#lts-current-and-alpha-releases) * [Nightly releases](#nightly-releases) * [API documentation](#api-documentation) * [Verifying binaries](#verifying-binaries) * [Building Node.js](#building-nodejs) * [Security](#security) * [Contributing to Node.js](#contributing-to-nodejs) * [Current project team members](#current-project-team-members) * [TSC (Technical Steering Committee)](#tsc-technical-steering-committee) * [Collaborators](#collaborators) * [Triagers](#triagers) * [Release keys](#release-keys) * [License](#license) ## Support Looking for help? Check out the [instructions for getting support](.github/SUPPORT.md). ## Release types Node.js follows [semantic versioning](https://semver.org). * **Alpha**: Under active development where semver-major changes are allowed. Each October, a new release line (for example, Node.js 27) branches off `main` and receives Alpha releases (for example, `27.0.0-alpha.0.0.0`) for 6 months, then are promoted to Current (see below) each April. Alpha releases are signed, tagged, and tested through [CITGM](https://github.com/nodejs/citgm), but their API and ABI may change between releases. They are intended for library authors and CI pipelines, not for production use. * **Current**: Under active development, no semver-major changes allowed. Node.js releases a new major version once a year, in April. Releases stay Current for 6 months, then convert to LTS (see below) each October. Their ABI may change between releases. They are intended for library authors and CI pipelines, not for production use. * **LTS**: Releases under Long Term Support, with a focus on stability and security. Only changes that have been on Alpha or Current release for two weeks can be backported to a typical LTS release. Every major version becomes an LTS release, and receives 30 months of LTS support, for a total of 36 months from its first Current release to End-of-Life. LTS release lines have alphabetically-ordered code names, beginning with Node.js 4 Argon. * **Nightly**: Code from the `main` branch built every 24-hours when there are changes. Unlike Alpha releases, nightly builds are automated and untested. Use with caution. Release lines up to and including Node.js 26 follow the previous schedule, where a new major version was released every 6 months and only even-numbered major versions became LTS. See the [Node.js release schedule announcement](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule) for details. For more information, see the [Release README](https://github.com/nodejs/Release#readme). ### Download Binaries, installers, and source tarballs are available at <https://nodejs.org/en/download/>. #### LTS, Current and Alpha releases <https://nodejs.org/download/release/> The latest-_codename_ directory is an alias for the latest LTS release. For example, the [latest-lithium](https://nodejs.org/download/release/latest-lithium/) directory contains the latest Lithium (Node.js 26) release. The [latest](https://nodejs.org/download/release/latest/) directory is an alias for the latest release, not including Alpha releases. The latest release is also an LTS release during an activ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 11,
+      "full_name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 12386,
+      "forks": 1036,
+      "stars_today": 1416,
+      "topics": [],
+      "license": "Apache-2.0",
+      "created_at": "2026-06-12T09:06:26Z",
+      "updated_at": "2026-12-08T11:51:57Z",
+      "open_issues": 76,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/brand/icon-dark.svg\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/brand/icon-light.svg\"> <img alt=\"Magnitude icon\" src=\"assets/brand/icon-light.svg\" width=\"120\"> </picture> </p> <h1 align=\"center\">Magnitude</h1> <p align=\"center\"><strong>Run powerful open models on the hardware you already own</strong></p> <p align=\"center\"> <a href=\"https://magnitude.dev/download\"><img src=\"https://img.shields.io/badge/-Download-gray?style=flat-square&labelColor=0369a1&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPHBhdGggZD0iTTEyIDN2MTIiLz48cGF0aCBkPSJtNyAxMCA1IDUgNS01Ii8%2BPHBhdGggZD0iTTQgMTd2MmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJ2LTIiLz48L3N2Zz4%3D\" alt=\"Download Magnitude\"></a> <a href=\"https://docs.magnitude.dev\"><img src=\"https://img.shields.io/badge/%F0%9F%93%95-Docs-0369a1?style=flat-square&labelColor=0369a1&color=gray\" alt=\"Documentation\"></a> <a href=\"https://discord.gg/EHt48pPWdC\"><img src=\"https://img.shields.io/badge/-Discord-gray?style=flat-square&logo=discord&logoColor=white&labelColor=5865F2\" alt=\"Discord\"></a> <a href=\"https://x.com/usemagnitude\"><img src=\"https://img.shields.io/badge/-Twitter-gray?style=flat-square&logo=x&logoColor=white&labelColor=000000\" alt=\"Follow Magnitude on Twitter\"></a> <a href=\"https://github.com/magnitudedev/magnitude/stargazers\"><img src=\"https://img.shields.io/github/stars/magnitudedev/magnitude\" alt=\"GitHub Repo stars\"></a> </p> Magnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. One click connects it to the agent you already use (Pi, OpenCode, Hermes, Codex, and more). ⭐ Help us reach more developers and grow the Magnitude community. Star this repo! ## Get started Download the installer: - **macOS:** [Apple silicon](https://magnitude.dev/api/installer?os=darwin&arch=arm64&package=dmg) · [Intel](https://magnitude.dev/api/installer?os=darwin&arch=x64&package=dmg) - **Windows:** [x64](https://magnitude.dev/api/installer?os=windows&arch=x64&package=windows-exe) - **Linux x64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=x64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=x64&package=rpm) · [.pkg.tar.zst](https://magnitude.dev/api/installer?os=linux&arch=x64&package=pacman) - **Linux ARM64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=rpm) Setting up a server? Install the CLI only: ```sh curl -fsSL https://magnitude.dev/install.sh | sh # macOS / Linux irm https://magnitude.dev/install.ps1 | iex # Windows PowerShell ``` For more info, see [CLI only](https://docs.magnitude.dev/installation/cli-only). For Docker container installs, see [Docker](https://docs.magnitude.dev/installation/docker). ## Why Magnitude? - **Use your whole machine:** streams experts from RAM and SSD, not just your GPU - **Tuned to your chip:** compiles and optimizes kernels per model on your exact hardware - **Works out of the box:** configures itself for your machine, no flags or manual tuning - **Built for concurrent agents:** flexing KV memory and shared prefix caches - **Works with your agent:** one click connects Pi, OpenCode, Hermes, Codex, and more - **Free, private, open source:** no token costs, nothing leaves your machine, Apache 2.0 ## How it runs on everyday hardware <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/benchmarks/machines-dark.svg\"> <img alt=\"Decode speed of Qwen 3.8 Flash Next and DeepSeek V4.1 Flash across Mac mini M5 Pro, RTX 3090, DGX Spark, and RTX 5090\" src=\"assets/benchmarks/machines-li",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 12,
+      "full_name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 8897,
+      "forks": 1789,
+      "stars_today": 713,
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain",
+        "langgraph",
+        "llm",
+        "pentest",
+        "pentesting"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2025-06-06T12:55:02Z",
+      "updated_at": "2026-12-08T11:50:06Z",
+      "open_issues": 24,
+      "default_branch": "main",
+      "readme_excerpt": "[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md) [![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md) <div align=\"center\"> <img src=\"assets/logo_banner.png\" alt=\"Decepticon Logo\"> </div> <h1 align=\"center\">Decepticon — Autonomous Red Team Agent</h1> > **Project status:** Decepticon is being fully ported to Rust. A desktop app > for Windows, Linux, and macOS is in preparation. The current OSS CLI/TUI > remains available for local use with Docker Compose. <p align=\"center\"><i>\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"</i></p> <div align=\"center\"> <a href=\"https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/15987\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a> <a href=\"https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a> <br/> <a href=\"https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE\"> <img src=\"https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&color=blue\" alt=\"License: Apache 2.0\"> </a> <a href=\"https://github.com/BitterSecurity/Decepticon/stargazers\"> <img src=\"https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&color=yellow\" alt=\"Stargazers\"> </a> <a href=\"https://github.com/BitterSecurity/Decepticon/graphs/contributors\"> <img src=\"https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&color=orange\" alt=\"Contributors\"> </a> <br/> <a href=\"https://discord.gg/TZUYsZgrRG\"> <img src=\"https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&logoColor=white&style=for-the-badge\" alt=\"Join us on Discord\"> </a> <a href=\"https://decepticon.red\"> <img src=\"https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge\" alt=\"Website\"> </a> <a href=\"https://docs.decepticon.red\"> <img src=\"https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge\" alt=\"Documentation\"> </a> </div> <br/> <div align=\"center\"> <p><strong>Open-source CLI demo</strong></p> <video src=\"https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96\" width=\"800\" controls></video> </div> --- ## Install These commands install the current OSS release. The launcher starts the services on your machine with Docker Compose and opens the terminal CLI. **Prerequisites**: [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2. Supported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (amd64 + arm64) — native via PowerShell or via WSL2 (Ubuntu / Kali). **macOS / Linux / WSL2** ```bash curl -fsSL https://decepticon.red/install | bash decepticon onboard # Interactive setup wizard (provider, API key, model profile) decepticon # Start the core stack and drop into the terminal CLI ``` The default start brings up the local core services (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI. Specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand. **Windows (PowerShell, native)** ```powershell irm https://decepticon.red/install.ps1 | iex decepticon onboard decepticon ``` → **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)** ### Inside the interactive CLI Type `/` to browse commands, select with Up/Down, then press Enter. Tab completes the selected command; aliases also appear in help and autocomplete. | Command | Us",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 12,
+      "rank_change": 0,
+      "streak_days": 2
+    },
+    {
+      "rank": 13,
+      "full_name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "stars": 82351,
+      "forks": 7922,
+      "stars_today": 464,
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2023-11-29T16:50:09Z",
+      "updated_at": "2026-12-08T11:51:17Z",
+      "open_issues": 760,
+      "default_branch": "main",
+      "readme_excerpt": "<h1 align=\"center\" style=\"margin:0;\"> <a href=\"https://unsloth.ai/docs#gh-light-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20black%20text.png\" height=\"76\" style=\"max-width:100%;\"></a> <a href=\"https://unsloth.ai/docs#gh-dark-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20white%20text.png\" height=\"76\" style=\"max-width:100%;\"></a> </h1> <h3 align=\"center\" style=\"margin: 0; margin-top: 0;\"> Unsloth is the first desktop app to run and train models. </h3> <p align=\"center\"> <a href=\"#-features\">Features</a> • <a href=\"#-get-started\">Quickstart</a> • <a href=\"#-free-notebooks\">Notebooks</a> • <a href=\"https://unsloth.ai/docs\">Documentation</a> </p> <p align=\"center\"> <a href=\"https://unsloth.ai/docs/desktop\"> <img height=\"400\" alt=\"unsloth desktop\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth-desktop-qwen4.png\" /> </a> </p> ## ⚡ Get started Download the native Unsloth Desktop app for your operating system: <table> <tr> <td><b>Platform</b></td> <td><b>Link</b></td> </tr> <tr> <td><b>Windows (x64 and ARM64)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'>Download</a></td> </tr> <tr> <td><b>macOS</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'>Download</a></td> </tr> <tr> <td><b>Linux / Ubuntu (deb)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'>Download</a></td> </tr> <tr> <td><b>Linux / Ubuntu (ARM64) (deb)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'>Download</a></td> </tr> <tr> <td><b>Linux (AppImage)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'>Download</a></td> </tr> </table> Download from [Unsloth](https://unsloth.ai/download) or [GitHub Releases](https://github.com/unslothai/unsloth/releases). Or if you prefer to install manually: #### macOS, Linux, WSL: ```bash curl -fsSL https://unsloth.ai/install.sh | sh ``` #### Windows: ```powershell irm https://unsloth.ai/install.ps1 | iex ``` #### Docker: The [Unsloth Docker image](https://hub.docker.com/r/unsloth/unsloth) `unsloth/unsloth` is available on Docker. [Read guide.](https://unsloth.ai/docs/get-started/install/docker) #### Homebrew: ```bash brew install --cask unsloth ``` #### Winget (Windows): ```powershell winget install --id UnslothAI.Unsloth -e ``` If endpoint protection blocks `irm ... | iex` on a managed PC, use winget. #### Community: - [Discord](https://discord.gg/unsloth) - [𝕏 (Twitter)](https://x.com/UnslothAI) - [Reddit](https://reddit.com/r/unsloth) ## ⭐ Features Unsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs** and the **Vulkan** backend. ### Run & Build with AI * Run and train LLMs, MLX, GGUF, NVFP4, FP8, diffusion, decision, embedding, audio models: [Qwen4](https://unsloth.ai/docs/models/qwen4), [Qwen3.8](https://unsloth.ai/docs/models/qwen3.8), [GLM-5.3-Flash](https://unsloth.ai/docs/models/glm-5.3-flash), [Kimi K3](https://unsloth.ai/docs/models/kimi-k3), [Qwen-Image-2.1](https://unsloth.ai/docs/models/qwen-image-2.1), MiniMax-H3, [DeepSeek-V4](https://unsloth.ai/docs/models/deepseek-v4), [Gemma 4](https://unsloth.ai/docs/models/gemma-4). * **Agents & Tools:** Use local models with [Claude Code](https://unsloth.ai/docs/basics/claude-code), [Codex](https://unsloth.ai/docs/basics/codex), and [MCP](https://unsloth.ai/docs/basics/mcp), including tool calling and code execution. * **Browser & Computer use:** Have local LLMs [edit your desktop](https://unsloth.ai/docs/basics/computer-use), [Edit files & sites](https://unsloth.ai/docs/basics/browser-use), fill out forms, read PDFs * **Sandb",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 9,
+      "rank_change": -4,
+      "streak_days": 3
+    },
+    {
+      "rank": 14,
+      "full_name": "rancher/rancher",
+      "url": "https://github.com/rancher/rancher",
+      "description": "Complete container management platform",
+      "language": "Go",
+      "stars": 26137,
+      "forks": 3257,
+      "stars_today": 2,
+      "topics": [
+        "cattle",
+        "containers",
+        "docker",
+        "kubernetes",
+        "orchestration",
+        "rancher"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2014-11-07T20:49:31Z",
+      "updated_at": "2026-12-08T11:49:31Z",
+      "open_issues": 3418,
+      "default_branch": "main",
+      "readme_excerpt": "# Rancher [![Docker Pulls](https://img.shields.io/docker/pulls/rancher/rancher.svg)](https://store.docker.com/community/images/rancher/rancher) Rancher is an open source container management platform built for organizations that deploy containers in production. Rancher makes it easy to run Kubernetes everywhere, meet IT requirements, and empower DevOps teams. <a href=\"https://aws.amazon.com/marketplace/pp/prodview-yrzugbpzuukww\" target=\"_blank\" rel=\"noopener noreferrer\"> <img src=\"available-in-marketplace_white_bg.webp\" alt=\"SUSE Rancher for EKS available in AWS marketplace\" width=\"15%\" /> </a> ## Stable Release <!-- stable v2.16.0 DO NOT REMOVE THIS LINE --> * v2.16.0 - `rancher/rancher:v2.16.0` / `rancher/rancher:stable` - Read the full release [notes](https://github.com/rancher/rancher/releases/tag/v2.16.0). To get automated notifications of our latest release, you can watch the announcements category in our [forums](https://forums.suse.com/c/announcements/12), or subscribe to the RSS feed `https://forums.suse.com/c/announcements/12.rss`. ## Quick Start sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher Open your browser to https://localhost ## Installation See [Installing/Upgrading Rancher]([https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade]) for all installation options. ### Minimum Requirements * Operating Systems * Please see [Support Matrix](https://rancher.com/support-matrix/) for specific OS versions for each Rancher version. Note that the link will default to the support matrix for the latest version of Rancher. Use the left navigation menu to select a different Rancher version. * Hardware & Software * Please see [Installation Requirements](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/installation-requirements) for hardware and software requirements. ### Using Rancher To learn more about using Rancher, please refer to our [Rancher Documentation](https://ranchermanager.docs.rancher.com/). ## Source Code This repo is a meta-repo used for packaging and contains the majority of Rancher codebase. For other Rancher projects and modules, [see go.mod](https://github.com/rancher/rancher/blob/release/v2.8/go.mod) for the full list. Rancher also includes other open source libraries and projects, [see go.mod](https://github.com/rancher/rancher/blob/release/v2.8/go.mod) for the full list. ## Build configuration Refer to the [build docs](docs/build.md) on how to customize the building and packaging of Rancher. ## Support, Discussion, and Community If you need any help with Rancher, please join us at either our [Rancher forums](http://forums.rancher.com/) or [Slack](https://slack.rancher.io/) where most of our team hangs out at. Please submit any Rancher bugs, issues, and feature requests to [rancher/rancher](https://github.com/rancher/rancher/issues). For security issues, please first check our [security policy](https://github.com/rancher/rancher/security) and email security-rancher@suse.com instead of posting a public issue in GitHub. You may (but are not required to) use the GPG key located on [Keybase](https://keybase.io/rancher). # License Copyright (c) 2014-2026 [SUSE](http://rancher.com) Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at [http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0) Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 15,
+      "full_name": "goharbor/harbor",
+      "url": "https://github.com/goharbor/harbor",
+      "description": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+      "language": "Go",
+      "stars": 29891,
+      "forks": 5470,
+      "stars_today": 22,
+      "topics": [
+        "cloud-native",
+        "cncf",
+        "cncf-project",
+        "container",
+        "container-management",
+        "container-registry",
+        "containers",
+        "docker",
+        "hacktoberfest",
+        "helm",
+        "kubernetes",
+        "registry"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2016-01-28T21:10:28Z",
+      "updated_at": "2026-12-08T11:51:57Z",
+      "open_issues": 1111,
+      "default_branch": "main",
+      "readme_excerpt": "# Harbor [![CI](https://github.com/goharbor/harbor/actions/workflows/CI.yml/badge.svg)](https://github.com/goharbor/harbor/actions/workflows/CI.yml) [![Go Report Card](https://goreportcard.com/badge/github.com/goharbor/harbor)](https://goreportcard.com/report/github.com/goharbor/harbor) [![Coverage Status](https://codecov.io/gh/goharbor/harbor/branch/main/graph/badge.svg)](https://codecov.io/gh/goharbor/harbor) [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/2095/badge)](https://bestpractices.coreinfrastructure.org/projects/2095) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/792fe1755edc4d6e91f4c3469f553389)](https://www.codacy.com/gh/goharbor/harbor/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=goharbor/harbor&amp;utm_campaign=Badge_Grade) ![Code scanning - action](https://github.com/goharbor/harbor/workflows/Code%20scanning%20-%20action/badge.svg) ![OCI Distribution Conformance Tests](https://github.com/goharbor/harbor/workflows/CONFORMANCE_TEST/badge.svg) [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fgoharbor%2Fharbor.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fgoharbor%2Fharbor?ref=badge_shield) [![Helm Chart on Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/harbor)](https://artifacthub.io/packages/helm/harbor/harbor) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/goharbor/harbor/badge)](https://scorecard.dev/viewer/?uri=github.com/goharbor/harbor) <br> |![notification](https://raw.githubusercontent.com/goharbor/website/master/docs/img/readme/bell-outline-badged.svg)Community Meeting| |------------------| |The Harbor Project holds bi-weekly community calls in two different timezones. To join the community calls or to watch previous meeting notes and recordings, please visit the [meeting schedule](https://github.com/goharbor/community/blob/master/MEETING_SCHEDULE.md).| <br><br> **Note**: The `main` branch may be in an *unstable or even broken state* during development. Please use [releases](https://github.com/goharbor/harbor/releases) instead of the `main` branch in order to get a stable set of binaries. <img alt=\"Harbor\" src=\"https://raw.githubusercontent.com/goharbor/website/master/docs/img/readme/harbor_logo.png\"> Harbor is an open source trusted cloud native registry project that stores, signs, and scans content. Harbor extends the open source Docker Distribution by adding the functionalities usually required by users such as security, identity and management. Having a registry closer to the build and run environment can improve the image transfer efficiency. Harbor supports replication of images between registries, and also offers advanced security features such as user management, access control and activity auditing. Harbor is hosted by the [Cloud Native Computing Foundation](https://cncf.io) (CNCF). If you are an organization that wants to help shape the evolution of cloud native technologies, consider joining the CNCF. For details about who is involved and how Harbor plays a role, read the CNCF [announcement](https://www.cncf.io/blog/2018/07/31/cncf-to-host-harbor-in-the-sandbox/). ## Features * **Cloud native registry**: With support for both container images and [Helm](https://helm.sh) charts, Harbor serves as registry for cloud native environments like container runtimes and orchestration platforms. * **Role based access control**: Users access different repositories through 'projects' and a user can have different permission for images or Helm charts under a project. * **Policy based replication**: Images and charts can be replicated (synchronized) between multiple registry instances based on policies with using filters (repository, tag and label). Harbor automatically retries a replication if it encounters any errors. This can be used to assist loadbalancing, achieve high availability, and facilitate multi-datacenter deployments in",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 16,
+      "full_name": "zeux/meshoptimizer",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "description": "Mesh optimization library that makes meshes smaller and faster to render",
+      "language": "C++",
+      "stars": 9225,
+      "forks": 800,
+      "stars_today": 60,
+      "topics": [
+        "compression",
+        "gltf",
+        "gpu",
+        "mesh-processing",
+        "optimization",
+        "simplification"
+      ],
+      "license": "MIT",
+      "created_at": "2016-09-09T05:24:56Z",
+      "updated_at": "2026-12-08T11:42:16Z",
+      "open_issues": 7,
+      "default_branch": "master",
+      "readme_excerpt": "# 🐇 meshoptimizer [![Actions Status](https://github.com/zeux/meshoptimizer/workflows/build/badge.svg)](https://github.com/zeux/meshoptimizer/actions) [![codecov.io](https://codecov.io/github/zeux/meshoptimizer/coverage.svg?branch=master)](https://codecov.io/github/zeux/meshoptimizer?branch=master) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![GitHub](https://img.shields.io/badge/repo-github-green.svg)](https://github.com/zeux/meshoptimizer) ## Purpose When a GPU renders triangle meshes, various stages of the GPU pipeline have to process vertex and index data. The efficiency of these stages depends on the data you feed to them; this library provides algorithms to help optimize meshes for these stages, as well as algorithms to reduce the mesh complexity and storage overhead. The library provides a C and C++ interface for all algorithms; you can use it from C/C++ or from other languages via FFI (such as P/Invoke). If you want to use this library from Rust, you should use [meshopt crate](https://crates.io/crates/meshopt). JavaScript interface for some algorithms is available through [meshoptimizer.js](https://www.npmjs.com/package/meshoptimizer). Two companion projects are developed and distributed alongside the library: [gltfpack](./gltf/README.md), a command-line tool that automatically optimizes glTF files, and [clusterlod.h](./demo/clusterlod.h), a single-header C/C++ library for continuous level of detail using clustered simplification. ## Installing meshoptimizer is hosted on GitHub; you can download the latest release using git: ``` git clone -b v1.3 https://github.com/zeux/meshoptimizer.git ``` Alternatively you can [download the .zip archive from GitHub](https://github.com/zeux/meshoptimizer/archive/v1.3.zip). The library is also available as a Linux package in several distributions ([ArchLinux](https://aur.archlinux.org/packages/meshoptimizer/), [Debian](https://packages.debian.org/libmeshoptimizer), [FreeBSD](https://www.freshports.org/misc/meshoptimizer/), [Nix](https://mynixos.com/nixpkgs/package/meshoptimizer), [Ubuntu](https://packages.ubuntu.com/libmeshoptimizer)), as well as a [Vcpkg port](https://github.com/microsoft/vcpkg/tree/master/ports/meshoptimizer) (see [installation instructions](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started)) and a [Conan package](https://conan.io/center/recipes/meshoptimizer). [gltfpack](./gltf/README.md) is available as a pre-built binary on [Releases page](https://github.com/zeux/meshoptimizer/releases) or via [npm package](https://www.npmjs.com/package/gltfpack). Native binaries are recommended since they are more efficient and support texture compression. ## Building meshoptimizer is distributed as a C/C++ header (`src/meshoptimizer.h`) and a set of C++ source files (`src/*.cpp`). To include it in your project, you can use one of two options: * Use CMake to build the library (either as a standalone project or as part of your project) * Add source files to your project's build system The source files are organized in such a way that you don't need to change your build-system settings, and you only need to add the source files for the algorithms you use. They should build without warnings or special compilation options on all major compilers. If you prefer amalgamated builds, you can also concatenate the source files into a single `.cpp` file and build that instead. To use meshoptimizer functions, simply `#include` the header `meshoptimizer.h`; the library source is C++, but the header is C-compatible. ## Core pipeline When optimizing a mesh, to maximize rendering efficiency you should typically feed it through a set of optimizations (the order is important!): 1. Indexing 2. Vertex cache optimization 3. (optional) Overdraw optimization 4. Vertex fetch optimization 5. Vertex quantization 6. Index filtering 7. (optional) Shadow indexing ### Indexing Most algorithms in this library assume that a mesh has a vertex buffer and an index buffer. ",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 17,
+      "full_name": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "language": "C++",
+      "stars": 4357,
+      "forks": 856,
+      "stars_today": 616,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2026-10-06T22:17:02Z",
+      "updated_at": "2026-12-08T11:52:40Z",
+      "open_issues": 328,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/basalt-lockup-dark.png\"><img src=\"assets/basalt-lockup-light.png\" alt=\"Basalt\" width=\"480\"></picture></p> Basalt is a local inference engine for large language models: **Qwen3.8-Flash-Next**, **DeepSeek-V4.1-Flash**, **Qwen3.8-27B**, **Qwen4-35B-A3B**, **Qwen3.6-35B-A3B**, **Hy4-flash**, **Inkling 2 Mini**, **ERNIE-5.5-Flash**, **Gemma 4** and **GLM-5.3-Flash**. It runs on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the DGX Spark (GB10, Arm64), with what does not fit in VRAM (the experts of a mixture-of-experts model) in system RAM, and optionally on more GPUs. The server speaks the OpenAI and Anthropic APIs. Website: [basalt.jgulfo.com](https://basalt.jgulfo.com). <p align=\"center\"><img src=\"docs/img/frontend.gif\" alt=\"The Basalt web UI while a reply streams\" width=\"720\"></p> **Help wanted:** spare Blackwell compute for testing? See [Contributing](CONTRIBUTING.md#other-ways-to-help). Questions, help or just hanging out: join the [Discord](https://discord.gg/HMakYWw9G6). <p align=\"center\"> <a href=\"https://github.com/sponsors/jesdga95\"><img src=\"assets/donate/github.svg\" height=\"44\" alt=\"Sponsor on GitHub\"></a> <a href=\"https://ko-fi.com/jesdga\"><img src=\"assets/donate/kofi.svg\" height=\"44\" alt=\"Support on Ko-fi\"></a> <a href=\"https://paypal.me/jesdga\"><img src=\"assets/donate/paypal.svg\" height=\"44\" alt=\"Donate on PayPal\"></a> </p> ## Requirements - Linux x86-64 with AVX2, or Windows 10 1903+ x64, with an NVIDIA Blackwell GPU (compute capability 12.0) ([platforms](docs/platforms.md)). - Or a DGX Spark or another GB10 machine: Linux Arm64 with its integrated Blackwell GPU (12.1) ([Arm64](docs/arm64.md)). - Or an RTX Spark laptop: Windows on Arm with the N1X's integrated Blackwell GPU (12.1), built from source ([Arm64](docs/arm64.md#windows-on-arm)). - CUDA 13. - CMake 3.24+ and Ninja, GCC 13+ (Linux), Python 3.12+, and enough system RAM for the experts that do not fit in VRAM. - The prebuilt Linux archives need glibc 2.38 and a libstdc++ with `GLIBCXX_3.4.32` (GCC 13's), so they do not run on Ubuntu 22.04 (glibc 2.35). Build from source or use the container image there ([platforms](docs/platforms.md#release-archives)). ## Quick start Prebuilt Linux (x64 and Arm64) and Windows archives are attached to each [release](https://github.com/jesdga95/basalt/releases) ([what they need](docs/platforms.md#release-archives)); otherwise build from source: ```sh git clone https://github.com/jesdga95/basalt && cd basalt cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all cmake --build build # bin/basalt, bin/basalt-bench, bin/basalt-probe, bin/basalt-vision # Windows: from an x64 VS 2022 prompt ([platforms](docs/platforms.md#building-on-windows)) # Ninja runs one compile a CPU thread; another generator: [building](docs/building.md#the-generator) # -DBASALT_MODELS is required: all, or the ids of the models you want, such as -DBASALT_MODELS=qwen4exp ([building](docs/building.md#building-only-some-models)) pip install -r requirements.txt hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models ``` Put the settings in `basalt_config.json`: ```json { \"version\": 2, \"models\": [{ \"model\": \"models/Qwen3.8-FN-NVFP4-DQ6_K.basalt\", \"gpu\": \"0,1\", \"gpu-mode\": \"peer\", \"kv\": \"int8\" }], \"engine\": { \"resident-experts\": true }, \"server\": { \"port\": 8080 } } ``` ```sh bin/basalt serve --config basalt_config.json ``` The server listens on 127.0.0.1. Every setting: [configuration](docs/configuration/index.md). More examples: [example configurations](docs/configuration/examples.md). ## Models | Model | Context | Drafter | Images | Pack | Precision | |---|---|---|---|---|---| | [Qwen3.8-Flash-Next](docs/models/qwen38-flash-next.md) | 262K, longer with YaRN | MTP | yes | [Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt) | [precision](docs/precision/qwen38-flash-next.md) | | [Deep",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 5,
+      "rank_change": -12,
+      "streak_days": 2
+    },
+    {
+      "rank": 18,
+      "full_name": "prometheus/prometheus",
+      "url": "https://github.com/prometheus/prometheus",
+      "description": "The Prometheus monitoring system and time series database.",
+      "language": "Go",
+      "stars": 68312,
+      "forks": 11125,
+      "stars_today": 42,
+      "topics": [
+        "alerting",
+        "graphing",
+        "hacktoberfest",
+        "metrics",
+        "monitoring",
+        "prometheus",
+        "time-series"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2012-11-24T11:14:12Z",
+      "updated_at": "2026-12-08T11:46:04Z",
+      "open_issues": 1205,
+      "default_branch": "main",
+      "readme_excerpt": "<h1 align=\"center\" style=\"border-bottom: none\"> <a href=\"https://prometheus.io\" target=\"_blank\"><img alt=\"Prometheus\" src=\"/documentation/images/prometheus-logo.svg\"></a><br>Prometheus </h1> <p align=\"center\">Visit <a href=\"https://prometheus.io\" target=\"_blank\">prometheus.io</a> for the full documentation, examples and guides.</p> <div align=\"center\"> [![CI](https://github.com/prometheus/prometheus/actions/workflows/ci.yml/badge.svg)](https://github.com/prometheus/prometheus/actions/workflows/ci.yml) [![Docker Repository on Quay](https://quay.io/repository/prometheus/prometheus/status)][quay] [![Docker Pulls](https://img.shields.io/docker/pulls/prom/prometheus.svg?maxAge=604800)][hub] [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/486/badge)](https://bestpractices.coreinfrastructure.org/projects/486) [![govulncheck](https://github.com/prometheus/prometheus/actions/workflows/govulncheck.yml/badge.svg?event=schedule)](https://github.com/prometheus/prometheus/actions/workflows/govulncheck.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/prometheus/prometheus/badge)](https://securityscorecards.dev/viewer/?uri=github.com/prometheus/prometheus) [![CLOMonitor](https://img.shields.io/endpoint?url=https://clomonitor.io/api/projects/cncf/prometheus/badge)](https://clomonitor.io/projects/cncf/prometheus) [![Fuzzing Status](https://oss-fuzz-build-logs.storage.googleapis.com/badges/prometheus.svg)](https://bugs.chromium.org/p/oss-fuzz/issues/list?sort=-opened&can=1&q=proj:prometheus) </div> Prometheus, a [Cloud Native Computing Foundation](https://cncf.io/) project, is a systems and service monitoring system. It collects metrics from configured targets at given intervals, evaluates rule expressions, displays the results, and can trigger alerts when specified conditions are observed. The features that distinguish Prometheus from other metrics and monitoring systems are: * A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions) * PromQL, a **powerful and flexible query language** to leverage this dimensionality * No dependency on distributed storage; **single server nodes are autonomous** * An HTTP **pull model** for time series collection * **Pushing time series** is supported via an intermediary gateway for batch jobs * Targets are discovered via **service discovery** or **static configuration** * Multiple modes of **graphing and dashboarding support** * Support for hierarchical and horizontal **federation** ## Architecture overview ![Architecture overview](documentation/images/architecture.svg) ## Install There are various ways to install Prometheus. ### Precompiled binaries Precompiled binaries for released versions are available in the [*download* section](https://prometheus.io/download/) on [prometheus.io](https://prometheus.io). Using the latest production release binary is the recommended way to install Prometheus. See the [Installing](https://prometheus.io/docs/introduction/install/) chapter in the documentation for all the details. ### Docker images Docker images are available on [Quay.io](https://quay.io/repository/prometheus/prometheus) or [Docker Hub](https://hub.docker.com/r/prom/prometheus/). You can launch a Prometheus container for trying it out with ```bash docker run --name prometheus -d -p 127.0.0.1:9090:9090 prom/prometheus ``` Prometheus will now be reachable at <http://localhost:9090/>. ### Building from source To build Prometheus from source code, you need: * Go: Version specified in [go.mod](./go.mod) or greater. * NodeJS: Version specified in [.nvmrc](./web/ui/.nvmrc) or greater. * npm: Version 10 or greater (check with `npm --version` and [here](https://www.npmjs.com/)). Start by cloning the repository: ```bash git clone https://github.com/prometheus/prometheus.git cd prometheus ``` You can use the `go` tool to build and install the `prometheus` and `promtool` binaries into your `GOPATH`: ```bash go insta",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 19,
+      "full_name": "grafana/loki",
+      "url": "https://github.com/grafana/loki",
+      "description": "Like Prometheus, but for logs.",
+      "language": "Go",
+      "stars": 29417,
+      "forks": 4248,
+      "stars_today": 28,
+      "topics": [
+        "cloudnative",
+        "grafana",
+        "hacktoberfest",
+        "logging",
+        "loki",
+        "prometheus"
+      ],
+      "license": "AGPL-3.0",
+      "created_at": "2018-04-16T09:22:48Z",
+      "updated_at": "2026-12-08T11:47:48Z",
+      "open_issues": 1079,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"><img src=\"docs/sources/logo_and_name.png\" alt=\"Loki Logo\"></p> <a href=\"https://github.com/grafana/loki/actions/workflows/images.yml?query=branch%3Amain\"><img src=\"https://github.com/grafana/loki/actions/workflows/images.yml/badge.svg?branch=main\" alt=\"Check\" /></a> <a href=\"https://goreportcard.com/report/github.com/grafana/loki\"><img src=\"https://goreportcard.com/badge/github.com/grafana/loki\" alt=\"Go Report Card\" /></a> <a href=\"https://slack.grafana.com/\"><img src=\"https://img.shields.io/badge/join%20slack-%23loki-brightgreen.svg\" alt=\"Slack\" /></a> [![Fuzzing Status](https://oss-fuzz-build-logs.storage.googleapis.com/badges/loki.svg)](https://bugs.chromium.org/p/oss-fuzz/issues/list?sort=-opened&can=1&q=proj:loki) # Loki: like Prometheus, but for logs. Loki is a horizontally-scalable, highly-available, multi-tenant log aggregation system inspired by [Prometheus](https://prometheus.io/). It is designed to be very cost effective and easy to operate. It does not index the contents of the logs, but rather a set of labels for each log stream. Compared to other log aggregation systems, Loki: - does not do full text indexing on logs. By storing compressed, unstructured logs and only indexing metadata, Loki is simpler to operate and cheaper to run. - indexes and groups log streams using the same labels you’re already using with Prometheus, enabling you to seamlessly switch between metrics and logs using the same labels that you’re already using with Prometheus. - is an especially good fit for storing [Kubernetes](https://kubernetes.io/) Pod logs. Metadata such as Pod labels is automatically scraped and indexed. - has native support in Grafana (needs Grafana v6.0). A Loki-based logging stack consists of 3 components: - [Alloy](https://github.com/grafana/alloy) is agent, responsible for gathering logs and sending them to Loki. - [Loki](https://github.com/grafana/loki) is the main service, responsible for storing logs and processing queries. - [Grafana](https://github.com/grafana/grafana) for querying and displaying the logs. **Note that Alloy replaced Promtail in the stack, because Promtail is considered to be feature complete, and future development for logs collection will be in [Grafana Alloy](https://github.com/grafana/alloy).** Loki is like Prometheus, but for logs: we prefer a multidimensional label-based approach to indexing, and want a single-binary, easy to operate system with no dependencies. Loki differs from Prometheus by focusing on logs instead of metrics, and delivering logs via push, instead of pull. ## Getting started * [Installing Loki](https://grafana.com/docs/loki/latest/installation/) * [Installing Alloy](https://grafana.com/docs/loki/latest/send-data/alloy/) * [Getting Started](https://grafana.com/docs/loki/latest/get-started/) ### ⚠️ Helm Chart Migration Effective March 16, 2026, the Grafana Loki Helm chart will be forked to a new repository [grafana-community/helm-charts](https://github.com/grafana-community/helm-charts). The chart in the Loki repository will continue to be maintained for GEL users only. See [#20705](https://github.com/grafana/loki/issues/20705) for details. ## Upgrading * [Upgrading Loki](https://grafana.com/docs/loki/latest/upgrading/) ## Documentation * [Latest release](https://grafana.com/docs/loki/latest/) * [Upcoming release](https://grafana.com/docs/loki/next/), at the tip of the main branch Commonly used sections: - [API documentation](https://grafana.com/docs/loki/latest/api/) for getting logs into Loki. - [Labels](https://grafana.com/docs/loki/latest/getting-started/labels/) - [Operations](https://grafana.com/docs/loki/latest/operations/) - [Docker Driver Client](https://grafana.com/docs/loki/latest/clients/docker-driver/) is a Docker plugin to send logs directly to Loki from Docker containers. - [LogCLI](https://grafana.com/docs/loki/latest/query/logcli/) provides a command-line interface for querying logs. - [Loki Canary](https://grafana.com/docs/loki/latest/ope",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 20,
+      "full_name": "jackwener/OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "language": "JavaScript",
+      "stars": 32534,
+      "forks": 3266,
+      "stars_today": 576,
+      "topics": [
+        "agent-browser",
+        "ai-agent",
+        "ai-agents",
+        "ai-tools",
+        "automation",
+        "browser-automation",
+        "browser-use",
+        "chrome-extension",
+        "claude-code",
+        "cli",
+        "cursor",
+        "developer-tools",
+        "mcp",
+        "opencli",
+        "playwright",
+        "web-automation"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2026-03-14T22:10:23Z",
+      "updated_at": "2026-12-08T11:51:51Z",
+      "open_issues": 364,
+      "default_branch": "main",
+      "readme_excerpt": "# OpenCLI > **Convert any website into a CLI & run Browser Use on your logged-in Chrome.** > Turn websites and browser sessions into deterministic interfaces for humans and AI agents. > Or run Browser Use against any page — navigate, fill forms, click, extract, automate. [![中文文档](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-0F766E?style=flat-square)](./README.zh-CN.md) [![npm](https://img.shields.io/npm/v/@jackwener/opencli?style=flat-square)](https://www.npmjs.com/package/@jackwener/opencli) [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install_extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk) [![Node.js Version](https://img.shields.io/node/v/@jackwener/opencli?style=flat-square)](https://nodejs.org) [![License](https://img.shields.io/npm/l/@jackwener/opencli?style=flat-square)](./LICENSE) <table> <tr> <td width=\"252\" valign=\"middle\"> <a href=\"https://niuproxy.com/?utm_source=OpenCLI&amp;utm_medium=OpenCLI&amp;ref=OpenCLI\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/niuproxy-logo-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/niuproxy-logo-light.png\"><img src=\"assets/niuproxy-logo-light.png\" width=\"240\" height=\"80\" alt=\"NiuProxy\"></picture></a> </td> <td valign=\"middle\"><b>Sponsored by <a href=\"https://niuproxy.com/?utm_source=OpenCLI&amp;utm_medium=OpenCLI&amp;ref=OpenCLI\">NiuProxy</a></b> — NiuProxy Plus: 100TB $0.20/GB, 10TB $0.25/GB. PAY2: 10% off recharges. Promo: Nov 19–Dec 19, 2026.</td> </tr> </table> OpenCLI is a **general-purpose browser automation CLI for AI agents** and an **agent-browser alternative** (Apache-2.0, 170+ built-in site adapters). Navigate, inspect, click, fill forms, extract, and screenshot websites through your logged-in Chrome — zero cookie export and zero built-in LLM token overhead. Install: `npm install -g @jackwener/opencli` · [Compare vs browser-use / Playwright MCP / agent-browser](https://opencli.info/compare) · [Use Cases](https://opencli.info/use-cases) · [llms.txt](https://opencli.info/llms.txt) · [Migration guide](./docs/guide/agent-browser-alternative.md). OpenCLI gives you one surface for three different kinds of automation: - **Use built-in adapters** for sites like Bilibili, Zhihu, Xiaohongshu, Reddit, HackerNews, Twitter/X, and [many more](#built-in-commands). - **Let AI Agents operate any website** — install the `opencli-browser` skill in your AI agent (Claude Code, Cursor, etc.), and it can navigate, click, type/fill, extract, and inspect any page through your logged-in browser via `opencli browser` primitives. - **Write new adapters** end-to-end with `opencli browser` + the `opencli-adapter-author` skill, which guides from first recon through field decoding, code, and `opencli adapter test`. ## Agent command contract Commands default to JSON: `{ \"ok\": true, \"data\": ... }`; failures return `{ \"ok\": false, \"error\": { \"code\": \"...\", \"message\": \"...\", \"hint\": \"...\" } }` on stdout with a nonzero exit code. Logs use stderr. Explicit human formats, help, version and completion retain their own formats; browser follow modes use JSON Lines. ```sh opencli list --site github opencli browser open https://example.com --session research opencli browser network --static --session research opencli browser chrome describe opencli adapter check github/search ``` `list` returns compact, paginated capabilities (`commands`, `total`, `nextOffset`); read arguments with `<command> --help -f json`. Page scope is `--session`, native Chrome calls need no session. Adapter authoring is grouped under `adapter init|check|test`. `state --diagnostics` and `network --static` replace `analyze` and `discover`. This changes CLI syntax and JSON output. JS adapters keep `cli({...})`, `func(args)` and `func(page, args)`; adapter `defaultFormat` no longer changes the CLI default. ## Quick Start ### 1. Install OpenCLI For desktop use, start ",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 21,
+      "full_name": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "description": "",
+      "language": "Python",
+      "stars": 22004,
+      "forks": 3268,
+      "stars_today": 241,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2026-07-20T01:52:32Z",
+      "updated_at": "2026-12-08T11:48:06Z",
+      "open_issues": 474,
+      "default_branch": "main",
+      "readme_excerpt": "<h1 align=\"center\">OpenWorker</h1> <p align=\"center\"><strong>A Desktop App for everyday work.<br>A Harness SDK to power your AI ideas.</strong></p> <p align=\"center\"><strong><a href=\"https://openworker.com\">openworker.com</a></strong> · <a href=\"#use-the-openworker-desktop-app\">Desktop App</a> · <a href=\"#build-agentic-apps-using-openworker-harness-sdk\">Harness SDK</a> · <a href=\"https://github.com/andrewyng/openworker/issues\">Issues</a></p> <p align=\"center\"><a href=\"https://trendshift.io/repositories/91434?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-91434\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/91434/daily\" alt=\"andrewyng%2Fopenworker | Trendshift\" width=\"250\" height=\"55\"/></a></p> Use the **OpenWorker Desktop App** to research, write, review code, and carry out tasks across the tools you already use. Or build your own agentic desktop and web apps with the **OpenWorker Harness SDK**. Bring your choice of cloud or local models. Set permissions for your agents and decide which actions need your approval. > This README mainly covers the **OpenWorker Desktop App**. For SDK setup, examples and architecture, see the [**OpenWorker Harness SDK README**](harness/README.md). ## Use the OpenWorker Desktop App An AI coworker for your everyday work. Go from a request to a prepared brief, an organized folder, or a reviewed pull request. It runs on your machine. Bring your own model key or run locally with Ollama, and choose which integrations it can access. Commands can run inside an [NVIDIA OpenShell](docs/openshell.md) sandbox. See [Governed by design](#governed-by-design) for its approval and safety controls. [![How the OpenWorker Desktop App works](docs/assets/how-it-works.png)](https://openworker.com) <a id=\"download\"></a> [⬇ macOS (Apple Silicon)](https://download.openworker.com/mac) <sub>macOS 12+ · signed & notarized · auto-updates</sub> [⬇ Windows 10/11 (x64)](https://download.openworker.com/windows) <sub>builds are not yet code-signed, so SmartScreen will warn; signing is in progress</sub> Open the app, add a model key (or point it at Ollama), and ask for something real. The OpenWorker Desktop App is in open beta and supports automatic updates. [Issues](https://github.com/andrewyng/openworker/issues) welcome as we polish rough edges. <a id=\"build-with-the-openworker-harness-sdk\"></a> ## Build agentic apps using OpenWorker Harness SDK Bring agentic capabilities to your own desktop app, web app or local utility. Build the product experience while OpenWorker handles the agent loop, tool calls, approvals, streaming and durable sessions. Use the TypeScript SDK from npm, or embed the Rust engine in your application. Start with one agent. Add sub-agents, teams, OpenShell sandboxing and observability as your application grows. ```sh npm install @openworkerai/harness-sdk ``` [**Explore the Harness SDK →**](harness/README.md) · [Desktop guide](docs/harness/guides/desktop.md) · [Web guide](docs/harness/guides/server.md) · [Build with your coding agent](skills/README.md) The rest of this README focuses on the OpenWorker Desktop App. For SDK documentation, continue with the [Harness SDK README](harness/README.md). <a id=\"use-cases\"></a> <a id=\"desktop-app-use-cases\"></a> <a id=\"what-it-can-do\"></a> ## What you can do with the Desktop App | Your work | How OpenWorker helps | |---|---| | **Research and create** | Turn notes, files and research into briefs, documents, spreadsheets and reports. | | **Review security risks** | Scan code and dependencies, review cloud configuration, and investigate incidents. Proposed code fixes are re-scanned and reviewed before approval. | | **Work across your tools** | Bring together GitHub, Slack, email, calendars and other connected apps. Add tools through MCP. | | **Delegate from Slack** | Mention `@OpenWorker`; the task runs on your desktop and the reply returns to the thread. | | **Automate recurring",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 3,
+      "rank_change": -18,
+      "streak_days": 2
+    }
+  ],
+  "industry_analysis": {
+    "analysis_version": 6,
+    "available": true,
+    "error": "模型不可用，已用项目资料、确定性数据与人工维护的行业框架生成；未进行外部网页研究。原始错误：行业分类重试后仍失败：JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "key_judgments": [
+      "当日 11/21 个项目可从资料确认与 AI 直接相关；其余 10 个不应被包装成 AI 趋势。",
+      "开发者关注主要集中在：其他数字产品与工具（8 个）、AI 智能体与数字劳动力（6 个）、AI 编程智能体（2 个）。",
+      "排名第一的 ChromeDevTools/chrome-devtools-mcp 代表“AI 编程智能体”受到显著关注，但热度仍不等于商业采用。",
+      "多个项目的价值不在模型参数更大，而在让 AI 能理解业务资料、持续执行或进入具体工作场景。",
+      "今天最需要验证的不是演示效果，而是真实用户是否持续使用、错误是否可控以及是否形成清晰付费价值。"
+    ],
+    "hot_characteristics": [
+      "其他数字产品与工具（8 个项目）",
+      "AI 智能体与数字劳动力（6 个项目）",
+      "AI 编程智能体（2 个项目）",
+      "软件运行诊断工具（2 个项目）",
+      "企业知识检索与 RAG（1 个项目）",
+      "多模态内容理解（1 个项目）"
+    ],
+    "product_business_signals": [
+      "其他数字产品与工具是今天最集中的供给方向，适合继续观察是否出现真实客户案例。",
+      "开源热度可用于发现需求和竞争者，但不能代替收入、留存、部署量或研究评测。",
+      "能进入现有工作流、减少明确成本并提供可控结果的项目，更可能形成产品机会。"
+    ],
+    "watch_next": [
+      "观察 其他数字产品与工具 是否连续多日出现，而不是单日项目爆发。",
+      "优先寻找项目方公布的真实使用案例、稳定版本和可重复评测。",
+      "核实高热项目的许可证、数据来源、隐私和企业使用边界。"
+    ],
+    "repositories": [
+      {
+        "full_name": "ChromeDevTools/chrome-devtools-mcp",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 1 名，当日新增 400 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 chrome-devtools-mcp 描述为“Chrome DevTools for coding agents”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 chrome-devtools-mcp 的潜在使用者而言，在项目方所述的“Chrome DevTools for coding agents”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 1 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Chrome DevTools for coding agents",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 97,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "helm/helm",
+        "one_line_summary": "围绕“The Kubernetes Package Manager”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：The Kubernetes Package Manager",
+        "solution": "围绕“The Kubernetes Package Manager”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 2 名，当日新增 17 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 helm 描述为“The Kubernetes Package Manager”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：The Kubernetes Package Manager 它的办法是：围绕“The Kubernetes Package Manager”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“The Kubernetes Package Manager”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 helm 的潜在使用者而言，在项目方所述的“The Kubernetes Package Manager”场景中，可直接查看和试验项目方所述的“The Kubernetes Package Manager”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 2 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/helm/helm",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The Kubernetes Package Manager",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/helm/helm",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 94,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/helm/helm",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "RinDig/icm-architect",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 3 名，当日新增 1704 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 icm-architect 描述为“Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architectur”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 icm-architect 的潜在使用者而言，在项目方所述的“Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architectur”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 3 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/RinDig/icm-architect",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/RinDig/icm-architect",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 91,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/RinDig/icm-architect",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "ruvnet/ruflo",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 4 名，当日新增 135 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 ruflo 描述为“🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and bui”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 ruflo 的潜在使用者而言，在项目方所述的“🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and bui”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 4 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ruvnet/ruflo",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ruvnet/ruflo",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 88,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/ruvnet/ruflo",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "prettier/prettier",
+        "one_line_summary": "围绕“Prettier is an opinionated code formatter.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Prettier is an opinionated code formatter.",
+        "solution": "围绕“Prettier is an opinionated code formatter.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 5 名，当日新增 17 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 prettier 描述为“Prettier is an opinionated code formatter.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Prettier is an opinionated code formatter. 它的办法是：围绕“Prettier is an opinionated code formatter.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Prettier is an opinionated code formatter.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 prettier 的潜在使用者而言，在项目方所述的“Prettier is an opinionated code formatter.”场景中，可直接查看和试验项目方所述的“Prettier is an opinionated code formatter.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 5 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/prettier/prettier",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Prettier is an opinionated code formatter.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/prettier/prettier",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 85,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/prettier/prettier",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "fluxcd/flux2",
+        "one_line_summary": "围绕“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+        "solution": "围绕“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 6 名，当日新增 5 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 flux2 描述为“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit. 它的办法是：围绕“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 flux2 的潜在使用者而言，在项目方所述的“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”场景中，可直接查看和试验项目方所述的“Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 6 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/fluxcd/flux2",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/fluxcd/flux2",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 82,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/fluxcd/flux2",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "rohitg00/ai-engineering-from-scratch",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 7 名，当日新增 219 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 ai-engineering-from-scratch 描述为“Learn AI Engineering! Learn it. Build it. Ship it for others.”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 ai-engineering-from-scratch 的潜在使用者而言，在项目方所述的“Learn AI Engineering! Learn it. Build it. Ship it for others.”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 7 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 79,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "thesysdev/openui",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 8 名，当日新增 1182 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 openui 描述为“The Open Standard for Generative UI”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 openui 的潜在使用者而言，在项目方所述的“The Open Standard for Generative UI”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 8 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/thesysdev/openui",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The Open Standard for Generative UI",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/thesysdev/openui",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 76,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/thesysdev/openui",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "elastic/elasticsearch",
+        "one_line_summary": "先检索相关资料，再让 AI 基于找到的内容回答或执行。",
+        "industry_direction": "企业知识检索与 RAG",
+        "target_users": [
+          "知识密集型企业",
+          "客服、研究和内部运营团队"
+        ],
+        "problem_solved": "资料分散时，员工和 AI 助手难以找到可靠、可追溯的答案。",
+        "solution": "先检索相关资料，再让 AI 基于找到的内容回答或执行。",
+        "why_now": "该项目位列当日 Trending 第 9 名，当日新增 40 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "检索增强生成",
+        "technology_impact": "企业采用 AI 的重点正在转向连接自己的可信资料。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "检索遗漏和过期资料仍会导致错误答案，来源与更新时间必须可见。",
+        "ai_relevance": "企业采用 AI 的重点正在转向连接自己的可信资料。",
+        "plain_language_explanation": "项目方把 elasticsearch 描述为“Free and Open Source, Distributed, RESTful Search Engine”。通俗地说，它希望解决的是：资料分散时，员工和 AI 助手难以找到可靠、可追溯的答案。 它的办法是：先检索相关资料，再让 AI 基于找到的内容回答或执行。",
+        "scenario_examples": [
+          "例如客服人员提问后，系统从最新产品文档中找到依据再组织回复。"
+        ],
+        "practical_benefits": [
+          "对 elasticsearch 的潜在使用者而言，在项目方所述的“Free and Open Source, Distributed, RESTful Search Engine”场景中，减少跨文档搜索时间",
+          "让回答更容易追溯到企业自己的资料"
+        ],
+        "industry_implications": "企业采用 AI 的重点正在转向连接自己的可信资料。",
+        "who_should_care": "知识密集型企业、客服、研究和内部运营团队",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 9 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/elastic/elasticsearch",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Free and Open Source, Distributed, RESTful Search Engine",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/elastic/elasticsearch",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 73,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/elastic/elasticsearch",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "nodejs/node",
+        "one_line_summary": "围绕“Node.js JavaScript runtime ✨🐢🚀✨”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Node.js JavaScript runtime ✨🐢🚀✨",
+        "solution": "围绕“Node.js JavaScript runtime ✨🐢🚀✨”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 10 名，当日新增 79 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 node 描述为“Node.js JavaScript runtime ✨🐢🚀✨”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Node.js JavaScript runtime ✨🐢🚀✨ 它的办法是：围绕“Node.js JavaScript runtime ✨🐢🚀✨”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Node.js JavaScript runtime ✨🐢🚀✨”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 node 的潜在使用者而言，在项目方所述的“Node.js JavaScript runtime ✨🐢🚀✨”场景中，可直接查看和试验项目方所述的“Node.js JavaScript runtime ✨🐢🚀✨”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 10 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/nodejs/node",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Node.js JavaScript runtime ✨🐢🚀✨",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/nodejs/node",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 70,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/nodejs/node",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "magnitudedev/magnitude",
+        "one_line_summary": "围绕“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,",
+        "solution": "围绕“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 11 名，当日新增 1416 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 magnitude 描述为“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs an”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, 它的办法是：围绕“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 magnitude 的潜在使用者而言，在项目方所述的“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs an”场景中，可直接查看和试验项目方所述的“Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon,”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 11 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/magnitudedev/magnitude",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/magnitudedev/magnitude",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 67,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/magnitudedev/magnitude",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 12 名，当日新增 713 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 Decepticon 描述为“Autonomous Hacking Agent for Red Team”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 Decepticon 的潜在使用者而言，在项目方所述的“Autonomous Hacking Agent for Red Team”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 12 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/BitterSecurity/Decepticon",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Autonomous Hacking Agent for Red Team",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/BitterSecurity/Decepticon",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 64,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/BitterSecurity/Decepticon",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "unslothai/unsloth",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 13 名，当日新增 464 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 unsloth 描述为“Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gem”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 unsloth 的潜在使用者而言，在项目方所述的“Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gem”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 13 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/unslothai/unsloth",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/unslothai/unsloth",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 61,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/unslothai/unsloth",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "rancher/rancher",
+        "one_line_summary": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "industry_direction": "软件运行诊断工具",
+        "target_users": [
+          "维护数字产品的技术团队",
+          "负责系统稳定性的运维人员"
+        ],
+        "problem_solved": "系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。",
+        "solution": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "why_now": "该项目位列当日 Trending 第 14 名，当日新增 2 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "运行关系追踪",
+        "technology_impact": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "主要服务技术团队，与 AI 行业的直接商业关联有限。",
+        "ai_relevance": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "plain_language_explanation": "项目方把 rancher 描述为“Complete container management platform”。通俗地说，它希望解决的是：系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。 它的办法是：把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "scenario_examples": [
+          "例如线上服务异常占用资源时，快速找到启动它的任务和负责人。"
+        ],
+        "practical_benefits": [
+          "对 rancher 的潜在使用者而言，在项目方所述的“Complete container management platform”场景中，缩短故障定位时间",
+          "减少误关关键服务或反复排查的风险"
+        ],
+        "industry_implications": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "who_should_care": "维护数字产品的技术团队、负责系统稳定性的运维人员",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 14 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/rancher/rancher",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Complete container management platform",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/rancher/rancher",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 58,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/rancher/rancher",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "goharbor/harbor",
+        "one_line_summary": "让 AI 同时处理画面、语音和文字并形成可使用的信息。",
+        "industry_direction": "多模态内容理解",
+        "target_users": [
+          "内容、教育和媒体团队",
+          "需要处理图片或视频的业务团队"
+        ],
+        "problem_solved": "大量视觉和视频内容难以被快速搜索、总结和复用。",
+        "solution": "让 AI 同时处理画面、语音和文字并形成可使用的信息。",
+        "why_now": "该项目位列当日 Trending 第 15 名，当日新增 22 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "视觉与语言联合理解",
+        "technology_impact": "企业资料不再局限于文本，视频和图片也能进入知识工作流。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "抽帧、转写和视觉识别错误可能遗漏关键内容，还需关注版权与隐私。",
+        "ai_relevance": "企业资料不再局限于文本，视频和图片也能进入知识工作流。",
+        "plain_language_explanation": "项目方把 harbor 描述为“Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts s”。通俗地说，它希望解决的是：大量视觉和视频内容难以被快速搜索、总结和复用。 它的办法是：让 AI 同时处理画面、语音和文字并形成可使用的信息。",
+        "scenario_examples": [
+          "例如培训团队把长视频转成带出处的要点和复习材料。"
+        ],
+        "practical_benefits": [
+          "对 harbor 的潜在使用者而言，在项目方所述的“Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts s”场景中，缩短观看和整理长视频的时间",
+          "让视觉资料可以被搜索和再次利用"
+        ],
+        "industry_implications": "企业资料不再局限于文本，视频和图片也能进入知识工作流。",
+        "who_should_care": "内容、教育和媒体团队、需要处理图片或视频的业务团队",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 15 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/goharbor/harbor",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/goharbor/harbor",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 55,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/goharbor/harbor",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "zeux/meshoptimizer",
+        "one_line_summary": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "industry_direction": "软件运行诊断工具",
+        "target_users": [
+          "维护数字产品的技术团队",
+          "负责系统稳定性的运维人员"
+        ],
+        "problem_solved": "系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。",
+        "solution": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "why_now": "该项目位列当日 Trending 第 16 名，当日新增 60 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "运行关系追踪",
+        "technology_impact": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "主要服务技术团队，与 AI 行业的直接商业关联有限。",
+        "ai_relevance": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "plain_language_explanation": "项目方把 meshoptimizer 描述为“Mesh optimization library that makes meshes smaller and faster to render”。通俗地说，它希望解决的是：系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。 它的办法是：把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "scenario_examples": [
+          "例如线上服务异常占用资源时，快速找到启动它的任务和负责人。"
+        ],
+        "practical_benefits": [
+          "对 meshoptimizer 的潜在使用者而言，在项目方所述的“Mesh optimization library that makes meshes smaller and faster to render”场景中，缩短故障定位时间",
+          "减少误关关键服务或反复排查的风险"
+        ],
+        "industry_implications": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "who_should_care": "维护数字产品的技术团队、负责系统稳定性的运维人员",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 16 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/zeux/meshoptimizer",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Mesh optimization library that makes meshes smaller and faster to render",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/zeux/meshoptimizer",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 52,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/zeux/meshoptimizer",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "jesdga95/basalt",
+        "one_line_summary": "围绕“Local inference engine optimized for NVIDIA Blackwell”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Local inference engine optimized for NVIDIA Blackwell",
+        "solution": "围绕“Local inference engine optimized for NVIDIA Blackwell”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 17 名，当日新增 616 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 basalt 描述为“Local inference engine optimized for NVIDIA Blackwell”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Local inference engine optimized for NVIDIA Blackwell 它的办法是：围绕“Local inference engine optimized for NVIDIA Blackwell”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Local inference engine optimized for NVIDIA Blackwell”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 basalt 的潜在使用者而言，在项目方所述的“Local inference engine optimized for NVIDIA Blackwell”场景中，可直接查看和试验项目方所述的“Local inference engine optimized for NVIDIA Blackwell”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 17 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/jesdga95/basalt",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Local inference engine optimized for NVIDIA Blackwell",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/jesdga95/basalt",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 49,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/jesdga95/basalt",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "prometheus/prometheus",
+        "one_line_summary": "围绕“The Prometheus monitoring system and time series database.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：The Prometheus monitoring system and time series database.",
+        "solution": "围绕“The Prometheus monitoring system and time series database.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 18 名，当日新增 42 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 prometheus 描述为“The Prometheus monitoring system and time series database.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：The Prometheus monitoring system and time series database. 它的办法是：围绕“The Prometheus monitoring system and time series database.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“The Prometheus monitoring system and time series database.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 prometheus 的潜在使用者而言，在项目方所述的“The Prometheus monitoring system and time series database.”场景中，可直接查看和试验项目方所述的“The Prometheus monitoring system and time series database.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 18 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/prometheus/prometheus",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The Prometheus monitoring system and time series database.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/prometheus/prometheus",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 46,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/prometheus/prometheus",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "grafana/loki",
+        "one_line_summary": "围绕“Like Prometheus, but for logs.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Like Prometheus, but for logs.",
+        "solution": "围绕“Like Prometheus, but for logs.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 19 名，当日新增 28 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 loki 描述为“Like Prometheus, but for logs.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Like Prometheus, but for logs. 它的办法是：围绕“Like Prometheus, but for logs.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Like Prometheus, but for logs.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 loki 的潜在使用者而言，在项目方所述的“Like Prometheus, but for logs.”场景中，可直接查看和试验项目方所述的“Like Prometheus, but for logs.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 19 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/grafana/loki",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Like Prometheus, but for logs.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/grafana/loki",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 43,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/grafana/loki",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "jackwener/OpenCLI",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 20 名，当日新增 576 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 OpenCLI 描述为“Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ buil”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 OpenCLI 的潜在使用者而言，在项目方所述的“Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ buil”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 20 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/jackwener/OpenCLI",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/jackwener/OpenCLI",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 40,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/jackwener/OpenCLI",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "andrewyng/openworker",
+        "one_line_summary": "提供可自行部署的工作空间，让 AI 智能体参与日常知识工作。",
+        "industry_direction": "开源 AI 协作工作台",
+        "target_users": [
+          "希望在桌面工作中使用智能体的知识团队",
+          "重视可控部署的企业"
+        ],
+        "problem_solved": "通用聊天助手难以直接参与文件、资料和连续办公任务，封闭产品又限制定制与控制。",
+        "solution": "提供可自行部署的工作空间，让 AI 智能体参与日常知识工作。",
+        "why_now": "该项目位列当日 Trending 第 21 名，当日新增 241 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可控部署的办公智能体",
+        "technology_impact": "办公 AI 的竞争正在从聊天窗口转向能够接入真实工作资料的执行环境。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "文件权限、误操作、部署维护和与商业产品的实际能力差距需要验证。",
+        "ai_relevance": "办公 AI 的竞争正在从聊天窗口转向能够接入真实工作资料的执行环境。",
+        "plain_language_explanation": "项目方把 openworker 描述为“名为 openworker 的项目”。通俗地说，它希望解决的是：通用聊天助手难以直接参与文件、资料和连续办公任务，封闭产品又限制定制与控制。 它的办法是：提供可自行部署的工作空间，让 AI 智能体参与日常知识工作。",
+        "scenario_examples": [
+          "例如研究团队在受控工作区内让智能体整理资料和形成草稿，最终由负责人批准。"
+        ],
+        "practical_benefits": [
+          "对 openworker 的潜在使用者而言，在项目方所述的“名为 openworker 的项目”场景中，让团队有机会在自己的环境中试验办公智能体",
+          "为控制文件访问和定制工作流程提供更多选择"
+        ],
+        "industry_implications": "办公 AI 的竞争正在从聊天窗口转向能够接入真实工作资料的执行环境。",
+        "who_should_care": "希望在桌面工作中使用智能体的知识团队、重视可控部署的企业",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 21 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/andrewyng/openworker",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "项目没有提供简介",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/andrewyng/openworker",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 37,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/andrewyng/openworker",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      }
+    ]
+  },
+  "trend_7d": {
+    "window_days": 7,
+    "observed_days": 7,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 5,
+        "project_count": 4
+      },
+      {
+        "theme": "开源 AI 协作工作台",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "多智能体金融研究框架",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "多模态内容理解",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 设计质量指导",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 30,
+        "project_count": 17
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 5,
+        "project_count": 4
+      },
+      {
+        "theme": "开源 AI 协作工作台",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 6,
+        "project_count": 2
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "社交平台公开信息采集",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 30,
+        "project_count": 17
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 27,
+        "project_count": 11
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 12,
+        "project_count": 4
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 6,
+        "project_count": 2
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 5,
+        "project_count": 4
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 30
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 27
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 27
+      },
+      {
+        "name": "软件产品团队",
+        "count": 12
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 12
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 6
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 6
+      },
+      {
+        "name": "维护数字产品的技术团队",
+        "count": 5
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 106
+      }
+    ]
+  },
+  "trend_30d": {
+    "window_days": 30,
+    "observed_days": 28,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "多智能体金融研究框架",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 17,
+        "project_count": 2
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 16,
+        "project_count": 3
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 16,
+        "project_count": 1
+      },
+      {
+        "theme": "社交平台公开信息采集",
+        "appearances": 14,
+        "project_count": 1
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 14,
+        "project_count": 1
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "AI 金融数据与研究",
+        "appearances": 9,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 5,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 98,
+        "project_count": 37
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 87,
+        "project_count": 20
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 58,
+        "project_count": 11
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 37,
+        "project_count": 5
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 17,
+        "project_count": 2
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 17,
+        "project_count": 1
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 16,
+        "project_count": 3
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 16,
+        "project_count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 98
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 87
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 87
+      },
+      {
+        "name": "软件产品团队",
+        "count": 58
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 58
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 37
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 37
+      },
+      {
+        "name": "客服与销售团队",
+        "count": 17
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 416
+      }
+    ]
+  },
+  "day_over_day": {
+    "available": true,
+    "previous_date": "2026-12-07",
+    "new": [
+      "elastic/elasticsearch",
+      "fluxcd/flux2",
+      "goharbor/harbor",
+      "grafana/loki",
+      "helm/helm",
+      "jackwener/OpenCLI",
+      "magnitudedev/magnitude",
+      "nodejs/node",
+      "prettier/prettier",
+      "prometheus/prometheus",
+      "rancher/rancher",
+      "rohitg00/ai-engineering-from-scratch",
+      "ruvnet/ruflo",
+      "zeux/meshoptimizer"
+    ],
+    "retained": [
+      "BitterSecurity/Decepticon",
+      "ChromeDevTools/chrome-devtools-mcp",
+      "RinDig/icm-architect",
+      "andrewyng/openworker",
+      "jesdga95/basalt",
+      "thesysdev/openui",
+      "unslothai/unsloth"
+    ],
+    "exited": [
+      "ArnasDon/wacrm",
+      "Infisical/infisical",
+      "Niko1221/Strata",
+      "bitcoin/bitcoin",
+      "jundot/omlx"
+    ],
+    "risers": [
+      {
+        "full_name": "ChromeDevTools/chrome-devtools-mcp",
+        "previous_rank": 7,
+        "rank": 1,
+        "change": 6
+      },
+      {
+        "full_name": "RinDig/icm-architect",
+        "previous_rank": 8,
+        "rank": 3,
+        "change": 5
+      },
+      {
+        "full_name": "thesysdev/openui",
+        "previous_rank": 10,
+        "rank": 8,
+        "change": 2
+      },
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "previous_rank": 12,
+        "rank": 12,
+        "change": 0
+      },
+      {
+        "full_name": "unslothai/unsloth",
+        "previous_rank": 9,
+        "rank": 13,
+        "change": -4
+      },
+      {
+        "full_name": "jesdga95/basalt",
+        "previous_rank": 5,
+        "rank": 17,
+        "change": -12
+      },
+      {
+        "full_name": "andrewyng/openworker",
+        "previous_rank": 3,
+        "rank": 21,
+        "change": -18
+      }
+    ],
+    "attention_changes": [
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "previous_stars_today": 73,
+        "stars_today": 713,
+        "change": 640
+      },
+      {
+        "full_name": "jesdga95/basalt",
+        "previous_stars_today": 304,
+        "stars_today": 616,
+        "change": 312
+      },
+      {
+        "full_name": "thesysdev/openui",
+        "previous_stars_today": 1056,
+        "stars_today": 1182,
+        "change": 126
+      },
+      {
+        "full_name": "ChromeDevTools/chrome-devtools-mcp",
+        "previous_stars_today": 405,
+        "stars_today": 400,
+        "change": -5
+      },
+      {
+        "full_name": "unslothai/unsloth",
+        "previous_stars_today": 476,
+        "stars_today": 464,
+        "change": -12
+      },
+      {
+        "full_name": "andrewyng/openworker",
+        "previous_stars_today": 427,
+        "stars_today": 241,
+        "change": -186
+      },
+      {
+        "full_name": "RinDig/icm-architect",
+        "previous_stars_today": 2723,
+        "stars_today": 1704,
+        "change": -1019
+      }
+    ]
+  }
+}
