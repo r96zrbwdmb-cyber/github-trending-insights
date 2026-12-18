@@ -1,0 +1,1429 @@
+{
+  "date": "2026-12-18",
+  "source": "https://github.com/trending?since=daily",
+  "repository_count": 11,
+  "repositories": [
+    {
+      "rank": 1,
+      "full_name": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 11549,
+      "forks": 1356,
+      "stars_today": 1248,
+      "topics": [],
+      "license": "",
+      "created_at": "2026-03-04T21:52:32Z",
+      "updated_at": "2026-12-18T06:39:14Z",
+      "open_issues": 106,
+      "default_branch": "main",
+      "readme_excerpt": "# Plugins This repository contains a curated collection of Codex plugin examples. Each plugin lives under `plugins/<name>/` with a required `.codex-plugin/plugin.json` manifest and optional companion surfaces such as `skills/`, `.app.json`, `.mcp.json`, plugin-level `agents/`, `commands/`, `hooks.json`, `assets/`, and other supporting files. The default marketplace lives at `.agents/plugins/marketplace.json` and points at the standard `plugins/` directory. API key login users have a separate marketplace at `.agents/plugins/api_marketplace.json`. Highlighted richer examples in this repo include: - `plugins/figma` for `use_figma`, Code to Canvas, Code Connect, and design system rules - `plugins/notion` for planning, research, meetings, and knowledge capture - `plugins/build-ios-apps` for SwiftUI implementation, refactors, performance, and debugging - `plugins/build-macos-apps` for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance - `plugins/build-web-apps` for deployment, UI, payments, and database workflows - `plugins/expo` for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions - `plugins/netlify`, `plugins/remotion`, and `plugins/google-slides` for additional public skill- and MCP-backed plugin bundles",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 1,
+      "rank_change": 0,
+      "streak_days": 3
+    },
+    {
+      "rank": 2,
+      "full_name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 351167,
+      "forks": 29774,
+      "stars_today": 1347,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2026-02-03T11:15:53Z",
+      "updated_at": "2026-12-18T06:39:10Z",
+      "open_issues": 229,
+      "default_branch": "main",
+      "readme_excerpt": "<p> <a href=\"https://www.aihero.dev/s/skills-newsletter\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\"> <img alt=\"Skills\" src=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\" width=\"369\"> </picture> </a> </p> # Skills For Real Engineers [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills) My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy. If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter: [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter) ## Installation (30-second setup) A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice. ### 1. Get the skills <details> <summary><strong>Claude Code</strong></summary> ```bash claude plugin install mattpocock-skills@claude-plugins-official ``` Updates itself by default. </details> <details> <summary><strong>Codex</strong></summary> ```bash codex plugin marketplace add mattpocock/skills codex plugin add mattpocock-skills@mattpocock ``` Updates itself at startup. </details> <details> <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary> ```bash copilot plugin marketplace add mattpocock/skills copilot plugin install mattpocock-skills@mattpocock ``` Then, once, add to `~/.copilot/settings.json`: ```json { \"extraKnownMarketplaces\": { \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true } } } ``` In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily. </details> <details> <summary><strong>Gemini CLI</strong> (manual updates)</summary> ```bash gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity ``` Re-run both commands to update. </details> <details> <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary> ```bash npx skills@latest add mattpocock/skills -a <agent> # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose ``` When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills. To install one skill exactly as it was at a commit, pin the installer and use the full SHA: ```bash npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy ``` `skills-lock.json` records the commit it came from. </details> ### 2. Run `/setup-matt-pocock-skills` In your agent, run it once per repo. It will: - Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe) - Ask you what labels you apply to tickets when you triage them (`/triage` uses labels) - Ask you where you want to save any docs we create ### 3. Bam - you're ready to go. ## Why These Skills Exist I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents. ### #1: The Agent Didn't Do What I ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 5,
+      "rank_change": 3,
+      "streak_days": 3
+    },
+    {
+      "rank": 3,
+      "full_name": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 72812,
+      "forks": 7114,
+      "stars_today": 1265,
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "agentic-engineering",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "best-practices",
+        "boris",
+        "claude",
+        "claude-ai",
+        "claude-code",
+        "claude-code-agents",
+        "claude-code-best-practices",
+        "claude-code-commands",
+        "claude-code-skills",
+        "context-engineering",
+        "pakistan",
+        "pakistani-developer",
+        "vibe-coding"
+      ],
+      "license": "MIT",
+      "created_at": "2025-10-31T14:15:28Z",
+      "updated_at": "2026-12-18T06:39:05Z",
+      "open_issues": 70,
+      "default_branch": "main",
+      "readme_excerpt": "# claude-code-best-practice from vibe coding to agentic engineering - practice makes claude perfect ![updated with Claude Code](https://img.shields.io/badge/updated_with_Claude_Code-Dec%2018%2C%202026%209%3A39%20AM%20PKT-white?style=flat&labelColor=555) <a href=\"https://github.com/shanraisshan/claude-code-best-practice/stargazers\"><img src=\"https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=flat&label=%E2%98%85&labelColor=555&color=white\" alt=\"GitHub Stars\"></a><br> [![Best Practice](!/tags/best-practice.svg)](best-practice/) [![Implemented](!/tags/implemented.svg)](implementation/) [![Orchestration Workflow](!/tags/orchestration-workflow.svg)](orchestration-workflow/orchestration-workflow.md) [![Claude](!/tags/claude.svg)](https://code.claude.com/docs) [![Boris](!/tags/boris-cherny.svg)](#-tips-and-tricks) [![Community](!/tags/community.svg)](#-subscribe) ![Click on these badges below to see the actual sources](!/tags/click-badges.svg)<br> <img src=\"!/tags/a.svg\" height=\"14\"> = Agents · <img src=\"!/tags/c.svg\" height=\"14\"> = Commands · <img src=\"!/tags/s.svg\" height=\"14\"> = Skills <p align=\"center\"> <img src=\"!/claude-jumping.svg\" alt=\"Claude Code mascot jumping\" width=\"120\" height=\"100\"><br> <a href=\"https://github.com/trending\"><img src=\"!/root/github-trending-day.svg\" alt=\"GitHub Trending #1 Repository Of The Day\"></a> </p> <p align=\"center\"> <img src=\"!/root/supported-label.svg\" alt=\"Supported by:\" height=\"34\">&nbsp;&nbsp;<a href=\"https://disrupt.com/?utm_source=github&utm_campaign=shayan_claude_code_best_practice\"><img src=\"!/root/supported-disrupt.svg\" alt=\"Disrupt.com — Ventures Reimagined\" height=\"34\"></a>&nbsp;&nbsp;<a href=\"https://www.articos.com/?utm_source=github&utm_medium=sponsorship&utm_campaign=shayan_claude_code_best_practice\"><img src=\"!/root/supported-articos.svg\" alt=\"Articos — Synthetic user research\" height=\"34\"></a> </p> <p align=\"center\"> <img src=\"!/root/boris-slider.gif\" alt=\"Boris Cherny on Claude Code\" width=\"600\"><br> Boris Cherny on X (<a href=\"https://x.com/bcherny/status/2007179832300581177\">tweet 1</a> · <a href=\"https://x.com/bcherny/status/2017742741636321619\">tweet 2</a> · <a href=\"https://x.com/bcherny/status/2021699851499798911\">tweet 3</a>) </p> > [!TIP] > Visit the [**How to Use**](#how-to-use) section to take full advantage of this repo. ## 🧠 CONCEPTS | Feature | Location | Description | |---------|----------|-------------| | <img src=\"!/tags/a.svg\" height=\"14\"> [**Subagents**](https://code.claude.com/docs/en/sub-agents) | `.claude/agents/<name>.md` | [![Best Practice](!/tags/best-practice.svg)](best-practice/claude-subagents.md) [![Implemented](!/tags/implemented.svg)](implementation/claude-subagents-implementation.md) | | <img src=\"!/tags/c.svg\" height=\"14\"> [**Commands**](https://code.claude.com/docs/en/commands) | `.claude/commands/<name>.md` | [![Best Practice](!/tags/best-practice.svg)](best-practice/claude-commands.md) [![Implemented](!/tags/implemented.svg)](implementation/claude-commands-implementation.md) | | <img src=\"!/tags/s.svg\" height=\"14\"> [**Skills**](https://code.claude.com/docs/en/skills) | `.claude/skills/<name>/SKILL.md` | [![Best Practice](!/tags/best-practice.svg)](best-practice/claude-skills.md) [![Implemented](!/tags/implemented.svg)](implementation/claude-skills-implementation.md) [Official Skills](https://github.com/anthropics/skills/tree/main/skills) · [Skills for Mono-repos](reports/claude-skills-for-larger-mono-repos.md) | | [**Workflows**](https://code.claude.com/docs/en/common-workflows) | [`.claude/commands/weather-orchestrator.md`](.claude/commands/weather-orchestrator.md) | [![Orchestration Workflow](!/tags/orchestration-workflow.svg)](orchestration-workflow/orchestration-workflow.md) | | [**Hooks**](https://code.claude.com/docs/en/hooks) | `.claude/hooks/` | [![Best Practice](!/tags/best-practice.svg)](https://github.com/shanraisshan/claude-code-hooks) [![Implemented](!/tags/implemented.svg)](https://github.com/shanrais",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 4,
+      "rank_change": 1,
+      "streak_days": 3
+    },
+    {
+      "rank": 4,
+      "full_name": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "language": "Python",
+      "stars": 6176,
+      "forks": 656,
+      "stars_today": 265,
+      "topics": [
+        "gemini",
+        "gemini-api",
+        "skills"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2026-02-06T04:17:28Z",
+      "updated_at": "2026-12-18T06:36:51Z",
+      "open_issues": 24,
+      "default_branch": "main",
+      "readme_excerpt": "# Gemini API skills A library of skills for the Gemini API, SDK and model interactions. ## About LLMs have fixed knowledge, being trained at a specific point in time. Software dev is fast paced and changes often, where new libraries are launched every day and best practices evolve quickly. This leaves a knowledge gap that language models can't solve on their own. For example, models don't know about themselves when they're trained, and they aren't necessarily aware of subtle changes in best practices (like [thought circulation](https://aistudio.google.com/docs/thought-signatures.md)) or SDK changes. [Skills](https://agentskills.io/) are a lightweight technique for adding relevant context to your agents. This repo contains skills related to building apps powered by the Gemini API. ### Performance Our evaluations found that adding this skill improved an agent's ability to generate correct API code following best practices to 87% with Gemini 3 Flash and 96% with Gemini 3.1 Pro. For more details, see our blog post: [Closing the knowledge gap with agent skills](https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/). ## Skills in this repo > [!IMPORTANT] > The `vertex-ai-api-dev` skill has moved to > [skills/cloud/gemini-api](https://github.com/google/skills/tree/main/skills/cloud/gemini-api). | Skill | Description | | :--- | :--- | | [`gemini-api-dev`](skills/gemini-api-dev) | Skill for building apps with the [Gemini API](https://aistudio.google.com/docs/interactions-overview) (Interactions API and Decisions API). Covers text generation, multi-turn chat, streaming, function calling, structured output, calibrated decisions (`gemini-decision-2`), image generation and editing (`gemini-nano-banana-3` / Nano Banana 3), music generation and editing (`lyria-4`), audio transcription (`gemini-transcribe-1`), speech generation (TTS), Voice Design, Voice Replication, managed agents, Deep Research, deprecated model guardrails, and both Python and TypeScript SDKs. | | [`gemini-api-cli`](skills/gemini-api-cli) | Skill for calling the Gemini API from the shell with [`gemini-api`](https://github.com/google-gemini/gemini-api-cli). Covers text and media generation (`image`, `tts`, `music`, `video`), file and YouTube analysis, transcription, Deep Research, Antigravity sandboxes, and `--jq` / `--body` scripting. | | [`gemini-embeddings-rag`](skills/gemini-embeddings-rag) | Skill for building RAG with Gemini embeddings and File Search. Covers `gemini-embedding-2`, `gemini-embedding-001`, retrieval design, vector stores, File Search stores, metadata filters, and citations. | | [`gemini-live-api-dev`](skills/gemini-live-api-dev) | Skill for building real-time, bidirectional audio/video streaming apps with **Gemini Live 1** (`gemini-live-1`), **Gemini Live Duplex 1** (`gemini-live-duplex-1`), and the **Live Interactions API** (WebRTC and WebSocket on `v1beta`), alongside `BidiGenerateContent` (`gemini-live-1`, `gemini-4-live` for Free tier/history seeding, `gemini-4-live-translate`, and `gemini-transcribe-live-1`). Covers interaction-scoped ephemeral auth tokens, default voice `Fola`, voice activity detection, background reasoning, async tools, reconnection, live translation, and live transcription. | | [`gemini-omni-flash-api`](skills/gemini-omni-flash-api) | Specialized generative AI video skill focused on Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`), video editing, image and video referenced generation, first and last frame transitions, and video extensions (3s–10s per turn, up to 30s total) using the Interactions API. | | [`genie-4-live-world`](skills/genie-4-live-world) | Skill for building real-time interactive 3D/video world generation and simulation apps with Genie 4 (`models/genie-4`) over the Live Interactions API (`interactions.connect` via WebRTC and WebSocket), including ephemeral auth tokens, `world_setup`, keyboard `user_action` controls, and mid-session prompt steering. | ## Installation You can install these sk",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 5,
+      "full_name": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "description": "A fast, native Microsoft Teams chat client.",
+      "language": "Rust",
+      "stars": 3128,
+      "forks": 333,
+      "stars_today": 670,
+      "topics": [
+        "artcraft",
+        "gpui",
+        "ms-teams",
+        "rust"
+      ],
+      "license": "MIT",
+      "created_at": "2026-10-07T16:00:48Z",
+      "updated_at": "2026-12-18T06:34:55Z",
+      "open_issues": 309,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <img src=\"crates/app/assets/icon/teams-fast-256.png\" alt=\"Rusty Teams logo\" width=\"112\"> # Rusty Teams **A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.** [![Rust](https://img.shields.io/badge/Rust-2024-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![GPUI](https://img.shields.io/badge/UI-GPUI-c4642d)](https://www.gpui.rs/) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-3b3b3b)](#platforms) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE) [![Discord](https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white)](https://discord.gg/SPQQp3DCH) [Install](#install) · [Features](#features) · [How it works](#how-it-works) · [Roadmap](ROADMAP.md) · [Discord](https://discord.gg/SPQQp3DCH) <a href=\"https://youtu.be/TbThfI_MqEI\"><img src=\"site/assets/img/promo-youtube.jpg\" alt=\"Rusty Teams product tour on YouTube\" width=\"800\"></a> </div> > [!NOTE] > Unofficial, not affiliated with Microsoft. It uses the same web APIs as the Teams web app, which can change at any time. ## Install ```sh # Linux and macOS (recommended) curl -fsSL https://rusty-teams.app/install.sh | sh # macOS with Homebrew brew tap danieldaeschle/rusty-teams https://github.com/danieldaeschle/rusty-teams brew install --cask danieldaeschle/rusty-teams/rusty-teams # Nightly build of main curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly ``` On Windows, run the installer from [Releases](https://github.com/danieldaeschle/rusty-teams/releases). Then sign in with your work account: nothing to register, so it works in company tenants too. > [!NOTE] > The macOS app is not notarized yet ([#876](https://github.com/danieldaeschle/rusty-teams/issues/876)), so macOS blocks the first start. Allow it under System Settings > Privacy & Security > Open Anyway. A nightly updates to newer nightlies and then to the next release. Homebrew installs update with `brew upgrade`. ## Features <details> <summary><b>Chats and channels</b></summary> - Pin order, chat folders, hidden teams, Muted and Meeting chats sections - Channel posts as in Teams: one card per post, latest replies, inline reply, posts with a subject - Channel tabs, Shared tab, per-channel notifications - Read receipts, typing indicator, presence, own status and status message - Activity feed for messages, @mentions and reactions - Offline full-text search, `Ctrl+K` switcher </details> <details> <summary><b>Messages and composer</b></summary> - Send, edit, delete, react, quote-reply, forward, save, pin, @mentions - Images, files, link previews, GIFs, stickers, Adaptive Cards - Rich text with Markdown shortcuts, emoji picker, `:thumbsup:`-style shortcodes - Scheduled send (`Ctrl+Shift+Enter`), drafts survive a restart - Teams keyboard shortcuts, `Ctrl+.` lists them all </details> <details> <summary><b>Calls and meetings</b> <i>(still unstable)</i></summary> Expect dropped audio or video, failed joins and crashes. For an important call, keep Teams web or the official app at hand. - 1:1 and group calls, incoming call toast, missed calls in Activity - Join meetings from their chat: lobby, roster, speaking indicator - Video, screen sharing, background blur, live captions - Organizer controls: admit, mute, pin, spotlight, remove - Mini window while you read other chats </details> <details> <summary><b>Calendar</b></summary> - Outlook calendar, optionally merged with Google Calendar accounts </details> <details> <summary><b>Agents (MCP)</b></summary> - Local MCP server, off by default (Settings > MCP) - Agents read the chats you allow and propose replies or reactions. You send them, agents never do. - One-click setup for Claude Code, Codex CLI, Copilot CLI, VS Code and Cursor - Hand a message to a coding-agent CLI from the message toolbar </details> <details> <summary><b>App</b></summary> - Automatic updates on Windows, opt-in on Linux - Guest orgs: switch",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 2,
+      "rank_change": -3,
+      "streak_days": 3
+    },
+    {
+      "rank": 6,
+      "full_name": "gofiber/fiber",
+      "url": "https://github.com/gofiber/fiber",
+      "description": "⚡️ Express inspired web framework written in Go",
+      "language": "Go",
+      "stars": 41037,
+      "forks": 2253,
+      "stars_today": 385,
+      "topics": [
+        "express",
+        "expressjs",
+        "fast",
+        "fiber",
+        "flexible",
+        "framework",
+        "friendly",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "hacktoberfest2020",
+        "nodejs",
+        "performance",
+        "rest-api",
+        "web"
+      ],
+      "license": "MIT",
+      "created_at": "2020-01-16T03:59:20Z",
+      "updated_at": "2026-12-18T06:37:44Z",
+      "open_issues": 20,
+      "default_branch": "main",
+      "readme_excerpt": "<h1 align=\"center\"> <a href=\"https://gofiber.io\"> <picture> <source height=\"125\" media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/gofiber/docs/master/static/img/logo-dark.svg\"> <img height=\"125\" alt=\"Fiber\" src=\"https://raw.githubusercontent.com/gofiber/docs/master/static/img/logo.svg\"> </picture> </a> <br> <a href=\"https://pkg.go.dev/github.com/gofiber/fiber/v3#pkg-overview\"> <img src=\"https://img.shields.io/badge/%F0%9F%93%9A%20godoc-pkg-00ACD7.svg?color=00ACD7&style=flat-square\"> </a> <a href=\"https://goreportcard.com/report/github.com/gofiber/fiber/v3\"> <img src=\"https://img.shields.io/badge/%F0%9F%93%9D%20goreport-A%2B-75C46B?style=flat-square\"> </a> <a href=\"https://codecov.io/gh/gofiber/fiber\" > <img alt=\"Codecov\" src=\"https://img.shields.io/codecov/c/github/gofiber/fiber?token=3Cr92CwaPQ&style=flat-square&logo=codecov&label=codecov\"> </a> <a href=\"https://github.com/gofiber/fiber/actions?query=workflow%3ATest\"> <img src=\"https://img.shields.io/github/actions/workflow/status/gofiber/fiber/test.yml?branch=main&label=%F0%9F%A7%AA%20tests&style=flat-square&color=75C46B\"> </a> <a href=\"https://gofiber.github.io/fiber/benchmarks/\"> <img src=\"https://img.shields.io/badge/%F0%9F%93%8A%20benchmarks-charts-00ACD7.svg?style=flat-square\"> </a> <a href=\"https://docs.gofiber.io\"> <img src=\"https://img.shields.io/badge/%F0%9F%92%A1%20fiber-docs-00ACD7.svg?style=flat-square\"> </a> <a href=\"https://gofiber.io/discord\"> <img src=\"https://img.shields.io/discord/704680098577514527?style=flat-square&label=%F0%9F%92%AC%20discord&color=00ACD7\"> </a> <a href=\"https://github.com/sponsors/gofiber\"> <img src=\"https://img.shields.io/github/sponsors/gofiber?style=flat-square&label=%E2%AD%90%20sponsors&color=ec6cb9\"> </a> </h1> <p align=\"center\"> <em><b>Fiber</b> is an <a href=\"https://github.com/expressjs/express\">Express</a> inspired <b>web framework</b> built on top of <a href=\"https://github.com/valyala/fasthttp\">Fasthttp</a>, the <b>fastest</b> HTTP engine for <a href=\"https://go.dev/doc/\">Go</a>. Designed to <b>ease</b> things up for <b>fast</b> development with <a href=\"https://docs.gofiber.io/#zero-allocation\"><b>zero memory allocation</b></a> and <b>performance</b> in mind.</em> </p> --- <!-- skip-docs --> <p align=\"center\"> <a href=\"https://github.com/sponsors/gofiber\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://shieldcn.dev/badge/OFFICIAL%20SPONSORS.png?variant=outline&color=ffffff&logo=github&logoColor=ffffff\"> <img alt=\"Official Sponsors\" src=\"https://shieldcn.dev/badge/OFFICIAL%20SPONSORS.png?variant=outline&color=000000&logo=github&logoColor=000000\"> </picture> </a> </p> <p align=\"center\"> <a href=\"https://www.coderabbit.ai/?utm_source=gofiber&utm_medium=sponsor&utm_content=homepage\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.coderabbit.ai/images/logo-dark.svg\"> <img width=\"280\" height=\"52\" alt=\"CodeRabbit\" src=\"https://www.coderabbit.ai/images/logo-orange.svg\"> </picture> </a> </p> <p align=\"center\"> <a href=\"https://blacksmith.sh/?utm_source=gofiber&utm_medium=sponsor&utm_content=readme\"> <img width=\"280\" height=\"96\" alt=\"Blacksmith\" src=\"https://raw.githubusercontent.com/gofiber/.github/main/assets/sponsors/blacksmith.png\"> </a> </p> <p align=\"center\"> <sub><b>Tool Sponsors</b> - supporting Fiber with free IDE licenses and AI credits</sub> </p> <p align=\"center\"> <a href=\"https://www.jetbrains.com/?from=gofiber\" title=\"JetBrains - IDE licenses\"><img width=\"36\" height=\"36\" alt=\"JetBrains\" src=\"https://github.com/JetBrains.png?size=72\"></a> &nbsp; <a href=\"https://openai.com/?utm_source=gofiber&utm_medium=sponsor&utm_content=readme\" title=\"OpenAI - AI credits\"><img width=\"36\" height=\"36\" alt=\"OpenAI\" src=\"https://github.com/openai.png?size=72\"></a> &nbsp; <a href=\"https://www.anthropic.com/?utm_source=gofiber&utm_medium=sponsor&utm_content=readme\" title=\"Anthropic - AI credits\"><img width=\"36\" height=\"36\" alt=\"Anthropic\" src=\"https://github.co",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 12,
+      "rank_change": 6,
+      "streak_days": 3
+    },
+    {
+      "rank": 7,
+      "full_name": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "language": "Python",
+      "stars": 65505,
+      "forks": 11591,
+      "stars_today": 218,
+      "topics": [
+        "advanced-driver-assistance-systems",
+        "driver-assistance-systems",
+        "robotics"
+      ],
+      "license": "MIT",
+      "created_at": "2016-11-24T01:33:30Z",
+      "updated_at": "2026-12-18T06:33:01Z",
+      "open_issues": 210,
+      "default_branch": "master",
+      "readme_excerpt": "<div align=\"center\" style=\"text-align: center;\"> <h1>openpilot</h1> <p> <b>openpilot is an operating system for robotics.</b> <br> Currently, it upgrades the driver assistance system in 325+ supported cars. </p> <h3> <a href=\"https://docs.comma.ai\">Docs</a> <span> · </span> <a href=\"https://docs.comma.ai/contributing/roadmap/\">Roadmap</a> <span> · </span> <a href=\"https://github.com/commaai/openpilot/blob/master/docs/CONTRIBUTING.md\">Contribute</a> <span> · </span> <a href=\"https://discord.comma.ai\">Community</a> <span> · </span> <a href=\"https://comma.ai/shop\">Try it on a comma four</a> </h3> Quick start: `bash <(curl -fsSL openpilot.comma.ai)` [![openpilot tests](https://github.com/commaai/openpilot/actions/workflows/tests.yaml/badge.svg)](https://github.com/commaai/openpilot/actions/workflows/tests.yaml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![X Follow](https://img.shields.io/twitter/follow/comma_ai)](https://x.com/comma_ai) [![Discord](https://img.shields.io/discord/469524606043160576)](https://discord.comma.ai) </div> <table> <tr> <td><a href=\"https://youtu.be/NmBfgOanCyk\" title=\"Video By Greer Viau\"><img src=\"https://github.com/commaai/openpilot/assets/8762862/2f7112ae-f748-4f39-b617-fabd689c3772\"></a></td> <td><a href=\"https://youtu.be/VHKyqZ7t8Gw\" title=\"Video By Logan LeGrand\"><img src=\"https://github.com/commaai/openpilot/assets/8762862/92351544-2833-40d7-9e0b-7ef7ae37ec4c\"></a></td> <td><a href=\"https://youtu.be/SUIZYzxtMQs\" title=\"A drive to Taco Bell\"><img src=\"https://github.com/commaai/openpilot/assets/8762862/05ceefc5-2628-439c-a9b2-89ce77dc6f63\"></a></td> </tr> </table> ## Using openpilot in a car To use openpilot in a car, you need four things: 1. **Supported Device:** a comma four, available at [comma.ai/shop/comma-four](https://comma.ai/shop/comma-four). 2. **Software:** The setup procedure for the comma four allows users to enter a URL for custom software. Use the URL `openpilot.comma.ai` to install the release version. 3. **Supported Car:** Ensure that you have one of [the 325+ supported cars](docs/CARS.md). 4. **Car Harness:** You will also need a [car harness](https://comma.ai/shop/car-harness) to connect your comma four to your car. We have detailed instructions for [how to install the harness and device in a car](https://comma.ai/setup). Note that it's possible to run openpilot on [other hardware](https://blog.comma.ai/self-driving-car-for-free/), although it's not plug-and-play. ### Branches Running `master` and other branches directly is supported, but it's recommended to run one of the following prebuilt branches: | comma four branch | comma 3X branch | URL | description | |------------------------|------------------------|----------------------------------------|-------------------------------------------------------------------------------------| | `release-mici` | `release-tizi` | openpilot.comma.ai | This is openpilot's release branch. | | `release-mici-staging` | `release-tizi-staging` | openpilot-test.comma.ai | This is the staging branch for releases. Use it to get new releases slightly early. | | `nightly` | `nightly` | openpilot-nightly.comma.ai | This is the bleeding edge development branch. Do not expect this to be stable. | | `nightly-dev` | `nightly-dev` | installer.comma.ai/commaai/nightly-dev | Same as nightly, but includes experimental development features for some cars. | For [chestnut](https://comma.ai/shop/chestnut), use the following installer URLs: | branch | URL | description | |------------------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------| | `nightly-chestnut` | installer.comma.ai/commaai/nightly-chestnut | This is the bleeding edge development branch. Do not expect this to be stable. | | `nightly-chestnut-dev` | installer.comma.ai/commaai/nightly-chestnut-dev | Same as nightly, but includes experimental development fea",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 8,
+      "full_name": "aquasecurity/trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "language": "Go",
+      "stars": 40895,
+      "forks": 1083,
+      "stars_today": 369,
+      "topics": [
+        "containers",
+        "devsecops",
+        "docker",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "iac",
+        "infrastructure-as-code",
+        "kubernetes",
+        "misconfiguration",
+        "security",
+        "security-tools",
+        "vulnerability",
+        "vulnerability-detection",
+        "vulnerability-scanners"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2019-04-11T01:01:07Z",
+      "updated_at": "2026-12-18T06:38:04Z",
+      "open_issues": 384,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <img src=\"docs/imgs/logo.png\" width=\"200\"> [![GitHub Release][release-img]][release] [![Test][test-img]][test] [![Go Report Card][go-report-img]][go-report] [![License: Apache-2.0][license-img]][license] [![GitHub Downloads][github-downloads-img]][release] ![Docker Pulls][docker-pulls] [📖 Documentation][docs] </div> Trivy ([pronunciation][pronunciation]) is a comprehensive and versatile security scanner. Trivy has *scanners* that look for security issues, and *targets* where it can find those issues. Targets (what Trivy can scan): - Container Image - Filesystem - Git Repository (remote) - Virtual Machine Image - Kubernetes Scanners (what Trivy can find there): - OS packages and software dependencies in use (SBOM) - Known vulnerabilities (CVEs) - IaC issues and misconfigurations - Sensitive information and secrets - Software licenses Trivy supports most popular programming languages, operating systems, and platforms. For a complete list, see the [Scanning Coverage] page. To learn more, go to the [Trivy homepage][homepage] for feature highlights, or to the [Documentation site][docs] for detailed information. ## Quick Start ### Get Trivy Trivy is available in most common distribution channels. The full list of installation options is available in the [Installation] page. Here are a few popular examples: - `brew install trivy` - `docker run aquasec/trivy` - Download binary from <https://github.com/aquasecurity/trivy/releases/latest/> - See [Installation] for more Trivy is integrated with many popular platforms and applications. The complete list of integrations is available in the [Ecosystem] page. Here are a few popular examples: - [GitHub Actions](https://github.com/aquasecurity/trivy-action) - [Kubernetes operator](https://github.com/aquasecurity/trivy-operator) - [VS Code plugin](https://github.com/aquasecurity/trivy-vscode-extension) - See [Ecosystem] for more ### Canary builds There are canary builds ([Docker Hub](https://hub.docker.com/r/aquasec/trivy/tags?page=1&name=canary), [GitHub](https://github.com/aquasecurity/trivy/pkgs/container/trivy/75776514?tag=canary), [ECR](https://gallery.ecr.aws/aquasecurity/trivy#canary) images and [binaries](https://github.com/aquasecurity/trivy/actions/workflows/canary.yaml)) generated with every push to the main branch. Please be aware: canary builds might have critical bugs, so they are not recommended for use in production. ### General usage ```bash trivy <target> [--scanners <scanner1,scanner2>] <subject> ``` Examples: ```bash trivy image python:3.4-alpine ``` <details> <summary>Result</summary> https://github.com/user-attachments/assets/af1c11e7-d9c5-48af-8e05-cb34dfd6352a </details> ```bash trivy fs --scanners vuln,secret,misconfig myproject/ ``` <details> <summary>Result</summary> https://github.com/user-attachments/assets/6b3894b7-77c5-4ffc-ac94-ffe6648a30dc </details> ```bash trivy k8s --report summary cluster ``` <details> <summary>Result</summary> ![k8s summary](docs/imgs/trivy-k8s.png) </details> ## FAQ ### How to pronounce the name \"Trivy\"? `tri` is pronounced like **tri**gger, `vy` is pronounced like en**vy**. ## Want more? Check out Aqua If you liked Trivy, you will love Aqua which builds on top of Trivy to provide even more enhanced capabilities for a complete security management offering. You can find a high level comparison table specific to Trivy users [here](https://trivy.dev/docs/latest/commercial/compare/). In addition check out the <https://aquasec.com> website for more information about our products and services. If you'd like to contact Aqua or request a demo, please use this form: <https://www.aquasec.com/demo> ## Community Trivy is an [Aqua Security][aquasec] open source project. Learn about our open source work and portfolio [here][oss]. Contact us about any matter by opening a GitHub Discussion [here][discussions] Please ensure to abide by our [Code of Conduct][code-of-conduct] during all interactions. [test]: https://github.com/aquasecuri",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 11,
+      "rank_change": 3,
+      "streak_days": 3
+    },
+    {
+      "rank": 9,
+      "full_name": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "description": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+      "language": "C#",
+      "stars": 2217,
+      "forks": 155,
+      "stars_today": 386,
+      "topics": [
+        "avalonia",
+        "csharp",
+        "debugger",
+        "dotnet",
+        "ide",
+        "mcp",
+        "profiler",
+        "roslyn"
+      ],
+      "license": "MIT",
+      "created_at": "2026-10-11T23:52:13Z",
+      "updated_at": "2026-12-18T06:36:52Z",
+      "open_issues": 183,
+      "default_branch": "main",
+      "readme_excerpt": "# Passenger **Debugger, profiler and Hot Reload, built in.** The free IDE for C# and .NET: step back from any stop through what led to it, read every line's values, change the code while it runs, see where the time and memory go, query and edit your databases, watch your XAML take shape as you type, and debug every service of a compose file or an Aspire app. Your coding agent can use all of it too. Built on .NET 11, it reads C# 15 and steps runtime async as written ([.NET 11](#net-11-and-c-15)). Free and open source under MIT, for Windows, macOS and Linux ([installing](#installing)), in English and ten more languages ([your language](#in-your-language)). <p align=\"center\"> <a href=\"https://passenger-ide.net\">Website</a> • <a href=\"https://passenger-ide.net/#download\">Download</a> • <a href=\"docs/release-notes/0.5.7.md\">What's new in 0.5.7</a> • <a href=\"#what-it-does\">What it does</a> • <a href=\"#installing\">Installing</a> • <a href=\"#your-coding-agent-using-the-ide-as-you-do\">Your coding agent</a> • <a href=\"#building\">Building</a> • <a href=\"CONTRIBUTING.md\">Contributing</a> </p> <picture> <source media=\"(prefers-color-scheme: light)\" srcset=\"site/images/step-back-light.webp\"> <img src=\"site/images/step-back-dark.webp\" alt=\"Passenger stopped on an unhandled exception in a C# method: the exception's card under the line that threw it, with its message, Step Back to the Call That Threw and its stack trace, and below it the Debug window's Timeline listing the method's three recorded calls with their arguments and results, beside the frames and the values\"> </picture> Tools like these are usually found in paid IDEs or add-ons. In Passenger they are part of the IDE, free and open source under MIT, for work and personal projects alike, with no account, no license key and no telemetry: - **Step back debugging, on from the first session:** every program you debug records as it runs, so from any stop, an unhandled exception's included, you step back through the calls that led there with their values, and see which code ahead won't run. - **A debugger with Hot Reload:** your edits put in the running program, the values methods returned, Smart Step Into, snapshot points that don't stop the program, decompiled libraries, and several programs debugged at once. - **CPU and memory profiling:** call trees, flame graphs, and heap snapshots compared. - **DB Deck, for your databases:** SQLite, PostgreSQL, SQL Server, MySQL, MongoDB, Redis, DynamoDB, Azure's and AWS's and more, browsed, queried with completion from the live schema, and edited in one transaction. - **Designers and live trees:** a Windows Forms designer on Windows, drawn by Windows Forms itself, XAML previews for Avalonia, WPF and .NET MAUI as you type, the running app's Live Visual Tree, WinUI's too, and XAML Hot Reload. - **Coverage and continuous testing:** the lines and branches a test run reached, marked in the gutter, and the tests your edit reaches rerun as you save. - **An IDE your AI agent can drive:** Claude Code, Codex, GitHub Copilot, Antigravity or any MCP agent builds, tests, debugs and profiles through Passenger, and tries the app or game it builds. - **Live requests with their SQL,** N+1s marked, and **EF Core migrations** with what would stop `dotnet ef` fixed first. - **Debugging in containers and under Aspire:** every .NET service of a compose file, a Dockerfile or an AppHost debugged, reloaded and profiled where it runs, Aspire's metrics charted. - **Blazor WebAssembly, debugged in the browser,** beside the server's code, Hot Reload keeping the page up. - **Failed tests, pictured:** a failed Avalonia headless test (xUnit v3) carries a picture of each window as it was, in a Unit Tests window that runs xUnit, NUnit, MSTest and TUnit, and Godot's GdUnit4, GUT and GoDotTest. - **Local History and a three-way merge:** every version of your files Passenger has seen, and Git's conflicts merged. - **Godot 4 games, in C# and GDScript:** the game run, debugged, profiled ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 7,
+      "rank_change": -2,
+      "streak_days": 3
+    },
+    {
+      "rank": 10,
+      "full_name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 19425,
+      "forks": 3274,
+      "stars_today": 1419,
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain",
+        "langgraph",
+        "llm",
+        "pentest",
+        "pentesting"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2025-06-06T12:55:02Z",
+      "updated_at": "2026-12-18T06:37:54Z",
+      "open_issues": 92,
+      "default_branch": "main",
+      "readme_excerpt": "<a href=\"README.md\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://img.shields.io/badge/Language-English-blue?style=for-the-badge&amp;labelColor=30363d\"/> <img src=\"https://img.shields.io/badge/Language-English-blue?style=for-the-badge\" alt=\"English\"/> </picture> </a> <a href=\"README_KO.md\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://img.shields.io/badge/Language-한국어-red?style=for-the-badge&amp;labelColor=30363d\"/> <img src=\"https://img.shields.io/badge/Language-한국어-red?style=for-the-badge\" alt=\"한국어\"/> </picture> </a> <div align=\"center\"> <img src=\"assets/logo_banner.png\" alt=\"Decepticon Logo\"> </div> <h1 align=\"center\">Decepticon — Autonomous Red Team Agent</h1> > **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The new native desktop app and upcoming self-hosted web workspace are not part of the current OSS installer. <p align=\"center\"><i>\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"</i></p> <div align=\"center\"> <a href=\"https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987\" target=\"_blank\" rel=\"noopener noreferrer\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/repositories/15987?theme=dark\"/> <img src=\"https://trendshift.io/api/badge/repositories/15987\" alt=\"BitterSecurity/Decepticon | Trendshift repository\" width=\"250\" height=\"55\"/> </picture> </a> <a href=\"https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987\" target=\"_blank\" rel=\"noopener noreferrer\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark\"/> <img src=\"https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python\" alt=\"BitterSecurity/Decepticon | Trendshift daily\" width=\"250\" height=\"55\"/> </picture> </a> <a href=\"https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987\" target=\"_blank\" rel=\"noopener noreferrer\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark\"/> <img src=\"https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/> </picture> </a> <br/> <a href=\"https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue&amp;labelColor=30363d\"/> <img src=\"https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue\" alt=\"License: Apache 2.0\"/> </picture> </a> <a href=\"https://github.com/BitterSecurity/Decepticon/stargazers\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d\"/> <img src=\"https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow\" alt=\"Stargazers\"/> </picture> </a> <a href=\"https://github.com/BitterSecurity/Decepticon/graphs/contributors\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange&amp;labelColor=30363d\"/> <img src=\"https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange\" alt=\"Contributors\"/> </picture> </a> <br/> <a href=\"https://discord.gg/TZUY",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 6,
+      "rank_change": -4,
+      "streak_days": 3
+    },
+    {
+      "rank": 11,
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 339962,
+      "forks": 30268,
+      "stars_today": 571,
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "license": "MIT",
+      "created_at": "2025-10-09T19:45:18Z",
+      "updated_at": "2026-12-18T06:38:10Z",
+      "open_issues": 238,
+      "default_branch": "main",
+      "readme_excerpt": "# Superpowers Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. ## Table of Contents - [How it works](#how-it-works) - [Commercial Services](#commercial-services) - [Getting Started](#installation) - [Claude Code](#claude-code) - [Antigravity](#antigravity) - [Codex App](#codex-app) - [Codex CLI](#codex-cli) - [Cursor](#cursor) - [Devin CLI](#devin-cli) - [Factory Droid](#factory-droid) - [Gemini CLI](#gemini-cli) - [GitHub Copilot CLI](#github-copilot-cli) - [Grok Build CLI](#grok-build-cli) - [Kimi Code](#kimi-code) - [OpenCode](#opencode) - [Pi](#pi) - [Qwen Code](#qwen-code) - [Hermes Agent](#hermes-agent) - [Muse](#muse) - [The Basic Workflow](#the-basic-workflow) - [When Something Goes Wrong](#when-something-goes-wrong) - [Community](#community) - [What's Inside](#whats-inside) - [Philosophy](#philosophy) - [Contributing](#contributing) - [Updating](#updating) - [License](#license) - [Visual companion telemetry](#visual-companion-telemetry) ## How it works It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. Next up, once you say \"go\", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together. There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers. ## Commercial Services If you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com. ## Installation Installation differs by harness. If you use more than one, install Superpowers separately for each one. ### Claude Code Superpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers) #### Official Marketplace - Install the plugin from Anthropic's official marketplace: ```bash /plugin install superpowers@claude-plugins-official ``` #### Superpowers Marketplace The Superpowers marketplace provides Superpowers and some other related plugins for Claude Code. - Register the marketplace: ```bash /plugin marketplace add obra/superpowers-marketplace ``` - Install the plugin from this marketplace: ```bash /plugin install superpowers@superpowers-marketplace ``` ### Antigravity Install Superpowers as a plugin from this repository: ```bash agy plugin install https://github.com/obra/superpowers ``` Antigravity lists each installed skill's description, and the description of the `using-superpowers` skill prompts the model to load that skill at the start of a conversation. Reinstall with the same command to update. ### Codex App Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins). - In the Codex app, click on Plugins in the sidebar. - You should see `Superpowers` in the Coding section. - Click the `+` next to Superpowers and follow the prompts. ### Codex CLI Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins). - Open the ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    }
+  ],
+  "industry_analysis": {
+    "analysis_version": 6,
+    "available": true,
+    "error": "模型不可用，已用项目资料、确定性数据与人工维护的行业框架生成；未进行外部网页研究。原始错误：行业分类重试后仍失败：JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "key_judgments": [
+      "当日 7/11 个项目可从资料确认与 AI 直接相关；其余 4 个不应被包装成 AI 趋势。",
+      "开发者关注主要集中在：其他数字产品与工具（3 个）、AI 智能体与数字劳动力（3 个）、AI 编程智能体（2 个）。",
+      "排名第一的 openai/plugins 代表“其他数字产品与工具”受到显著关注，但热度仍不等于商业采用。",
+      "多个项目的价值不在模型参数更大，而在让 AI 能理解业务资料、持续执行或进入具体工作场景。",
+      "今天最需要验证的不是演示效果，而是真实用户是否持续使用、错误是否可控以及是否形成清晰付费价值。"
+    ],
+    "hot_characteristics": [
+      "其他数字产品与工具（3 个项目）",
+      "AI 智能体与数字劳动力（3 个项目）",
+      "AI 编程智能体（2 个项目）",
+      "软件运行诊断工具（1 个项目）",
+      "AI 安全、权限与治理（1 个项目）",
+      "AI 软件开发方法与技能体系（1 个项目）"
+    ],
+    "product_business_signals": [
+      "其他数字产品与工具是今天最集中的供给方向，适合继续观察是否出现真实客户案例。",
+      "开源热度可用于发现需求和竞争者，但不能代替收入、留存、部署量或研究评测。",
+      "能进入现有工作流、减少明确成本并提供可控结果的项目，更可能形成产品机会。"
+    ],
+    "watch_next": [
+      "观察 其他数字产品与工具 是否连续多日出现，而不是单日项目爆发。",
+      "优先寻找项目方公布的真实使用案例、稳定版本和可重复评测。",
+      "核实高热项目的许可证、数据来源、隐私和企业使用边界。"
+    ],
+    "repositories": [
+      {
+        "full_name": "openai/plugins",
+        "one_line_summary": "围绕“OpenAI Plugins”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：OpenAI Plugins",
+        "solution": "围绕“OpenAI Plugins”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 1 名，当日新增 1248 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 plugins 描述为“OpenAI Plugins”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：OpenAI Plugins 它的办法是：围绕“OpenAI Plugins”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“OpenAI Plugins”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 plugins 的潜在使用者而言，在项目方所述的“OpenAI Plugins”场景中，可直接查看和试验项目方所述的“OpenAI Plugins”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 1 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/openai/plugins",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "OpenAI Plugins",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/openai/plugins",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 97,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/openai/plugins",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 2 名，当日新增 1347 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 skills 描述为“Skills for Real Engineers. Straight from my .agents directory.”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 skills 的潜在使用者而言，在项目方所述的“Skills for Real Engineers. Straight from my .agents directory.”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 2 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mattpocock/skills",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Skills for Real Engineers. Straight from my .agents directory.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mattpocock/skills",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 94,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/mattpocock/skills",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "shanraisshan/claude-code-best-practice",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 3 名，当日新增 1265 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 claude-code-best-practice 描述为“from vibe coding to agentic engineering - practice makes claude perfect”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 claude-code-best-practice 的潜在使用者而言，在项目方所述的“from vibe coding to agentic engineering - practice makes claude perfect”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 3 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/shanraisshan/claude-code-best-practice",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "from vibe coding to agentic engineering - practice makes claude perfect",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/shanraisshan/claude-code-best-practice",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 91,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/shanraisshan/claude-code-best-practice",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "google-gemini/gemini-skills",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 4 名，当日新增 265 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 gemini-skills 描述为“Skills for the Gemini API, SDK and model/agent interactions”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 gemini-skills 的潜在使用者而言，在项目方所述的“Skills for the Gemini API, SDK and model/agent interactions”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 4 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/google-gemini/gemini-skills",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Skills for the Gemini API, SDK and model/agent interactions",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/google-gemini/gemini-skills",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 88,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/google-gemini/gemini-skills",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "danieldaeschle/rusty-teams",
+        "one_line_summary": "围绕“A fast, native Microsoft Teams chat client.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：A fast, native Microsoft Teams chat client.",
+        "solution": "围绕“A fast, native Microsoft Teams chat client.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 5 名，当日新增 670 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 rusty-teams 描述为“A fast, native Microsoft Teams chat client.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：A fast, native Microsoft Teams chat client. 它的办法是：围绕“A fast, native Microsoft Teams chat client.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“A fast, native Microsoft Teams chat client.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 rusty-teams 的潜在使用者而言，在项目方所述的“A fast, native Microsoft Teams chat client.”场景中，可直接查看和试验项目方所述的“A fast, native Microsoft Teams chat client.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 5 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/danieldaeschle/rusty-teams",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "A fast, native Microsoft Teams chat client.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/danieldaeschle/rusty-teams",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 85,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/danieldaeschle/rusty-teams",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "gofiber/fiber",
+        "one_line_summary": "围绕“⚡️ Express inspired web framework written in Go”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：⚡️ Express inspired web framework written in Go",
+        "solution": "围绕“⚡️ Express inspired web framework written in Go”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 6 名，当日新增 385 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 fiber 描述为“⚡️ Express inspired web framework written in Go”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：⚡️ Express inspired web framework written in Go 它的办法是：围绕“⚡️ Express inspired web framework written in Go”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“⚡️ Express inspired web framework written in Go”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 fiber 的潜在使用者而言，在项目方所述的“⚡️ Express inspired web framework written in Go”场景中，可直接查看和试验项目方所述的“⚡️ Express inspired web framework written in Go”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 6 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/gofiber/fiber",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "⚡️ Express inspired web framework written in Go",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/gofiber/fiber",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 82,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/gofiber/fiber",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "commaai/openpilot",
+        "one_line_summary": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "industry_direction": "软件运行诊断工具",
+        "target_users": [
+          "维护数字产品的技术团队",
+          "负责系统稳定性的运维人员"
+        ],
+        "problem_solved": "系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。",
+        "solution": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "why_now": "该项目位列当日 Trending 第 7 名，当日新增 218 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "运行关系追踪",
+        "technology_impact": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "主要服务技术团队，与 AI 行业的直接商业关联有限。",
+        "ai_relevance": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "plain_language_explanation": "项目方把 openpilot 描述为“openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ sup”。通俗地说，它希望解决的是：系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。 它的办法是：把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "scenario_examples": [
+          "例如线上服务异常占用资源时，快速找到启动它的任务和负责人。"
+        ],
+        "practical_benefits": [
+          "对 openpilot 的潜在使用者而言，在项目方所述的“openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ sup”场景中，缩短故障定位时间",
+          "减少误关关键服务或反复排查的风险"
+        ],
+        "industry_implications": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "who_should_care": "维护数字产品的技术团队、负责系统稳定性的运维人员",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 7 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/commaai/openpilot",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/commaai/openpilot",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 79,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/commaai/openpilot",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "aquasecurity/trivy",
+        "one_line_summary": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "industry_direction": "AI 安全、权限与治理",
+        "target_users": [
+          "企业安全与合规负责人",
+          "准备部署智能体的组织"
+        ],
+        "problem_solved": "智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。",
+        "solution": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "why_now": "该项目位列当日 Trending 第 8 名，当日新增 369 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "智能体零信任治理",
+        "technology_impact": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "治理工具不能消除模型判断错误，组织仍需明确审批与责任人。",
+        "ai_relevance": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "plain_language_explanation": "项目方把 trivy 描述为“Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds an”。通俗地说，它希望解决的是：智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。 它的办法是：通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "scenario_examples": [
+          "例如智能体可以起草退款操作，但超过额度必须由员工批准。"
+        ],
+        "practical_benefits": [
+          "对 trivy 的潜在使用者而言，在项目方所述的“Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds an”场景中，降低智能体误操作的影响范围",
+          "让企业更容易审计谁在何时执行了什么"
+        ],
+        "industry_implications": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "who_should_care": "企业安全与合规负责人、准备部署智能体的组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 8 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/aquasecurity/trivy",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/aquasecurity/trivy",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 76,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/aquasecurity/trivy",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "Zaneris/passenger",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 9 名，当日新增 386 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 passenger 描述为“A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU an”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 passenger 的潜在使用者而言，在项目方所述的“A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU an”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 9 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/Zaneris/passenger",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/Zaneris/passenger",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 73,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/Zaneris/passenger",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 10 名，当日新增 1419 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 Decepticon 描述为“Autonomous Hacking Agent for Red Team”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 Decepticon 的潜在使用者而言，在项目方所述的“Autonomous Hacking Agent for Red Team”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 10 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/BitterSecurity/Decepticon",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Autonomous Hacking Agent for Red Team",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/BitterSecurity/Decepticon",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 70,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/BitterSecurity/Decepticon",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "obra/superpowers",
+        "one_line_summary": "把需求澄清、分工、测试和复核组织成可复用的智能体开发方法。",
+        "industry_direction": "AI 软件开发方法与技能体系",
+        "target_users": [
+          "正在引入 AI 开发流程的软件团队",
+          "工程管理和质量负责人"
+        ],
+        "problem_solved": "只给 AI 一个模糊任务容易产生不可审查的代码，团队也缺少一致的协作步骤。",
+        "solution": "把需求澄清、分工、测试和复核组织成可复用的智能体开发方法。",
+        "why_now": "该项目位列当日 Trending 第 11 名，当日新增 571 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "技能化开发流程",
+        "technology_impact": "团队采用 AI 编程的重点正从个人技巧转向可重复、可治理的组织方法。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "方法论效果依赖团队执行，可能增加流程负担，也需要用交付质量和周期验证。",
+        "ai_relevance": "团队采用 AI 编程的重点正从个人技巧转向可重复、可治理的组织方法。",
+        "plain_language_explanation": "项目方把 superpowers 描述为“An agentic skills framework & software development methodology that works.”。通俗地说，它希望解决的是：只给 AI 一个模糊任务容易产生不可审查的代码，团队也缺少一致的协作步骤。 它的办法是：把需求澄清、分工、测试和复核组织成可复用的智能体开发方法。",
+        "scenario_examples": [
+          "例如团队要求智能体先写验收条件，再分步实现和测试，最后由人员审查。"
+        ],
+        "practical_benefits": [
+          "对 superpowers 的潜在使用者而言，在项目方所述的“An agentic skills framework & software development methodology that works.”场景中，减少每位成员各自摸索 AI 开发流程的成本",
+          "让 AI 参与的软件交付更容易检查和复盘"
+        ],
+        "industry_implications": "团队采用 AI 编程的重点正从个人技巧转向可重复、可治理的组织方法。",
+        "who_should_care": "正在引入 AI 开发流程的软件团队、工程管理和质量负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 11 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/obra/superpowers",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "An agentic skills framework & software development methodology that works.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/obra/superpowers",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 67,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/obra/superpowers",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      }
+    ]
+  },
+  "trend_7d": {
+    "window_days": 7,
+    "observed_days": 6,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [],
+    "cooling": [
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 4,
+        "project_count": 2
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 26,
+        "project_count": 14
+      },
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 23,
+        "project_count": 13
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 11,
+        "project_count": 4
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 5,
+        "project_count": 2
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 4,
+        "project_count": 2
+      }
+    ],
+    "top_users": [
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 26
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 26
+      },
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 23
+      },
+      {
+        "name": "软件产品团队",
+        "count": 11
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 11
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 5
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 5
+      },
+      {
+        "name": "知识密集型企业",
+        "count": 4
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 72
+      }
+    ]
+  },
+  "trend_30d": {
+    "window_days": 30,
+    "observed_days": 27,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "开源 AI 协作工作台",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "企业智能体共享记忆",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "法律 AI 与专业服务研究",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "多模态内容理解",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 设计质量指导",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "多智能体金融研究框架",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 8,
+        "project_count": 6
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 33,
+        "project_count": 4
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 17,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 16,
+        "project_count": 1
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 15,
+        "project_count": 1
+      },
+      {
+        "theme": "社交平台公开信息采集",
+        "appearances": 14,
+        "project_count": 1
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 14,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 98,
+        "project_count": 38
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 97,
+        "project_count": 26
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 53,
+        "project_count": 11
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 33,
+        "project_count": 4
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 23,
+        "project_count": 5
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 17,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 16,
+        "project_count": 1
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 15,
+        "project_count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 98
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 97
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 97
+      },
+      {
+        "name": "软件产品团队",
+        "count": 53
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 53
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 33
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 33
+      },
+      {
+        "name": "知识密集型企业",
+        "count": 23
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 398
+      }
+    ]
+  },
+  "day_over_day": {
+    "available": true,
+    "previous_date": "2026-12-17",
+    "new": [
+      "commaai/openpilot",
+      "google-gemini/gemini-skills",
+      "obra/superpowers"
+    ],
+    "retained": [
+      "BitterSecurity/Decepticon",
+      "Zaneris/passenger",
+      "aquasecurity/trivy",
+      "danieldaeschle/rusty-teams",
+      "gofiber/fiber",
+      "mattpocock/skills",
+      "openai/plugins",
+      "shanraisshan/claude-code-best-practice"
+    ],
+    "exited": [
+      "heygen-com/hyperframes",
+      "horizon-rust/horizon",
+      "jamwithai/production-agentic-rag-course",
+      "vllm-project/vllm-ascend"
+    ],
+    "risers": [
+      {
+        "full_name": "gofiber/fiber",
+        "previous_rank": 12,
+        "rank": 6,
+        "change": 6
+      },
+      {
+        "full_name": "aquasecurity/trivy",
+        "previous_rank": 11,
+        "rank": 8,
+        "change": 3
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "previous_rank": 5,
+        "rank": 2,
+        "change": 3
+      },
+      {
+        "full_name": "shanraisshan/claude-code-best-practice",
+        "previous_rank": 4,
+        "rank": 3,
+        "change": 1
+      },
+      {
+        "full_name": "openai/plugins",
+        "previous_rank": 1,
+        "rank": 1,
+        "change": 0
+      },
+      {
+        "full_name": "Zaneris/passenger",
+        "previous_rank": 7,
+        "rank": 9,
+        "change": -2
+      },
+      {
+        "full_name": "danieldaeschle/rusty-teams",
+        "previous_rank": 2,
+        "rank": 5,
+        "change": -3
+      },
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "previous_rank": 6,
+        "rank": 10,
+        "change": -4
+      }
+    ],
+    "attention_changes": [
+      {
+        "full_name": "openai/plugins",
+        "previous_stars_today": 620,
+        "stars_today": 1248,
+        "change": 628
+      },
+      {
+        "full_name": "shanraisshan/claude-code-best-practice",
+        "previous_stars_today": 753,
+        "stars_today": 1265,
+        "change": 512
+      },
+      {
+        "full_name": "gofiber/fiber",
+        "previous_stars_today": 33,
+        "stars_today": 385,
+        "change": 352
+      },
+      {
+        "full_name": "aquasecurity/trivy",
+        "previous_stars_today": 48,
+        "stars_today": 369,
+        "change": 321
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "previous_stars_today": 1313,
+        "stars_today": 1347,
+        "change": 34
+      },
+      {
+        "full_name": "Zaneris/passenger",
+        "previous_stars_today": 523,
+        "stars_today": 386,
+        "change": -137
+      },
+      {
+        "full_name": "danieldaeschle/rusty-teams",
+        "previous_stars_today": 825,
+        "stars_today": 670,
+        "change": -155
+      },
+      {
+        "full_name": "BitterSecurity/Decepticon",
+        "previous_stars_today": 2614,
+        "stars_today": 1419,
+        "change": -1195
+      }
+    ]
+  }
+}
