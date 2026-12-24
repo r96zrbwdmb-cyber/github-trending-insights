@@ -1,0 +1,2600 @@
+{
+  "date": "2026-12-24",
+  "source": "https://github.com/trending?since=daily",
+  "repository_count": 23,
+  "repositories": [
+    {
+      "rank": 1,
+      "full_name": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "language": "Python",
+      "stars": 29821,
+      "forks": 6814,
+      "stars_today": 14,
+      "topics": [
+        "agentops",
+        "agents",
+        "ai",
+        "ai-governance",
+        "apache-spark",
+        "evaluation",
+        "langchain",
+        "llm-evaluation",
+        "llm-observability",
+        "llmops",
+        "machine-learning",
+        "mlflow",
+        "mlops",
+        "model-management",
+        "observability",
+        "open-source",
+        "openai",
+        "prompt-engineering",
+        "self-hosted",
+        "tracing"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2018-06-05T16:05:58Z",
+      "updated_at": "2026-12-24T07:26:04Z",
+      "open_issues": 1291,
+      "default_branch": "master",
+      "readme_excerpt": "<h1 align=\"center\" style=\"border-bottom: none\"> <a href=\"https://mlflow.org/\"> <img alt=\"MLflow logo\" src=\"https://raw.githubusercontent.com/mlflow/mlflow/refs/heads/master/assets/logo.svg\" width=\"200\" /> </a> </h1> <h2 align=\"center\" style=\"border-bottom: none\">The Open Source AI Engineering Platform for Agents, LLMs & Models</h2> MLflow is the largest open source **AI engineering platform for agents, LLMs, and ML models**. MLflow enables teams of all sizes to [debug](https://mlflow.org/llm-tracing), [evaluate](https://mlflow.org/llm-evaluation), [monitor](https://mlflow.org/ai-monitoring), and [optimize](https://mlflow.org/prompt-optimization) production-quality AI applications while controlling costs and managing access to models and data. With over **60 million monthly downloads**, thousands of organizations rely on MLflow each day to ship AI to production with confidence. Because MLflow is fully open source, you can also [self-host](https://mlflow.org/docs/latest/self-hosting/) the complete platform — tracing, evaluation, prompt management, and the AI Gateway — on your own infrastructure with Docker, Kubernetes, or any cloud. MLflow's comprehensive feature set for agents and LLM applications includes production-grade [observability](https://mlflow.org/docs/latest/genai/tracing), [evaluation](https://mlflow.org/docs/latest/genai/eval-monitor), [prompt management](https://mlflow.org/docs/latest/genai/prompt-registry), [prompt optimization](https://mlflow.org/prompt-optimization) and an [AI Gateway](https://mlflow.org/docs/latest/genai/governance/ai-gateway) for managing costs and model access. Learn more at [MLflow for LLMs and Agents](https://mlflow.org/docs/latest/genai). <div align=\"center\"> [![Python SDK](https://img.shields.io/pypi/v/mlflow)](https://pypi.org/project/mlflow/) [![PyPI Downloads](https://img.shields.io/pypi/dm/mlflow)](https://pepy.tech/projects/mlflow) [![License](https://img.shields.io/github/license/mlflow/mlflow)](https://github.com/mlflow/mlflow/blob/master/LICENSE.txt) <a href=\"https://twitter.com/intent/follow?screen_name=mlflow\" target=\"_blank\"> <img src=\"https://img.shields.io/twitter/follow/mlflow?logo=X&color=%20%23f5f5f5\" alt=\"follow on X(Twitter)\"></a> <a href=\"https://www.linkedin.com/company/mlflow-org/\" target=\"_blank\"> <img src=\"https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff\" alt=\"follow on LinkedIn\"></a> </div> <div align=\"center\"> <div> <a href=\"https://mlflow.org/\"><strong>Website</strong></a> · <a href=\"https://demo.mlflow.org/\"><strong>Try Demo</strong></a> · <a href=\"https://mlflow.org/docs/latest\"><strong>Docs</strong></a> · <a href=\"https://mlflow.org/blog\"><strong>News</strong></a> · <a href=\"https://lu.ma/mlflow?k=c\"><strong>Events</strong></a> </div> </div> <br> ## Get Started in 3 Simple Steps From zero to full-stack LLMOps in minutes. No complex setup or major code changes required. [Get Started →](https://mlflow.org/docs/latest/genai/tracing/quickstart/) > **Fastest start — set up tracing with the MLflow setup wizard** > > ```bash > curl -LsSf https://mlflow.org/wizard/setup.sh | sh > ``` > > Run this from your project's Git repository with Claude Code, Codex, or OpenCode installed. The wizard guides you through connecting to an MLflow server or Databricks workspace, then launches your coding agent to add tracing to your app. Prefer to wire it up yourself? Follow the three steps below. **1. Start MLflow Server** ```bash uvx mlflow server ``` **2. Enable Logging** ```python import mlflow mlflow.set_tracking_uri(\"http://localhost:5000\") mlflow.openai.autolog() ``` **3. Run Your Code** ```python from openai import OpenAI client = OpenAI() client.responses.create( model=\"gpt-5.4-mini\", input=\"Hello!\", ) ``` Explore traces and metrics in the MLflow UI at `http://localhost:5000`. ## LLMs & Agents MLflow provides everything you need to build, debug, evaluate, and deploy production-quality LLM applications and AI agents. Supports Pyth",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 2,
+      "full_name": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic",
+      "description": "Data validation using Python type hints",
+      "language": "Python",
+      "stars": 30312,
+      "forks": 3412,
+      "stars_today": 34,
+      "topics": [
+        "hints",
+        "json-schema",
+        "parsing",
+        "pydantic",
+        "python",
+        "python310",
+        "python311",
+        "python312",
+        "python313",
+        "python314",
+        "validation"
+      ],
+      "license": "MIT",
+      "created_at": "2017-05-03T21:23:58Z",
+      "updated_at": "2026-12-24T07:25:31Z",
+      "open_issues": 664,
+      "default_branch": "main",
+      "readme_excerpt": "# Pydantic Validation [![CI](https://img.shields.io/github/actions/workflow/status/pydantic/pydantic/ci.yml?branch=main&logo=github&label=CI)](https://github.com/pydantic/pydantic/actions?query=event%3Apush+branch%3Amain+workflow%3ACI) [![Coverage](https://coverage-badge.samuelcolvin.workers.dev/pydantic/pydantic.svg)](https://coverage-badge.samuelcolvin.workers.dev/redirect/pydantic/pydantic) [![pypi](https://img.shields.io/pypi/v/pydantic.svg)](https://pypi.python.org/pypi/pydantic) [![CondaForge](https://img.shields.io/conda/v/conda-forge/pydantic.svg)](https://anaconda.org/conda-forge/pydantic) [![downloads](https://static.pepy.tech/badge/pydantic/month)](https://pepy.tech/project/pydantic) [![versions](https://img.shields.io/pypi/pyversions/pydantic.svg)](https://github.com/pydantic/pydantic) [![license](https://img.shields.io/github/license/pydantic/pydantic.svg)](https://github.com/pydantic/pydantic/blob/main/LICENSE) [![Pydantic v2](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pydantic/pydantic/main/docs/badge/v2.json)](https://pydantic.dev/docs/validation/latest/get-started/contributing/#badges) [![llms.txt](https://img.shields.io/badge/llms.txt-green)](https://pydantic.dev/docs/validation/latest/llms.txt) Data validation using Python type hints. Fast and extensible, Pydantic plays nicely with your linters/IDE/brain. Define how data should be in pure, canonical Python 1+; validate it with Pydantic. ## Pydantic Logfire :fire: Logfire is an observability and evaluation platform for AI applications and agents. Debug and trace agent execution, evaluate AI outputs, and manage model interactions through an integrated AI gateway. Explore [Logfire’s AI observability and evaluation platform](https://pydantic.dev/logfire). ## Pydantic V1.10 vs. V2 Pydantic V2 is a ground-up rewrite that offers many new features, performance improvements, and some breaking changes compared to Pydantic V1. If you're using Pydantic V1 you may want to look at the [pydantic V1.10 Documentation](https://pydantic.dev/docs/validation/1.10/overview/) or, [`1.10.X-fixes` git branch](https://github.com/pydantic/pydantic/tree/1.10.X-fixes). Pydantic V2 also ships with the latest version of Pydantic V1 built in so that you can incrementally upgrade your code base and projects: `from pydantic import v1 as pydantic_v1`. ## Help See [documentation](https://pydantic.dev/docs/validation/latest/get-started/) for more details. ## Installation Install using `pip install -U pydantic` or `conda install pydantic -c conda-forge`. For more installation options to make Pydantic even faster, see the [Install](https://pydantic.dev/docs/validation/latest/get-started/install/) section in the documentation. ## A Simple Example ```python from datetime import datetime from pydantic import BaseModel class User(BaseModel): id: int name: str = 'John Doe' signup_ts: datetime | None = None friends: list[int] = [] external_data = {'id': '123', 'signup_ts': '2017-06-01 12:22', 'friends': [1, '2', b'3']} user = User(**external_data) print(user) #> User id=123 name='John Doe' signup_ts=datetime.datetime(2017, 6, 1, 12, 22) friends=[1, 2, 3] print(user.id) #> 123 ``` ## Contributing For guidance on setting up a development environment and how to make a contribution to Pydantic, see [Contributing to Pydantic](https://pydantic.dev/docs/validation/latest/get-started/contributing/). ## Reporting a Security Vulnerability See our [security policy](https://github.com/pydantic/pydantic/security/policy).",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 3,
+      "full_name": "apache/kafka",
+      "url": "https://github.com/apache/kafka",
+      "description": "Apache Kafka - A distributed event streaming platform",
+      "language": "Java",
+      "stars": 34506,
+      "forks": 15793,
+      "stars_today": 17,
+      "topics": [
+        "java",
+        "kafka",
+        "scala",
+        "streaming"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2011-08-15T18:06:16Z",
+      "updated_at": "2026-12-24T07:26:31Z",
+      "open_issues": 796,
+      "default_branch": "trunk",
+      "readme_excerpt": "<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/images/kafka-logo-readme-light.svg\"> <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/images/kafka-logo-readme-dark.svg\"> <img src=\"docs/images/kafka-logo-readme-light.svg\" alt=\"Kafka Logo\" width=\"50%\"> </picture> </p> [![CI](https://github.com/apache/kafka/actions/workflows/ci.yml/badge.svg?branch=trunk&event=push)](https://github.com/apache/kafka/actions/workflows/ci.yml?query=event%3Apush+branch%3Atrunk) [![Flaky Test Report](https://github.com/apache/kafka/actions/workflows/generate-reports.yml/badge.svg?branch=trunk&event=schedule)](https://github.com/apache/kafka/actions/workflows/generate-reports.yml?query=event%3Aschedule+branch%3Atrunk) [**Apache Kafka**](https://kafka.apache.org) is an open-source distributed event streaming platform used by thousands of companies for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications. You need to have [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. We build and test Apache Kafka with Java versions 17 and 25. The `release` parameter in javac is set to `11` for the clients and streams modules, and `17` for the rest, ensuring compatibility with their respective minimum Java versions. Similarly, the `release` parameter in scalac is set to `11` for the streams modules and `17` for the rest. Scala 2.13 is the only supported version in Apache Kafka. ### Build a JAR and run it ```bash ./gradlew jar ``` Follow instructions in https://kafka.apache.org/quickstart ### Build source JAR ```bash ./gradlew srcJar ``` ### Build aggregated javadoc ```bash ./gradlew aggregatedJavadoc --no-parallel ``` ### Build javadoc and scaladoc ```bash ./gradlew javadoc ./gradlew javadocJar # builds a javadoc jar for each module ./gradlew scaladoc ./gradlew scaladocJar # builds a scaladoc jar for each module ./gradlew docsJar # builds both (if applicable) javadoc and scaladoc jars for each module ``` ### Run unit/integration tests ```bash ./gradlew test # runs both unit and integration tests ./gradlew unitTest ./gradlew integrationTest ./gradlew test -Pkafka.test.run.flaky=true # runs tests that are marked as flaky ``` ### Force re-running tests without code change ```bash ./gradlew test --rerun-tasks ./gradlew unitTest --rerun-tasks ./gradlew integrationTest --rerun-tasks ``` ### Running a particular unit/integration test ```bash ./gradlew clients:test --tests RequestResponseTest ./gradlew streams:integration-tests:test --tests RestoreIntegrationTest ``` ### Running a particular unit/integration test N times ```bash N=500; I=0; while [ $I -lt $N ] && ./gradlew clients:test --tests RequestResponseTest --rerun --fail-fast; do (( I=$I+1 )); echo \"Completed run: $I\"; sleep 1; done ``` ### Running a particular test method within a unit/integration test ```bash ./gradlew clients:test --tests org.apache.kafka.clients.MetadataTest.testTimeToNextUpdate ./gradlew clients:clients-integration-tests:test --tests org.apache.kafka.clients.producer.ProducerFailureHandlingTest.testCannotSendToInternalTopic ./gradlew streams:integration-tests:test --tests org.apache.kafka.streams.integration.RestoreIntegrationTest.shouldRestoreNullRecord ``` ### Running a particular unit/integration test with log4j output By default, there will be only a small number of logs output while testing. You can adjust it by changing the `log4j2.yaml` file in the module's `src/test/resources` directory. For example, if you want to see more logs for clients project tests, you can modify [the line](https://github.com/apache/kafka/blob/trunk/clients/src/test/resources/log4j2.yaml#L35) in `clients/src/test/resources/log4j2.yaml` to `level: INFO` and then run: ```bash ./gradlew cleanTest clients:test --tests NetworkClientTest ``` And you should see `INFO` level logs in the file under the `clients/build/test-results/test` directory. ### Specifying test retries Retries are di",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 4,
+      "full_name": "solidjs/solid",
+      "url": "https://github.com/solidjs/solid",
+      "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+      "language": "TypeScript",
+      "stars": 37251,
+      "forks": 1265,
+      "stars_today": 1,
+      "topics": [
+        "declarative",
+        "fine-grained",
+        "javascript",
+        "jsx",
+        "performance",
+        "proxies",
+        "reactive",
+        "solid"
+      ],
+      "license": "MIT",
+      "created_at": "2018-04-24T16:36:27Z",
+      "updated_at": "2026-12-24T07:20:13Z",
+      "open_issues": 81,
+      "default_branch": "main",
+      "readme_excerpt": "<p> <img src=\"https://assets.solidjs.com/banner?project=Library&type=core&version=2.0\" alt=\"SolidJS\" /> </p> [![Build Status](https://img.shields.io/github/actions/workflow/status/solidjs/solid/main-ci.yml?branch=main&logo=github&style=for-the-badge)](https://github.com/solidjs/solid/actions/workflows/main-ci.yml) [![Coverage Status](https://img.shields.io/coveralls/github/solidjs/solid.svg?style=for-the-badge)](https://coveralls.io/github/solidjs/solid?branch=main) [![NPM Version](https://img.shields.io/npm/v/solid-js.svg?style=for-the-badge)](https://www.npmjs.com/package/solid-js) [![](https://img.shields.io/npm/dm/solid-js.svg?style=for-the-badge)](https://www.npmjs.com/package/solid-js) [![Discord](https://img.shields.io/discord/722131463138705510?style=for-the-badge)](https://discord.com/invite/solidjs) [![Subreddit subscribers](https://img.shields.io/reddit/subreddit-subscribers/solidjs?style=for-the-badge)](https://www.reddit.com/r/solidjs/) **[Website](https://www.solidjs.com/) • [Docs](https://docs.solidjs.com/) • [Tutorial](https://docs.solidjs.com/tutorial) • [Playground](https://playground.solidjs.com/) • [Discord](https://discord.com/invite/solidjs)** Solid is a declarative JavaScript library for building user interfaces. Instead of a Virtual DOM, it compiles templates to real DOM nodes and updates them with fine-grained reactivity. Declare your state and use it throughout your app — when a piece of state changes, only the code that depends on it re-runs. ## At a glance ```tsx import { createSignal } from \"solid-js\"; import { render } from \"@solidjs/web\"; function Counter() { const [count, setCount] = createSignal(0); const doubled = () => count() * 2; // The component body runs once. Only `{doubled()}` updates when count changes. return <button onClick={() => setCount(c => c + 1)}>{doubled()}</button>; } render(() => <Counter />, document.getElementById(\"app\")!); ``` Try it in our [Playground](https://playground.solidjs.com/). <details> <summary>Explain this!</summary> Solid compiles your JSX to real DOM operations at build time. The component function runs once on mount; reactivity is per-expression, not per-render. The `{doubled()}` expression compiles to a tracked update that only touches that one DOM position when `count()` changes. ```js import { template, delegateEvents, insert } from \"@solidjs/web\"; import { createSignal } from \"solid-js\"; const _tmpl$ = /*#__PURE__*/ template(`<button>`); function Counter() { const [count, setCount] = createSignal(0); const doubled = () => count() * 2; return (() => { const _el$ = _tmpl$(); _el$._$$click = () => setCount(c => c + 1); insert(_el$, doubled); return _el$; })(); } delegateEvents([\"click\"]); ``` Reads update on the next microtask (or call `flush()` for synchronous interop). Effects are split into a tracking `compute` phase and a side-effecting `apply` phase — see the [docs](https://docs.solidjs.com) for the full model. </details> ## Key features - Fine-grained updates to the real DOM — no virtual DOM diff. - Declarative reactive primitives (`createSignal`, `createMemo`, `createStore`). - Render-once components — your component function is plain JavaScript that runs once. - Automatic dependency tracking — reading reactive state subscribes to it. - Microtask-batched updates with `flush()` for synchronous interop. - First-class async: any computation can return a `Promise`/`AsyncIterable`; `<Loading>` is the boundary. - Optimistic UI primitives (`createOptimistic`, `createOptimisticStore`) and structured `action(...)` mutations. - Streaming SSR and progressive hydration. - TypeScript-first, JSX-first, web-component friendly. - Universal: write custom renderers via [`@solidjs/universal`](packages/universal) to target non-DOM platforms. ## Quick start Start from a [template](https://github.com/solidjs/templates): ```sh npx degit solidjs/templates/solid-v2/basic my-app cd my-app npm install npm run dev ``` Or add Solid to an existing Vite project: ```sh npm i solid",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 5,
+      "full_name": "sveltejs/svelte",
+      "url": "https://github.com/sveltejs/svelte",
+      "description": "web development for the rest of us",
+      "language": "JavaScript",
+      "stars": 90286,
+      "forks": 5442,
+      "stars_today": 24,
+      "topics": [
+        "compiler",
+        "template",
+        "ui"
+      ],
+      "license": "MIT",
+      "created_at": "2016-11-20T18:13:05Z",
+      "updated_at": "2026-12-24T07:20:14Z",
+      "open_issues": 936,
+      "default_branch": "main",
+      "readme_excerpt": "<a href=\"https://svelte.dev\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner_dark.png\"> <img src=\"assets/banner.png\" alt=\"Svelte - web development for the rest of us\" /> </picture> </a> [![License](https://img.shields.io/npm/l/svelte.svg)](LICENSE.md) [![Chat](https://img.shields.io/discord/457912077277855764?label=chat&logo=discord)](https://svelte.dev/chat) ## What is Svelte? Svelte is a new way to build web applications. It's a compiler that takes your declarative components and converts them into efficient JavaScript that surgically updates the DOM. Learn more at the [Svelte website](https://svelte.dev), or stop by the [Discord chatroom](https://svelte.dev/chat). ## Supporting Svelte Svelte is an MIT-licensed open source project with its ongoing development made possible entirely by fantastic volunteers. If you'd like to support their efforts, please consider: - [Becoming a backer on Open Collective](https://opencollective.com/svelte). Funds donated via Open Collective will be used for compensating expenses related to Svelte's development such as hosting costs. If sufficient donations are received, funds may also be used to support Svelte's development more directly. ## Roadmap You may view [our roadmap](https://svelte.dev/roadmap) if you'd like to see what we're currently working on. ## Contributing Please see the [Contributing Guide](CONTRIBUTING.md) and the [`svelte`](packages/svelte) package for information on contributing to Svelte. ## Is svelte.dev down? Probably not, but it's possible. If you can't seem to access any `.dev` sites, check out [this SuperUser question and answer](https://superuser.com/q/1413402). ## License [MIT](LICENSE.md)",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 6,
+      "full_name": "golang/go",
+      "url": "https://github.com/golang/go",
+      "description": "The Go programming language",
+      "language": "Go",
+      "stars": 138451,
+      "forks": 19595,
+      "stars_today": 45,
+      "topics": [
+        "go",
+        "golang",
+        "language",
+        "programming-language"
+      ],
+      "license": "BSD-3-Clause",
+      "created_at": "2014-08-19T04:33:40Z",
+      "updated_at": "2026-12-24T07:23:09Z",
+      "open_issues": 10289,
+      "default_branch": "master",
+      "readme_excerpt": "# The Go Programming Language Go is an open source programming language that makes it easy to build simple, reliable, and efficient software. ![Gopher image](https://golang.org/doc/gopher/fiveyears.jpg) *Gopher image by [Renee French][rf], licensed under [Creative Commons 4.0 Attribution license][cc4-by].* Our canonical Git repository is located at https://go.googlesource.com/go. There is a mirror of the repository at https://github.com/golang/go. Unless otherwise noted, the Go source files are distributed under the BSD-style license found in the LICENSE file. ### Download and Install #### Binary Distributions Official binary distributions are available at https://go.dev/dl/. After downloading a binary release, visit https://go.dev/doc/install for installation instructions. #### Install From Source If a binary distribution is not available for your combination of operating system and architecture, visit https://go.dev/doc/install/source for source installation instructions. ### Contributing Go is the work of thousands of contributors. We appreciate your help! To contribute, please read the contribution guidelines at https://go.dev/doc/contribute. Note that the Go project uses the issue tracker for bug reports and proposals only. See https://go.dev/wiki/Questions for a list of places to ask questions about the Go language. [rf]: https://reneefrench.blogspot.com/ [cc4-by]: https://creativecommons.org/licenses/by/4.0/",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 7,
+      "full_name": "dmlc/xgboost",
+      "url": "https://github.com/dmlc/xgboost",
+      "description": "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library,  for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",
+      "language": "C++",
+      "stars": 29211,
+      "forks": 9049,
+      "stars_today": 5,
+      "topics": [
+        "distributed-systems",
+        "gbdt",
+        "gbm",
+        "gbrt",
+        "machine-learning",
+        "xgboost"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2014-02-06T17:28:03Z",
+      "updated_at": "2026-12-24T07:21:47Z",
+      "open_issues": 479,
+      "default_branch": "master",
+      "readme_excerpt": "<img src=\"https://xgboost.ai/images/logo/xgboost-logo-trimmed.png\" width=200/> eXtreme Gradient Boosting =========== [![XGBoost-CI](https://github.com/dmlc/xgboost/workflows/XGBoost%20CI/badge.svg?branch=master)](https://github.com/dmlc/xgboost/actions) [![Documentation Status](https://readthedocs.org/projects/xgboost/badge/?version=latest)](https://xgboost.readthedocs.io) [![GitHub license](https://dmlc.github.io/img/apache2.svg)](./LICENSE) [![CRAN Status Badge](https://www.r-pkg.org/badges/version/xgboost)](https://cran.r-project.org/web/packages/xgboost) [![PyPI version](https://badge.fury.io/py/xgboost.svg)](https://pypi.python.org/pypi/xgboost/) [![Conda version](https://img.shields.io/conda/vn/conda-forge/py-xgboost.svg)](https://anaconda.org/conda-forge/py-xgboost) [![Optuna](https://img.shields.io/badge/Optuna-integrated-blue)](https://optuna.org) [![Twitter](https://img.shields.io/badge/@XGBoostProject--_.svg?style=social&logo=twitter)](https://twitter.com/XGBoostProject) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/dmlc/xgboost/badge)](https://api.securityscorecards.dev/projects/github.com/dmlc/xgboost) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/comet-ml/comet-examples/blob/master/integrations/model-training/xgboost/notebooks/how_to_use_comet_with_xgboost_tutorial.ipynb) [Blog](https://xgboost.ai/blog) | [Documentation](https://xgboost.readthedocs.io) | [Resources](demo/README.md) | [Contributors](CONTRIBUTORS.md) | [Release Notes](https://xgboost.readthedocs.io/en/latest/changes/index.html) XGBoost is an optimized distributed gradient boosting library designed to be highly ***efficient***, ***flexible*** and ***portable***. It implements machine learning algorithms under the [Gradient Boosting](https://en.wikipedia.org/wiki/Gradient_boosting) framework. XGBoost provides a parallel tree boosting (also known as GBDT, GBM) that solve many data science problems in a fast and accurate way. The same code runs on major distributed environment (Kubernetes, Hadoop, SGE, Dask, Spark, PySpark) and can solve problems beyond billions of examples. License ------- © Contributors, 2021. Licensed under an [Apache-2](https://github.com/dmlc/xgboost/blob/master/LICENSE) license. Contribute to XGBoost --------------------- XGBoost has been developed and used by a group of active community members. Your help is very valuable to make the package better for everyone. Check out the [contributor documentation](https://xgboost.readthedocs.io/en/latest/contrib/index.html). Reference --------- - Tianqi Chen and Carlos Guestrin. [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754). In 22nd SIGKDD Conference on Knowledge Discovery and Data Mining, 2016 - XGBoost originates from research project at University of Washington. Sponsors -------- Become a sponsor and get a logo here. See details at [Sponsoring the XGBoost Project](https://xgboost.ai/sponsors). The funds are used to defray the cost of continuous integration and testing infrastructure (https://xgboost-ci.net). ## Open Source Collective sponsors [![Backers on Open Collective](https://opencollective.com/xgboost/backers/badge.svg)](#backers) [![Sponsors on Open Collective](https://opencollective.com/xgboost/sponsors/badge.svg)](#sponsors) ### Sponsors [[Become a sponsor](https://opencollective.com/xgboost#sponsor)] <a href=\"https://www.nvidia.com/en-us/\" target=\"_blank\"><img src=\"https://raw.githubusercontent.com/xgboost-ai/xgboost-ai.github.io/master/images/sponsors/nvidia.jpg\" alt=\"NVIDIA\" width=\"72\" height=\"72\"></a> <a href=\"https://www.comet.com/site/?utm_source=xgboost&utm_medium=github&utm_content=readme\" target=\"_blank\"><img src=\"https://cdn.comet.ml/img/notebook_logo.png\" height=\"72\"></a> <a href=\"https://opencollective.com/tomislav1\" target=\"_blank\"><img src=\"https://images.opencollective.com/tomislav1/avatar/256.png\" height=\"72\"></a> <a href=\"https:/",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 8,
+      "full_name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "language": "Python",
+      "stars": 99474,
+      "forks": 26734,
+      "stars_today": 55,
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2023-02-09T11:23:20Z",
+      "updated_at": "2026-12-24T07:27:09Z",
+      "open_issues": 13990,
+      "default_branch": "main",
+      "readme_excerpt": "<!-- markdownlint-disable MD001 MD041 --> <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/vllm-project/vllm/main/docs/assets/logos/vllm-logo-text-dark.png\"> <img alt=\"vLLM\" src=\"https://raw.githubusercontent.com/vllm-project/vllm/main/docs/assets/logos/vllm-logo-text-light.png\" width=55%> </picture> </p> <h3 align=\"center\"> Easy, fast, and cheap LLM serving for everyone </h3> <p align=\"center\"> | <a href=\"https://docs.vllm.ai\"><b>Documentation</b></a> | <a href=\"https://blog.vllm.ai/\"><b>Blog</b></a> | <a href=\"https://arxiv.org/abs/2309.06180\"><b>Paper</b></a> | <a href=\"https://x.com/vllm_project\"><b>Twitter/X</b></a> | <a href=\"https://discuss.vllm.ai\"><b>User Forum</b></a> | <a href=\"https://slack.vllm.ai\"><b>Developer Slack</b></a> | </p> 🔥 We have built a vLLM website to help you get started with vLLM. Please visit [vllm.ai](https://vllm.ai) to learn more. For events, please visit [vllm.ai/events](https://vllm.ai/events) to join us. --- ## About vLLM is a fast and easy-to-use library for LLM inference and serving. Originally developed in the [Sky Computing Lab](https://sky.cs.berkeley.edu) at UC Berkeley, vLLM has grown into one of the most active open-source AI projects built and maintained by a diverse community of many dozens of academic institutions and companies from over 2000 contributors. vLLM is fast with: - State-of-the-art serving throughput - Efficient management of attention key and value memory with [**PagedAttention**](https://blog.vllm.ai/2023/06/20/vllm.html) - Continuous batching of incoming requests, chunked prefill, prefix caching - Fast and flexible model execution with piecewise and full CUDA/HIP graphs - Quantization: FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ/AWQ, GGUF, compressed-tensors, ModelOpt, TorchAO, and [more](https://docs.vllm.ai/en/latest/features/quantization/index.html) - Optimized attention kernels including FlashAttention, FlashInfer, TRTLLM-GEN, FlashMLA, and Triton - Optimized GEMM/MoE kernels for various precisions using CUTLASS, TRTLLM-GEN, CuTeDSL - Speculative decoding including n-gram, suffix, EAGLE, DFlash - Automatic kernel generation and graph-level transformations using torch.compile - Disaggregated prefill, decode, and encode vLLM is flexible and easy to use with: - Seamless integration with popular Hugging Face models - High-throughput serving with various decoding algorithms, including *parallel sampling*, *beam search*, and more - Tensor, pipeline, data, expert, and context parallelism for distributed inference - Streaming outputs - Generation of structured outputs using xgrammar or guidance - Tool calling and reasoning parsers - OpenAI-compatible API server, plus Anthropic Messages API and gRPC support - Efficient multi-LoRA support for dense and MoE layers - Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs. Additionally, diverse hardware plugins such as Google TPUs, Intel Gaudi, IBM Spyre, Huawei Ascend, Rebellions NPU, Apple Silicon, MetaX GPU, Iluvatar CoreX GPU, and more. vLLM seamlessly supports 200+ model architectures on Hugging Face, including: - Decoder-only LLMs (e.g., Llama, Qwen, Gemma) - Mixture-of-Expert LLMs (e.g., Mixtral, DeepSeek-V3, Qwen-MoE, GPT-OSS) - Hybrid attention and state-space models (e.g., Mamba, Qwen3.5) - Multi-modal models (e.g., LLaVA, Qwen-VL, Pixtral) - Embedding and retrieval models (e.g., E5-Mistral, GTE, ColBERT) - Reward and classification models (e.g., Qwen-Math) Find the full list of supported models [here](https://docs.vllm.ai/en/latest/models/supported_models.html). ## Getting Started Install vLLM with [`uv`](https://docs.astral.sh/uv/) (recommended) or `pip`: ```bash uv pip install vllm vllm download-kernels # precompiled kernels for faster startup ``` Or [build from source](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/index.html#build-wheel-from-source) for development. Visit our [documentation](https://docs.vllm.ai/",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 9,
+      "full_name": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "language": "TypeScript",
+      "stars": 215261,
+      "forks": 61975,
+      "stars_today": 139,
+      "topics": [
+        "ai",
+        "apis",
+        "automation",
+        "cli",
+        "data-flow",
+        "development",
+        "integration-framework",
+        "integrations",
+        "ipaas",
+        "low-code",
+        "low-code-platform",
+        "mcp",
+        "mcp-client",
+        "mcp-server",
+        "n8n",
+        "no-code",
+        "self-hosted",
+        "typescript",
+        "workflow",
+        "workflow-automation"
+      ],
+      "license": "NOASSERTION",
+      "created_at": "2019-06-22T09:24:21Z",
+      "updated_at": "2026-12-24T07:22:01Z",
+      "open_issues": 1169,
+      "default_branch": "master",
+      "readme_excerpt": "![Banner image](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/readme-banner.jpg) # n8n – The Platform for AI Agents and Workflow Automation Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the [cloud](https://app.n8n.cloud/login), and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. ![n8n.io - Screenshot](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png) ## Key Capabilities - **AI-Native Automation Platform**: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools - **Model Flexibility, No Lock-In**: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture - **From Prototype to Production**: Design multi-step AI workflows with logic, tool use, human approvals, and full observability - **Code When You Need It**: Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows - **Enterprise-Ready AI**: Self-host or deploy securely with role-based access, audit trails, and support for sensitive data - **Leverage What Already Exists**: 1500+ integrations and 9,000+ workflow [templates](https://n8n.io/workflows) to connect AI with your existing systems ## Quick Start Try n8n instantly with our install script (requires [Docker](https://www.docker.com/)): ```sh curl -fsSL https://get.n8n.io | sh ``` Or deploy manually with [Docker](https://docs.n8n.io/hosting/installation/docker/): ``` docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n ``` Access the editor at http://localhost:5678 ## Resources - 📚 [Documentation](https://docs.n8n.io) - 🔧 [1500+ Integrations](https://n8n.io/integrations) - 💡 [Example Workflows](https://n8n.io/workflows) - 🤖 [AI & LangChain Guide](https://docs.n8n.io/advanced-ai/) - 👥 [Community Forum](https://community.n8n.io) - 📖 [Community Tutorials](https://community.n8n.io/c/tutorials/28) ## Support Need help? Our community forum is the place to get support and connect with other users: [community.n8n.io](https://community.n8n.io) ## License n8n is [fair-code](https://faircode.io) distributed under the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) and [n8n Enterprise License](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md). - **Source Available**: Always visible source code - **Self-Hostable**: Deploy anywhere - **Extensible**: Add your own nodes and functionality [Enterprise Licenses](mailto:license@n8n.io) available for additional features and support. Additional information about the license model can be found in the [docs](https://docs.n8n.io/n8n-community-license/). ## Contributing Found a bug 🐛 or have a feature idea ✨? Check our [Contributing Guide](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md) for a setup guide & best practices. ## Join the Team Want to shape the future of automation? Check out our [job posts](https://n8n.io/careers) and join our team! ## What does n8n mean? **Short answer:** It means \"nodemation\" and is pronounced as n-eight-n. **Long answer:** \"I get that question quite often (more often than I expected) so I decided it is probably best to answer it here. While looking for a good name for the project with a free domain I realized very quickly that all the good ones I could think of were already taken. So, in the end, I chose nodemation. 'node-' in the sense that it uses a Node-View and that it uses Node.js and '-mation' for 'automation' which is what the project is supposed to help with. However, I did not like how long the name was and I could not imagine writing something that long every time in the CLI. That is when I then ended up on 'n8n'.\" - **Jan Oberhauser, Founder and CEO, n8n.io**",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 10,
+      "full_name": "electron/electron",
+      "url": "https://github.com/electron/electron",
+      "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
+      "language": "C++",
+      "stars": 124580,
+      "forks": 18010,
+      "stars_today": 17,
+      "topics": [
+        "c-plus-plus",
+        "chrome",
+        "css",
+        "electron",
+        "html",
+        "javascript",
+        "nodejs",
+        "v8",
+        "works-with-codespaces"
+      ],
+      "license": "MIT",
+      "created_at": "2013-04-12T01:47:36Z",
+      "updated_at": "2026-12-24T07:26:50Z",
+      "open_issues": 840,
+      "default_branch": "main",
+      "readme_excerpt": "[![Electron Logo](https://electronjs.org/images/electron-logo.svg)](https://electronjs.org) [![GitHub Actions Build Status](https://github.com/electron/electron/actions/workflows/build.yml/badge.svg)](https://github.com/electron/electron/actions/workflows/build.yml) :memo: Available Translations: 🇨🇳 🇧🇷 🇪🇸 🇯🇵 🇷🇺 🇫🇷 🇺🇸 🇩🇪. View these docs in other languages on our [Crowdin](https://crowdin.com/project/electron) project. The Electron framework lets you write cross-platform desktop applications using JavaScript, HTML and CSS. It is based on [Node.js](https://nodejs.org/) and [Chromium](https://www.chromium.org) and is used by the [Visual Studio Code](https://github.com/Microsoft/vscode/) and many other [apps](https://electronjs.org/apps). Follow [@electronjs](https://twitter.com/electronjs) on Twitter for important announcements. This project adheres to the Contributor Covenant [code of conduct](https://github.com/electron/electron/tree/main/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to [coc@electronjs.org](mailto:coc@electronjs.org). ## Installation To install prebuilt Electron binaries, use [`npm`](https://docs.npmjs.com/). The preferred method is to install Electron as a development dependency in your app: ```sh npm install electron --save-dev ``` For more installation options and troubleshooting tips, see [installation](docs/tutorial/installation.md). For info on how to manage Electron versions in your apps, see [Electron versioning](docs/tutorial/electron-versioning.md). ## Platform support Each Electron release provides binaries for macOS, Windows, and Linux. * macOS (Ventura and up): Electron provides 64-bit Intel and Apple Silicon / ARM binaries for macOS. * Windows (Windows 10 and up): Electron provides `x64` (`amd64`) and `arm64` binaries for Windows. * Linux: Electron provides `x64` (`amd64`) and `arm64` binaries for Linux. Electron supports major Linux distributions (e.g., Ubuntu, Fedora, Debian) in versions that are still supported by both Chromium and the distro maker (without requiring a paid subscription). The prebuilt binaries are built on Ubuntu. In general, Electron tries to [align with Chromium on platform support](https://support.google.com/chrome/answer/95346). ## Electron Fiddle Use [`Electron Fiddle`](https://github.com/electron/fiddle) to build, run, and package small Electron experiments, to see code examples for all of Electron's APIs, and to try out different versions of Electron. It's designed to make the start of your journey with Electron easier. ## Resources for learning Electron * [electronjs.org/docs](https://electronjs.org/docs) - All of Electron's documentation * [electron/fiddle](https://github.com/electron/fiddle) - A tool to build, run, and package small Electron experiments ## Programmatic usage Most people use Electron from the command line, but if you require `electron` inside your **Node app** (not your Electron app) it will return the file path to the binary. Use this to spawn Electron from Node scripts: ```javascript const electron = require('electron') const proc = require('node:child_process') // will print something similar to /Users/maf/.../Electron console.log(electron) // spawn Electron const child = proc.spawn(electron) ``` ### Mirrors * [China](https://npmmirror.com/mirrors/electron/) See the [Advanced Installation Instructions](https://www.electronjs.org/docs/latest/tutorial/installation#mirror) to learn how to use a custom mirror. ## Documentation translations We crowdsource translations for our documentation via [Crowdin](https://crowdin.com/project/electron). We currently accept translations for Chinese (Simplified), French, German, Japanese, Portuguese, Russian, and Spanish. ## Contributing If you are interested in reporting/fixing issues and contributing directly to the code base, please see [CONTRIBUTING.md](CONTRIBUTING.md) for more information on what we're looking for and how to get started. ## Commu",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 11,
+      "full_name": "eslint/eslint",
+      "url": "https://github.com/eslint/eslint",
+      "description": "Find and fix problems in your JavaScript code.",
+      "language": "JavaScript",
+      "stars": 27797,
+      "forks": 5241,
+      "stars_today": 4,
+      "topics": [
+        "ecmascript",
+        "eslint",
+        "javascript",
+        "linter",
+        "static-code-analysis"
+      ],
+      "license": "MIT",
+      "created_at": "2013-06-29T23:59:48Z",
+      "updated_at": "2026-12-24T07:20:19Z",
+      "open_issues": 150,
+      "default_branch": "main",
+      "readme_excerpt": "[![npm version](https://img.shields.io/npm/v/eslint.svg)](https://www.npmjs.com/package/eslint) [![Downloads](https://img.shields.io/npm/dm/eslint.svg)](https://www.npmjs.com/package/eslint) [![Build Status](https://github.com/eslint/eslint/workflows/CI/badge.svg)](https://github.com/eslint/eslint/actions) <br> [![Open Collective Backers](https://img.shields.io/opencollective/backers/eslint)](https://opencollective.com/eslint) [![Open Collective Sponsors](https://img.shields.io/opencollective/sponsors/eslint)](https://opencollective.com/eslint) # ESLint [Website](https://eslint.org) | [Configure ESLint](https://eslint.org/docs/latest/use/configure) | [Rules](https://eslint.org/docs/rules/) | [Contribute to ESLint](https://eslint.org/docs/latest/contribute) | [Report Bugs](https://eslint.org/docs/latest/contribute/report-bugs) | [Code of Conduct](https://eslint.org/conduct) | [X](https://x.com/geteslint) | [Discord](https://eslint.org/chat) | [Mastodon](https://fosstodon.org/@eslint) | [Bluesky](https://bsky.app/profile/eslint.org) ESLint is a tool for identifying and reporting on patterns found in ECMAScript/JavaScript code. In many ways, it is similar to JSLint and JSHint with a few exceptions: - ESLint uses [Espree](https://github.com/eslint/js/tree/main/packages/espree) for JavaScript parsing. - ESLint uses an AST to evaluate patterns in code. - ESLint is completely pluggable, every single rule is a plugin and you can add more at runtime. ## Table of Contents 1. [Installation and Usage](#installation-and-usage) 1. [Configuration](#configuration) 1. [Version Support](#version-support) 1. [Code of Conduct](#code-of-conduct) 1. [Filing Issues](#filing-issues) 1. [Frequently Asked Questions](#frequently-asked-questions) 1. [Releases](#releases) 1. [Security Policy](#security-policy) 1. [Semantic Versioning Policy](#semantic-versioning-policy) 1. [ESM Dependencies](#esm-dependencies) 1. [License](#license) 1. [Team](#team) 1. [Sponsors](#sponsors) 1. [Technology Sponsors](#technology-sponsors) <!-- markdownlint-disable-line MD051 --> ## Installation and Usage ### Prerequisites To use ESLint, you must have [Node.js](https://nodejs.org/) (`^20.19.0`, `^22.13.0`, or `>=24`) installed and built with SSL and ICU support. (If you are using an official Node.js distribution, both SSL and ICU are always built in.) If you use ESLint's TypeScript type definitions, TypeScript 5.3 or later is required. ### npm Installation You can install and configure ESLint using this command: ```shell npm init @eslint/config@latest ``` After that, you can run ESLint on any file or directory like this: ```shell npx eslint yourfile.js ``` ### pnpm Installation To use ESLint with pnpm, we recommend setting up a `.npmrc` file with at least the following settings: ```text auto-install-peers=true node-linker=hoisted ``` This ensures that pnpm installs dependencies in a way that is more compatible with npm and is less likely to produce errors. ## Configuration You can configure rules in your `eslint.config.js` files as in this example: ```js import { defineConfig } from \"eslint/config\"; export default defineConfig([ { files: [\"**/*.js\", \"**/*.cjs\", \"**/*.mjs\"], rules: { \"prefer-const\": \"warn\", \"no-constant-binary-expression\": \"error\", }, }, ]); ``` The names `\"prefer-const\"` and `\"no-constant-binary-expression\"` are the names of [rules](https://eslint.org/docs/rules) in ESLint. The first value is the error level of the rule and can be one of these values: - `\"off\"` or `0` - turn the rule off - `\"warn\"` or `1` - turn the rule on as a warning (doesn't affect exit code) - `\"error\"` or `2` - turn the rule on as an error (exit code will be 1) The three error levels allow you fine-grained control over how ESLint applies rules (for more configuration options and details, see the [configuration docs](https://eslint.org/docs/latest/use/configure)). ## Version Support The ESLint team provides ongoing support for the current version and six months of limited support for th",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 12,
+      "full_name": "ruvnet/RuView",
+      "url": "https://github.com/ruvnet/RuView",
+      "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+      "language": "Rust",
+      "stars": 110229,
+      "forks": 14188,
+      "stars_today": 649,
+      "topics": [
+        "claude",
+        "claude-code",
+        "esp32",
+        "firmware",
+        "home-assistant",
+        "home-automation",
+        "iot",
+        "mcp",
+        "monitoring",
+        "networking",
+        "pose-estimation",
+        "react",
+        "rf",
+        "self-learning",
+        "spatial-intelligence",
+        "typescript",
+        "webassembly",
+        "wifi",
+        "wifi-security"
+      ],
+      "license": "MIT",
+      "created_at": "2025-06-07T04:32:30Z",
+      "updated_at": "2026-12-24T07:25:55Z",
+      "open_issues": 457,
+      "default_branch": "main",
+      "readme_excerpt": "# π RuView <p align=\"center\"> <a href=\"https://cognitum.one/seed\"> <img src=\"assets/ruview-hero-h3-v3.gif\" alt=\"RuView - WiFi DensePose — animated visualization of real-time pose estimation, breathing, and heart-rate sensing through WiFi\" width=\"100%\"> </a> </p> [![RuView: spaces become signals, with an animated conceptual RF field](assets/readme/hero-spatial-v6.svg)](docs/user-guide.md) <table> <tr> <td align=\"center\" width=\"33%\"><a href=\"docs/user-guide.md\"><img src=\"assets/readme/nav-start-spatial-v4.svg\" width=\"180\" alt=\"Start here\" /></a><br/><a href=\"docs/user-guide.md\">Start here</a></td> <td align=\"center\" width=\"33%\"><a href=\"firmware/esp32-csi-node/README.md\"><img src=\"assets/readme/nav-hardware-spatial-v4.svg\" width=\"180\" alt=\"Hardware\" /></a><br/><a href=\"firmware/esp32-csi-node/README.md\">Hardware</a></td> <td align=\"center\" width=\"33%\"><a href=\"https://huggingface.co/ruvnet/wifi-densepose-pretrained\"><img src=\"assets/readme/nav-models-spatial-v4.svg\" width=\"180\" alt=\"Models\" /></a><br/><a href=\"https://huggingface.co/ruvnet/wifi-densepose-pretrained\">Models</a></td> </tr> <tr> <td align=\"center\" width=\"33%\"><a href=\"harness/ruview/README.md\"><img src=\"assets/readme/nav-agents-spatial-v4.svg\" width=\"180\" alt=\"AI toolkit\" /></a><br/><a href=\"harness/ruview/README.md\">AI toolkit</a></td> <td align=\"center\" width=\"33%\"><a href=\"docs/integrations/home-assistant.md\"><img src=\"assets/readme/nav-home-spatial-v4.svg\" width=\"180\" alt=\"Smart home\" /></a><br/><a href=\"docs/integrations/home-assistant.md\">Smart home</a></td> <td align=\"center\" width=\"33%\"><a href=\"https://cognitum.one/seed\"><img src=\"assets/readme/nav-seed-spatial-v4.svg\" width=\"180\" alt=\"Cognitum Seed\" /></a><br/><a href=\"https://cognitum.one/seed\">Cognitum Seed</a></td> </tr> </table> <p align=\"center\"> <a href=\"https://ruos.cognitum.one\"> <img src=\"assets/ruos-animated.svg\" alt=\"RuView — WiFi becomes spatial awareness, with Ruflo coordination and a ruOS sensing workspace\" width=\"100%\"> </a> </p> ## **See through walls with WiFi** ## **Turn ordinary WiFi into a spatial intelligence / sensing system.** Detect people, measure breathing and heart rate, track movement, and monitor rooms — through walls, in the dark, with no cameras or wearables. Just physics. Works natively with the four major smart-home ecosystems: **[Home Assistant](docs/integrations/home-assistant.md)** via the HA-DISCO MQTT publisher, **[Apple Home & HomePod](docs/user-guide-apple-homepod.md)** as a discoverable HAP-1.1 bridge, **[Google Home](docs/integrations/home-assistant.md)** + **[Amazon Alexa](docs/integrations/home-assistant.md)** via the same HA bridge or a [Matter](docs/adr/ADR-122-bfld-ruview-ha-matter-exposure.md) endpoint. Siri, Google Assistant, and Alexa can voice presence and vitals by room with zero custom skills. [![Works with Home Assistant](https://img.shields.io/badge/Works%20with-Home%20Assistant-blue?logo=home-assistant&logoColor=white&labelColor=41BDF5)](docs/integrations/home-assistant.md) [![Works with Matter](https://img.shields.io/badge/Works%20with-Matter-blue?labelColor=4285F4)](docs/adr/ADR-122-bfld-ruview-ha-matter-exposure.md) [![Works with Apple Home](https://img.shields.io/badge/Works%20with-Apple%20Home-black?logo=apple)](docs/user-guide-apple-homepod.md) [![Works with Google Home](https://img.shields.io/badge/Works%20with-Google%20Home-blue?logo=googlehome)](docs/integrations/home-assistant.md) [![Works with Alexa](https://img.shields.io/badge/Works%20with-Alexa-blue?logo=amazon&logoColor=white&labelColor=00CAFF)](docs/integrations/home-assistant.md) > Drop into any **Home Assistant** install with one `--mqtt` flag. Or pair into **Apple Home / Google Home / Alexa / SmartThings** as a Matter Bridge. Ships 21 entities per node (11 raw signals + 10 inferred semantic states: someone-sleeping, possible-distress, room-active, elderly-inactivity-anomaly, meeting-in-progress, bathroom-occupied, fall-risk-elevated, bed-exit, no-movement, multi-room-transition) pl",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 13,
+      "full_name": "gohugoio/hugo",
+      "url": "https://github.com/gohugoio/hugo",
+      "description": "The world’s fastest framework for building websites.",
+      "language": "Go",
+      "stars": 90993,
+      "forks": 8495,
+      "stars_today": 14,
+      "topics": [
+        "blog-engine",
+        "cms",
+        "content-management-system",
+        "documentation-tool",
+        "go",
+        "hugo",
+        "static-site-generator"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2013-07-04T15:26:26Z",
+      "updated_at": "2026-12-24T07:25:18Z",
+      "open_issues": 256,
+      "default_branch": "master",
+      "readme_excerpt": "[Git]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git [Go]: https://go.dev/doc/install [bep]: https://github.com/bep [bugs]: https://github.com/gohugoio/hugo/issues?q=is%3Aopen+is%3Aissue+label%3ABug [contributing]: CONTRIBUTING.md [create a proposal]: https://github.com/gohugoio/hugo/issues/new?labels=Proposal%2C+NeedsTriage&template=feature_request.md [details]: https://gohugo.io/host-and-deploy/deploy-with-hugo/ [documentation repository]: https://github.com/gohugoio/hugoDocs [documentation]: https://gohugo.io/documentation/ [dragonfly bsd, freebsd, netbsd, and openbsd]: https://gohugo.io/installation/bsd/ [features]: https://gohugo.io/about/features/ [forum]: https://discourse.gohugo.io [friends]: https://github.com/gohugoio/hugo/graphs/contributors [hugo modules]: https://gohugo.io/hugo-modules/ [installation]: https://gohugo.io/installation/ [issue queue]: https://github.com/gohugoio/hugo/issues [linux]: https://gohugo.io/installation/linux/ [macos]: https://gohugo.io/installation/macos/ [prebuilt binary]: https://github.com/gohugoio/hugo/releases/latest [requesting help]: https://discourse.gohugo.io/t/requesting-help/9132 [spf13]: https://github.com/spf13 [static site generator]: https://en.wikipedia.org/wiki/Static_site_generator [support]: https://discourse.gohugo.io [themes]: https://themes.gohugo.io/ [website]: https://gohugo.io/ [windows]: https://gohugo.io/installation/windows/ <a href=\"https://gohugo.io/\"><img src=\"https://raw.githubusercontent.com/gohugoio/gohugoioTheme/master/static/images/hugo-logo-wide.svg?sanitize=true\" alt=\"Hugo\" width=\"565\"></a> A fast and flexible static site generator built with love by [bep][], [spf13][], and [friends][] in Go. --- [![GoDoc](https://godoc.org/github.com/gohugoio/hugo?status.svg)](https://godoc.org/github.com/gohugoio/hugo) [![Tests on Linux, MacOS and Windows](https://github.com/gohugoio/hugo/workflows/Test/badge.svg)](https://github.com/gohugoio/hugo/actions?query=workflow%3ATest) [Website][] | [Installation][] | [Documentation][] | [Support][] | [Contributing][] | <a rel=\"me\" href=\"https://fosstodon.org/@gohugoio\">Mastodon</a> ## Overview Hugo is a [static site generator][] written in Go, optimized for speed and designed for flexibility. With its advanced templating system and fast asset pipelines, Hugo renders a complete site in seconds, often less. Due to its flexible framework, multilingual support, and powerful taxonomy system, Hugo is widely used to create: - Corporate, government, nonprofit, education, news, event, and project sites - Documentation sites - Image portfolios - Landing pages - Business, professional, and personal blogs - Resumes and CVs Use Hugo's embedded web server during development to instantly see changes to content, structure, behavior, and presentation. Then deploy the site to your host, or push changes to your Git provider for automated builds and deployment. Hugo's fast asset pipelines include: - CSS Processing &ndash; Bundle, transform, minify, create source maps, perform SRI hashing, and integrate with PostCSS. - Image processing &ndash; Convert, resize, crop, rotate, adjust colors, apply filters, overlay text and images, and extract metadata - JavaScript bundling &ndash; Transpile TypeScript and JSX to JavaScript, bundle, tree shake, minify, create source maps, and perform SRI hashing. - Sass processing &ndash; Transpile Sass to CSS, bundle, tree shake, minify, create source maps, perform SRI hashing, and integrate with PostCSS - Tailwind CSS processing &ndash; Compile Tailwind CSS utility classes into standard CSS, bundle, tree shake, optimize, minify, perform SRI hashing, and integrate with PostCSS And with [Hugo Modules][], you can share content, assets, data, translations, themes, templates, and configuration with other projects via public or private Git repositories. See the [features][] section of the documentation for a comprehensive summary of Hugo's capabilities. ## Sponsors <p>&nbsp;</p> <p float=\"left\"> <a href",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 14,
+      "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "language": "Python",
+      "stars": 168907,
+      "forks": 17630,
+      "stars_today": 1249,
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "command-line",
+        "copilot",
+        "cursor-ai",
+        "html5",
+        "kiro",
+        "landing-page",
+        "mobile-ui",
+        "qoder",
+        "react",
+        "tailwindcss",
+        "trae",
+        "ui-design",
+        "uikit",
+        "windsurf-ai"
+      ],
+      "license": "MIT",
+      "created_at": "2025-11-30T11:36:31Z",
+      "updated_at": "2026-12-24T07:26:18Z",
+      "open_issues": 128,
+      "default_branch": "main",
+      "readme_excerpt": "# [UI UX Pro Max](https://uupm.cc) <p align=\"center\"> <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.az.md\">🇦🇿 Azərbaycanca</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ar.md\">🇸🇦 العربية</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.id.md\">🇮🇩 Bahasa Indonesia</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ja.md\">🇯🇵 日本語</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ko.md\">🇰🇷 한국어</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.vi.md\">🇻🇳 Tiếng Việt</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.zh.md\">🇨🇳 简体中文</a> | <a href=\"README.zh-Hant.md\">🇭🇰 繁體中文</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md\">🇺🇸 English</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.uk.md\">🇺🇦 Українська</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.fr.md\">🇫🇷 Français</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.fa.md\">🇮🇷 فارسی</a> | <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.tr.md\">🇹🇷 Türkçe</a> </p> <p align=\"center\"> <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases\"><img src=\"https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue\" alt=\"GitHub Release\"></a> <img src=\"https://img.shields.io/badge/reasoning_rules-194-green?style=for-the-badge\" alt=\"194 Reasoning Rules\"> <img src=\"https://img.shields.io/badge/UI_styles-80_searchable-purple?style=for-the-badge\" alt=\"80 searchable UI styles\"> <img src=\"https://img.shields.io/badge/python-3.x-yellow?style=for-the-badge&logo=python&logoColor=white\" alt=\"Python 3.x\"> <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=green\" alt=\"License\"></a> </p> <p align=\"center\"> <a href=\"https://www.npmjs.com/package/ui-ux-pro-max-cli\"><img src=\"https://img.shields.io/npm/v/ui-ux-pro-max-cli?style=flat-square&logo=npm&label=CLI\" alt=\"npm\"></a> <a href=\"https://www.npmjs.com/package/ui-ux-pro-max-cli\"><img src=\"https://img.shields.io/npm/dm/ui-ux-pro-max-cli?style=flat-square&label=downloads\" alt=\"npm downloads\"></a> <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers\"><img src=\"https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill?style=flat-square&logo=github\" alt=\"GitHub stars\"></a> <a href=\"https://paypal.me/uiuxpromax\"><img src=\"https://img.shields.io/badge/PayPal-Support%20Development-00457C?style=flat-square&logo=paypal&logoColor=white\" alt=\"PayPal\"></a> </p> An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks. <p align=\"center\"> <a href=\"https://uupm.cc\"> <img src=\"screenshots/website.png\" alt=\"UI UX Pro Max\" width=\"800\"> </a> </p> <p align=\"center\"> <b>If you find this useful, consider supporting the project:</b><br><br> <a href=\"https://paypal.me/uiuxpromax\"><img src=\"https://img.shields.io/badge/PayPal-Donate-00457C?style=for-the-badge&logo=paypal&logoColor=white\" alt=\"PayPal Donate\"></a> </p> <p align=\"center\"> <i>Other projects</i><br> <a href=\"https://nextlevelbuilder.io\">NextLevelBuilder.io</a> | <a href=\"https://goclaw.sh\">GoClaw.sh</a> | <a href=\"https://agentkit.best\">AgentKit.best</a> | <a href=\"https://tose.sh\">TOSE.sh</a> </p> --- <p align=\"center\"> <span>Check Out Our New Skill:</span> <br/> <a href=\"https://github.com/viettranx/3dviz-pro-max\" target=\"_blank\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cdn.nextlevelbuilder.io/skills/3dviz/wordmark-dark.svg\"> <img src=\"ht",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 14,
+      "rank_change": 0,
+      "streak_days": 2
+    },
+    {
+      "rank": 15,
+      "full_name": "mongodb/mongo",
+      "url": "https://github.com/mongodb/mongo",
+      "description": "The MongoDB Database",
+      "language": "C++",
+      "stars": 28822,
+      "forks": 5872,
+      "stars_today": 7,
+      "topics": [
+        "c-plus-plus",
+        "database",
+        "mongodb",
+        "nosql"
+      ],
+      "license": "NOASSERTION",
+      "created_at": "2009-01-15T16:15:18Z",
+      "updated_at": "2026-12-24T07:20:23Z",
+      "open_issues": 57,
+      "default_branch": "master",
+      "readme_excerpt": "# ![Logo](docs/leaf.svg) MongoDB README Welcome to MongoDB! ## Components - `mongod` - The database server. - `mongos` - Sharding router. ## Download MongoDB - https://www.mongodb.com/try/download/community - Using homebrew `brew tap mongodb/brew` - Using docker image `docker pull mongodb/mongodb-community-server` ## Download the MongoDB Shell - https://www.mongodb.com/try/download/shell - Using homebrew `brew install mongosh` ## Building See [Building MongoDB](docs/building.md). ## Running For command line options invoke: ```bash $ ./mongod --help ``` To run a single server database: ```bash $ sudo mkdir -p /data/db $ ./mongod $ $ # The mongosh shell connects to localhost and test database by default: $ ./mongosh test> help ``` ## Installing Compass You can install compass using the `install_compass` script packaged with MongoDB: ```bash $ ./install_compass ``` This will download the appropriate MongoDB Compass package for your platform and install it. ## Drivers Client drivers for most programming languages are available at https://docs.mongodb.com/manual/applications/drivers/. ## Bug Reports See https://github.com/mongodb/mongo/wiki/Submit-Bug-Reports. ## Packaging Packages are created dynamically by the [buildscripts/packager.py](buildscripts/packager.py) script. This will generate RPM and Debian packages. ## Learn MongoDB - Documentation - https://docs.mongodb.com/manual/ - Developer Center - https://www.mongodb.com/developer/ - MongoDB University - https://learn.mongodb.com ## Cloud Hosted MongoDB https://www.mongodb.com/cloud/atlas ## Forums - https://mongodb.com/community/forums/ Technical questions about using MongoDB. - https://mongodb.com/community/forums/c/server-dev Technical questions about building and developing MongoDB. ## LICENSE MongoDB is free and the source is available. Versions released prior to October 16, 2018 are published under the AGPL. All versions released after October 16, 2018, including patch fixes for prior versions, are published under the [Server Side Public License (SSPL) v1](LICENSE-Community.txt). See individual files for details which will specify the license applicable to each file. Files subject to the SSPL will be noted in their headers.",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 16,
+      "full_name": "keycloak/keycloak",
+      "url": "https://github.com/keycloak/keycloak",
+      "description": "Open Source Identity and Access Management For Modern Applications and Services",
+      "language": "Java",
+      "stars": 38677,
+      "forks": 9424,
+      "stars_today": 23,
+      "topics": [
+        "keycloak",
+        "oidc",
+        "saml"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2013-07-02T13:38:51Z",
+      "updated_at": "2026-12-24T07:27:27Z",
+      "open_issues": 3844,
+      "default_branch": "main",
+      "readme_excerpt": "![Keycloak](https://github.com/keycloak/keycloak-misc/blob/main/logo/logo.svg) ![GitHub Release](https://img.shields.io/github/v/release/keycloak/keycloak?label=latest%20release) [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/6818/badge)](https://bestpractices.coreinfrastructure.org/projects/6818) [![CLOMonitor](https://img.shields.io/endpoint?url=https://clomonitor.io/api/projects/cncf/keycloak/badge)](https://clomonitor.io/projects/cncf/keycloak) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/keycloak/keycloak/badge)](https://securityscorecards.dev/viewer/?uri=github.com/keycloak/keycloak) [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/keycloak-operator)](https://artifacthub.io/packages/olm/community-operators/keycloak-operator) ![GitHub Repo stars](https://img.shields.io/github/stars/keycloak/keycloak?style=flat) ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/keycloak/keycloak) [![Translation status](https://hosted.weblate.org/widget/keycloak/svg-badge.svg)](docs/translation.md) # Open Source Identity and Access Management Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users. Keycloak provides user federation, strong authentication, user management, fine-grained authorization, and more. ## Help and Documentation * [Documentation](https://www.keycloak.org/documentation.html) * [User Mailing List](https://groups.google.com/d/forum/keycloak-user) - Mailing list for help and general questions about Keycloak * Join [#keycloak](https://cloud-native.slack.com/archives/C056HC17KK9) for general questions, or [#keycloak-dev](https://cloud-native.slack.com/archives/C056XU905S6) on Slack for design and development discussions, by creating an account at [https://slack.cncf.io/](https://slack.cncf.io/). ## Reporting Security Vulnerabilities If you have found a security vulnerability, please look at the [instructions on how to properly report it](https://github.com/keycloak/keycloak/security/policy). ## Reporting an issue If you believe you have discovered a defect in Keycloak, please open [an issue](https://github.com/keycloak/keycloak/issues). Please remember to provide a good summary, description as well as steps to reproduce the issue. ## Getting started To run Keycloak, download the distribution from our [website](https://www.keycloak.org/downloads.html). Unzip and run: bin/kc.[sh|bat] start-dev Alternatively, you can use the Docker image by running: docker run quay.io/keycloak/keycloak start-dev For more details refer to the [Keycloak Documentation](https://www.keycloak.org/documentation.html). ## Building from Source To build from source, refer to the [building and working with the code base](docs/building.md) guide. ### Testing To run tests, refer to the [running tests](docs/tests.md) guide. ### Writing Tests To write tests, refer to the [writing tests](docs/tests-development.md) guide. ## Contributing Before contributing to Keycloak, please read our [contributing guidelines](CONTRIBUTING.md). Participation in the Keycloak project is governed by the [CNCF Code of Conduct](https://github.com/cncf/foundation/blob/main/code-of-conduct.md). Joining a [community meeting](https://www.keycloak.org/community) is a great way to get involved and help shape the future of Keycloak. ## Code of Conduct We are committed to providing a safe, welcoming, and constructive environment for all Keycloak contributors and users. To protect this space, we actively enforce our [Code of Conduct](https://github.com/keycloak/.github/blob/main/CODE_OF_CONDUCT.md). If you wish to report an incident or appeal a moderation decision, please email `keycloak-coc@googlegroups.com`. ## Other Keycloak Projects * [Keycloak](https://github.com/keycloak/keycloak) - Keycloak Server and Java adapters * [Keycloak Client](https://github.com/keycloak/keycloak-cl",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 17,
+      "full_name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "stars": 9007,
+      "forks": 879,
+      "stars_today": 851,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2025-12-23T14:04:45Z",
+      "updated_at": "2026-12-24T07:27:27Z",
+      "open_issues": 9,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <img src=\"https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png\" alt=\"Reverse API Engineer Banner\"> <br><br> <a href=\"https://pypi.org/project/reverse-api-engineer/\"><img src=\"https://img.shields.io/pypi/v/reverse-api-engineer?style=flat&color=e50d75&labelColor=1f1f1f\" alt=\"PyPI\"></a> <a href=\"https://www.python.org/downloads/\"><img src=\"https://img.shields.io/badge/python-3.11+-e50d75?style=flat&labelColor=1f1f1f\" alt=\"Python\"></a> <a href=\"https://opensource.org/licenses/MIT\"><img src=\"https://img.shields.io/badge/license-MIT-e50d75?style=flat&labelColor=1f1f1f\" alt=\"License\"></a> <br> [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source) </div> # Reverse API Engineer > **Turn websites into APIs.** Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses. <p align=\"center\"> <img src=\"https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/rae-agent-steam.gif\" alt=\"Agent mode turning Steam's charts page into an API client\"> <br> <em>Agent mode</em> </p> --- ## How it works 1. You give it a website and a goal (\"fetch all Apple jobs\"). 2. A browser visits the site, either driven by you or by an AI agent. 3. Network traffic is captured to a HAR file. 4. Your configured model reads the traffic and writes a working API client in Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell. No more manually opening DevTools, copying cURL commands, and gluing together a client. ## RAE Desktop preview Watch RAE Desktop turn an Airbnb search into a Python client that returns 18 New York City stays with prices and ratings. [![RAE Desktop recording an Airbnb search and running the generated Python client](assets/rae-desktop-demo.gif)](https://reverseapi.dev/demo/desktop-dark.mp4) [Watch the full-resolution demo (46 seconds, 4.8 MB)](https://reverseapi.dev/demo/desktop-dark.mp4) ## Install ```bash uv tool install reverse-api-engineer # or: pip install reverse-api-engineer ``` The secured cryptography dependency no longer supports Intel macOS or 32-bit Windows. Use Linux (including on Intel hardware), Apple Silicon macOS, or 64-bit Windows. Installing on the retired platforms may attempt an unsupported source build requiring Rust and OpenSSL development tools; this is not a supported installation path. Do not downgrade cryptography to restore old wheels. See the [upstream platform changes](https://cryptography.io/en/latest/changelog/#v49-0-0). Agent mode (the default) captures through Node.js browser tooling: browser MCP servers (Playwright or Chrome DevTools), which rae installs once per pinned version under `~/.reverse-api/node`, or the Vercel `agent-browser` CLI. It needs no extra Python packages. **Manual mode** drives a local Playwright browser, which ships in the optional `[manual]` extra: ```bash uv tool install \"reverse-api-engineer[manual]\" # or: pip install \"reverse-api-engineer[manual]\" playwright install chromium ``` ### Use it from your coding agent Install the skill so Claude Code, Codex, Cursor, OpenCode and other agents know how to drive the CLI: ```bash npx skills add kalil0321/reverse-api-engineer ``` Then ask your agent for what you need, for example \"get me a typed client for the job search on this careers page\". The skill lives in [`skills/reverse-api-engineer`](skills/reverse-api-engineer/SKILL.md). ## Quick start ```bash reverse-api-engineer > fetch all apple jobs from their careers page # Browser opens. Navigate, interact, close when done. # → ./scripts/apple_jobs_api/ (api_client.py, README.md, example_usage.py) ``` Cycle modes with **Shift+Tab**: | Mode | What it does | |------|--------------| | `manual` | You drive the browser; AI generates the client from captured traffic. | | `agent` | An AI agent drives capture autonomously (Playwright or Chrome MCP",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 18,
+      "full_name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "language": "Python",
+      "stars": 11481,
+      "forks": 951,
+      "stars_today": 2957,
+      "topics": [],
+      "license": "Apache-2.0",
+      "created_at": "2026-07-21T22:04:12Z",
+      "updated_at": "2026-12-24T07:27:39Z",
+      "open_issues": 101,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/readme/noca-dark.svg\"> <img src=\"docs/readme/noca-light.svg\" width=\"820\" alt=\"NVIDIA-Labs Open Computer Agent (NOCA)\"> </picture> </p> <h3 align=\"center\">Run AI agents across multiple desktops from one terminal.</h3> <p align=\"center\"> <a href=\"https://github.com/NVIDIA\"><img src=\"docs/readme/nvidia.svg\" alt=\"NVIDIA\"></a> <a href=\"https://arxiv.org/abs/2612.29645\"><img src=\"docs/readme/arxiv.svg\" alt=\"arXiv 2612.29645\"></a> <a href=\"https://arxiv.org/pdf/2612.29645\"><img src=\"docs/readme/paper.svg\" alt=\"NOCA paper (PDF)\"></a> <a href=\"https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope\"><img src=\"docs/readme/blog.svg\" alt=\"Blog NVIDIA\"></a> <a href=\"LICENSE\"><img src=\"docs/readme/license.svg\" alt=\"License: Apache 2.0\"></a> </p> <p align=\"center\"> <strong> <a href=\"https://nvidia-noca.docs.buildwithfern.com/noca/docs/overview\">Docs</a> &nbsp;·&nbsp; <a href=\"https://nvidia-noca.docs.buildwithfern.com/noca/docs/quickstart\">Quick Start</a> &nbsp;·&nbsp; <a href=\"docs/cli/README.md\">CLI Reference</a> &nbsp;·&nbsp; <a href=\"examples/demos/README.md\">Examples</a> &nbsp;·&nbsp; <a href=\"https://arxiv.org/abs/2612.29645\">Paper</a> &nbsp;·&nbsp; <a href=\"https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope\">Blog</a> &nbsp;·&nbsp; <a href=\"SECURITY.md\">Security</a> </strong> </p> **NOCA** is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. NOCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session. https://github.com/user-attachments/assets/e2138b01-bcf1-4cb4-9120-080ea8edf0b7 <p align=\"center\"> <sub>An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal.</sub> </p> Start with the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the [repeatable examples](examples/demos/README.md). ## Research focus - **Security controls:** study how sandbox policies, credential separation and tool approvals constrain agent access and actions. - **Planning and execution:** investigate how agents turn natural-language goals into actions across graphical applications, browsers and shells. - **Model configurations:** compare models used for planning, execution and assessment. - **Task analysis:** inspect recorded actions, intermediate state and outcomes to study agent behavior and failure cases. The code, setup guides and example runs support experimentation and evaluation. ## Benchmark Results These results come from NOCA runs with the models listed below. For OSWorld, the first percentage shows the share of tasks completed in full. The percentage in parentheses includes partial credit. | Benchmark | Model | Tasks | Metric | Result | | --- | --- | ---: | --- | ---: | | OSWorld 1.0 | Claude Opus 5.5 | 360 | Full success (partial credit) | **88.1% (90.8%)** | | OSWorld 2.1 | Claude Opus 5.5 | 108 | Full success (partial credit) | **44.4% (83.0%)** | | WebArena-Verified | Claude Opus 5.5 | 678 of 812 | Pass rate | **76.4%** | | MyPCBench | Claude Opus 4.8 | 184 | Perfect tasks | **63.6%** | | MyPCBench | GPT-5.6-sol | 184 | Perfect tasks | **60.3%** | | WeaveBench | Claude Opus 4.7 | 114 | Pass rate (score ≥ 0.80) | **42.1%** | ## What is in this repository | Component | What it does | Start here | | ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 1,
+      "rank_change": -17,
+      "streak_days": 2
+    },
+    {
+      "rank": 19,
+      "full_name": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "language": "TypeScript",
+      "stars": 129098,
+      "forks": 16778,
+      "stars_today": 526,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2025-08-09T14:03:50Z",
+      "updated_at": "2026-12-24T07:27:29Z",
+      "open_issues": 340,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"> <a href=\"https://pi.dev\"> <img alt=\"pi logo\" src=\"https://pi.dev/logo-auto.svg\" width=\"128\"> </a> </p> <p align=\"center\"> <a href=\"https://discord.com/invite/3cU7Bz4UPx\"><img alt=\"Discord\" src=\"https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white\" /></a> <a href=\"https://www.npmjs.com/package/@earendil-works/pi-coding-agent\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/@earendil-works/pi-coding-agent?style=flat-square\" /></a> </p> > New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See [CONTRIBUTING.md](CONTRIBUTING.md). # Pi Pi is a minimal, extensible agent harness that you can make your own. Adapt Pi to your workflows, not the other way around. Customize Pi with [extensions](packages/coding-agent/docs/extensions.md), [skills](packages/coding-agent/docs/skills.md), [prompt templates](packages/coding-agent/docs/prompt-templates.md), and [themes](packages/coding-agent/docs/themes.md). Bundle them as [Pi packages](packages/coding-agent/docs/packages.md) and share via npm or git. Pi ships with powerful defaults but skips features like sub-agents and plan mode. Ask Pi to build what you want, or install a package that does it your way. Use Pi [interactively](packages/coding-agent/docs/usage.md), automate it in [print or JSON mode](packages/coding-agent/docs/cli.md), control it over [RPC](packages/coding-agent/docs/rpc.md), or build apps with the [Pi TypeScript SDK](packages/coding-agent/docs/sdk.md). See [OpenClaw](https://github.com/OpenClaw/OpenClaw) for a real-world integration. ## Getting started Install the command-line interface: ```bash curl -fsSL https://pi.dev/install.sh | sh ``` On Windows: ```shell powershell -c \"irm https://pi.dev/install.ps1 | iex\" ``` The installer pins all dependencies and updates Pi with `pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies: ```bash npm install -g --ignore-scripts @earendil-works/pi-coding-agent ``` Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation. Start Pi in the directory where you want it to work: ```bash cd /path/to/project pi ``` For a built-in AI provider, run `/login` inside Pi to connect a subscription or API key. Then give Pi a task. See the [documentation](https://pi.dev/docs/latest) for full setup and usage instructions, or [visit pi.dev](https://pi.dev) for demos. ## Run with Nix ```bash nix run github:earendil-works/pi/stable ``` `stable` points at the latest release. Install it with `nix profile add github:earendil-works/pi/stable` and update with `nix profile upgrade pi`. Use a release tag such as `github:earendil-works/pi/v1.0.0` to pin a version, or `github:earendil-works/pi` for unreleased changes on `main`. Nix builds Pi from source. Supports ARM64 and x86-64 on Linux and macOS. Use `nix build .` or `nix run .` to build or run your checkout. Nix builds are offline, so the bundled model data comes from a pi.dev model catalog revision pinned in `nix/model-catalog.json`. At runtime, Pi still overlays newer catalog data from pi.dev as usual. The Nix workflow replaces the pin on `main` when it no longer matches the checkout, for example after a provider is added or gains a new model type. To refresh it by hand: ```bash npm run update:model-catalog-pin ``` ## Packages This monorepo contains the Pi CLI and its supporting libraries. | Package | Description | |---------|-------------| | **[@earendil-works/chord](packages/chord)** | Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, workers, web and terminal clients | | **[@earendil-works/pi-telemetry](packages/telemetry)** | Vendor-neutral telemetry contracts, reference adapter, conformance tests, and typed schemas | | **[@earendil-works/pi-ai](packages/ai)",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 16,
+      "rank_change": -3,
+      "streak_days": 2
+    },
+    {
+      "rank": 20,
+      "full_name": "appwrite/appwrite",
+      "url": "https://github.com/appwrite/appwrite",
+      "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
+      "language": "TypeScript",
+      "stars": 59301,
+      "forks": 5942,
+      "stars_today": 34,
+      "topics": [
+        "android",
+        "appwrite",
+        "backend",
+        "backend-as-a-service",
+        "docker",
+        "firebase",
+        "firewall",
+        "flutter",
+        "hosting",
+        "ios",
+        "javascript",
+        "nextjs",
+        "react",
+        "react-native",
+        "reactnative",
+        "self-hosted",
+        "selfhosted",
+        "supabase",
+        "swift",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "created_at": "2019-04-08T16:36:25Z",
+      "updated_at": "2026-12-24T07:27:30Z",
+      "open_issues": 493,
+      "default_branch": "main",
+      "readme_excerpt": "<img width=\"1920\" height=\"1080\" alt=\"Appwrite Console\" src=\"public/images/console.png\" /> <br /> <p align=\"center\"> <h1>Appwrite</h1> <b>The open-source cloud for agents and developers. Appwrite is an MCP and agent-first platform for building and scaling apps. Give your agents Auth, Databases, Storage, Functions, Messaging, Realtime, and Hosting, all in one place.</b> <br /> <br /> </p> [![Discord](https://img.shields.io/badge/chat-5865F2?style=flat-square&logo=discord&logoColor=white)](https://appwrite.io/discord) [![X](https://img.shields.io/badge/follow-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/appwrite) [![Appwrite Cloud](https://img.shields.io/badge/Cloud-F02E65?style=flat-square&logo=icloud&logoColor=white)](https://cloud.appwrite.io) English | [简体中文](README-CN.md) Appwrite is an MCP and agent-first, open-source platform for building and scaling apps. MCP is included, so coding agents can operate on a live Appwrite project. Appwrite is available as a managed cloud platform and can also be self-hosted on infrastructure you control. It is designed for the AI agents in your workflow as well as for developers. Connect Cursor, Claude Code, Codex, and other agents through the hosted MCP server, or integrate an SDK into your app. Modular products stay unified from the first prototype to production scale. Find out more at [https://appwrite.io](https://appwrite.io). Table of Contents: - [Products](#products) - [Installation \\& Setup](#installation--setup) - [Self-Hosting](#self-hosting) - [Unix](#unix) - [Windows](#windows) - [CMD](#cmd) - [PowerShell](#powershell) - [Docker API version mismatch](#docker-api-version-mismatch) - [Upgrade from an Older Version](#upgrade-from-an-older-version) - [One-Click Setups](#one-click-setups) - [Getting Started](#getting-started) - [Agents](#agents) - [SDKs](#sdks) - [Client](#client) - [Server](#server) - [Architecture](#architecture) - [Contributing](#contributing) - [Security](#security) - [Follow Us](#follow-us) - [License](#license) ## Products - **[Appwrite Auth](https://appwrite.io/docs/products/auth)** - Authenticate users securely with email, SMS, OAuth, anonymous sessions, and magic URLs. - **[Appwrite Databases](https://appwrite.io/docs/products/databases)** - Model, query, and scale with Appwrite databases or managed PostgreSQL and MySQL, so you can match your use case and team needs. - **[Appwrite Storage](https://appwrite.io/docs/products/storage)** - Store files with compression, encryption, image transformations, and access control. - **[Appwrite Functions](https://appwrite.io/docs/products/functions)** - Deploy serverless functions with secure isolated runtimes and event-driven execution. - **[Appwrite Sites](https://appwrite.io/docs/products/sites)** - Deploy static, SSR, and CSR frontends from Git with instant previews and Appwrite behind them. - **[Appwrite Messaging](https://appwrite.io/docs/products/messaging)** - Send email, SMS, and push notifications through a unified messaging service. - **[Appwrite Firewall](https://appwrite.io/docs/products/network)** - Protect apps with traffic rules, abuse controls, and edge security for every project. - **[Appwrite Realtime](https://appwrite.io/docs/apis/realtime)** - Subscribe and react to events across your project as they happen. - **[Appwrite MCP](https://appwrite.io/docs/tooling/ai/mcp-servers/api)** - Connect agents to your Appwrite project, APIs, and docs. MCP is included on Cloud, with no local install required. ## Installation & Setup The easiest way to get started with Appwrite is by [signing up for Appwrite Cloud](https://cloud.appwrite.io/). Cloud includes a [Free plan](https://appwrite.io/pricing) so you can start building immediately, with paid plans when you need to scale. ## Self-Hosting Appwrite was designed from the ground up with self-hosting in mind. You can install and run Appwrite on any operating system that can run a [Docker CLI](https://www.docker.com/products/docker-desktop). Runni",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 21,
+      "full_name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "stars": 60548,
+      "forks": 4683,
+      "stars_today": 414,
+      "topics": [
+        "agent",
+        "agent-skills",
+        "code-review",
+        "code-review-assistant",
+        "harness",
+        "repository-level-context"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2026-05-18T02:16:36Z",
+      "updated_at": "2026-12-24T07:27:31Z",
+      "open_issues": 306,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <a href=\"https://open-codereview.ai\"> <img src=\"imgs/logo-core.svg\" alt=\"OpenCodeReview logo\" width=\"180\" /> </a> <h1>OpenCodeReview</h1> </div> <p align=\"center\"> <a href=\"https://trendshift.io/repositories/41087?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-41087\" target=\"_blank\" rel=\"noopener noreferrer\"> <img src=\"https://trendshift.io/api/badge/repositories/41087\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" /> </a> </p> <p align=\"center\"> <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\"> <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/weekly\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" /> </a> <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\"> <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/monthly?language=Go\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" /> </a> </p> <p align=\"center\"> <a href=\"https://www.npmjs.com/package/@alibaba-group/open-code-review\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/@alibaba-group/open-code-review?style=flat-square\" /></a> <a href=\"https://github.com/alibaba/open-code-review/actions/workflows/release.yml\"><img alt=\"Build status\" src=\"https://img.shields.io/github/actions/workflow/status/alibaba/open-code-review/release.yml?style=flat-square\" /></a> <a href=\"https://app.codecov.io/gh/alibaba/open-code-review\"><img alt=\"Go test coverage\" src=\"https://img.shields.io/codecov/c/github/alibaba/open-code-review/main?style=flat-square\" /></a> <a href=\"https://github.com/alibaba/open-code-review/blob/main/LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/github/license/alibaba/open-code-review?style=flat-square\" /></a> <a href=\"https://deepwiki.com/alibaba/open-code-review\"><img alt=\"Ask DeepWiki\" src=\"https://img.shields.io/badge/Ask-DeepWiki-blue?style=flat-square\" /></a> <a href=\"https://www.bestpractices.dev/projects/13328\"><img alt=\"OpenSSF Best Practices\" src=\"https://img.shields.io/badge/OpenSSF-Gold-D4AF37?style=flat-square\" /></a> </p> <p align=\"center\"> <a href=\"#supported-platforms\"><img alt=\"Windows\" src=\"https://img.shields.io/badge/Windows-supported-blue.svg\" /></a> <a href=\"#supported-platforms\"><img alt=\"macOS\" src=\"https://img.shields.io/badge/macOS-supported-blue.svg\" /></a> <a href=\"#supported-platforms\"><img alt=\"Linux\" src=\"https://img.shields.io/badge/Linux-supported-blue.svg\" /></a> <a href=\"#supported-agents\"><img alt=\"Claude Code\" src=\"https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg\" /></a> <a href=\"#supported-agents\"><img alt=\"Codex\" src=\"https://img.shields.io/badge/Codex-supported-blueviolet.svg\" /></a> <a href=\"#supported-agents\"><img alt=\"Cursor\" src=\"https://img.shields.io/badge/Cursor-supported-blueviolet.svg\" /></a> <a href=\"#supported-agents\"><img alt=\"Kimi Code\" src=\"https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg\" /></a> </p> <p align=\"center\"> English | <a href=\"docs/i18n/README.zh-CN.md\">简体中文</a> | <a href=\"docs/i18n/README.ja-JP.md\">日本語</a> | <a href=\"docs/i18n/README.ko-KR.md\">한국어</a> | <a href=\"docs/i18n/README.ru-RU.md\">Русский</a> | <a href=\"docs/i18n/README.tr-TR.md\">Türkçe</a> | <a href=\"docs/i18n/README.fr-FR.md\">Français</a> | <a href=\"docs/i18n/README.vi-VN.md\">Tiếng Việt</a> | <a href=\"docs/i18n/README.id-ID.md\">Bahasa Indonesia</a> | <a href=\"docs/i18n/README.pt-BR.md\">Português (Brasil)</a> </p> --- ## What is Open Code Review? Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, we incubated it into an open source project for the community. Simply c",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 9,
+      "rank_change": -12,
+      "streak_days": 2
+    },
+    {
+      "rank": 22,
+      "full_name": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "description": "JavaScript 3D Library.",
+      "language": "JavaScript",
+      "stars": 122416,
+      "forks": 37472,
+      "stars_today": 150,
+      "topics": [
+        "3d",
+        "augmented-reality",
+        "canvas",
+        "html5",
+        "javascript",
+        "svg",
+        "virtual-reality",
+        "webaudio",
+        "webgl",
+        "webgl2",
+        "webgpu",
+        "webxr"
+      ],
+      "license": "MIT",
+      "created_at": "2010-03-23T18:58:01Z",
+      "updated_at": "2026-12-24T07:27:32Z",
+      "open_issues": 411,
+      "default_branch": "dev",
+      "readme_excerpt": "# three.js [![NPM Package][npm]][npm-url] [![Build Size][build-size]][build-size-url] [![NPM Downloads][npm-downloads]][npmtrends-url] [![jsDelivr Downloads][jsdelivr-downloads]][jsdelivr-url] [![Discord][discord]][discord-url] #### JavaScript 3D library The aim of the project is to create an easy-to-use, lightweight, cross-browser, general-purpose 3D library. The current builds only include WebGL and WebGPU renderers but SVG and CSS3D renderers are also available as addons. [Examples](https://threejs.org/examples/) &mdash; [Docs](https://threejs.org/docs/) &mdash; [Manual](https://threejs.org/manual/) &mdash; [Wiki](https://github.com/mrdoob/three.js/wiki) &mdash; [Migrating](https://github.com/mrdoob/three.js/wiki/Migration-Guide) &mdash; [Questions](https://stackoverflow.com/questions/tagged/three.js) &mdash; [Forum](https://discourse.threejs.org/) &mdash; [Discord](https://discord.gg/56GBJwAnUS) ### Usage This code creates a scene, a camera, and a geometric cube, and it adds the cube to the scene. It then creates a `WebGL` renderer for the scene and camera, and it adds that viewport to the `document.body` element. Finally, it animates the cube within the scene for the camera. ```javascript import * as THREE from 'three'; const width = window.innerWidth, height = window.innerHeight; // init const camera = new THREE.PerspectiveCamera( 70, width / height, 0.01, 10 ); camera.position.z = 1; const scene = new THREE.Scene(); const geometry = new THREE.BoxGeometry( 0.2, 0.2, 0.2 ); const material = new THREE.MeshNormalMaterial(); const mesh = new THREE.Mesh( geometry, material ); scene.add( mesh ); const renderer = new THREE.WebGLRenderer( { antialias: true } ); renderer.setSize( width, height ); renderer.setAnimationLoop( animate ); document.body.appendChild( renderer.domElement ); // animation function animate( time ) { mesh.rotation.x = time / 2000; mesh.rotation.y = time / 1000; renderer.render( scene, camera ); } ``` If everything goes well, you should see [this](https://jsfiddle.net/w43x5Lgh/). ### Cloning this repository Cloning the repo with all its history results in a ~2 GB download. If you don't need the whole history you can use the `depth` parameter to significantly reduce download size. ```sh git clone --depth=1 https://github.com/mrdoob/three.js.git ``` ### Change log [Releases](https://github.com/mrdoob/three.js/releases) [npm]: https://img.shields.io/npm/v/three [npm-url]: https://www.npmjs.com/package/three [build-size]: https://badgen.net/bundlephobia/minzip/three [build-size-url]: https://bundlephobia.com/result?p=three [npm-downloads]: https://img.shields.io/npm/dw/three [npmtrends-url]: https://www.npmtrends.com/three [jsdelivr-downloads]: https://data.jsdelivr.com/v1/package/npm/three/badge?style=rounded [jsdelivr-url]: https://www.jsdelivr.com/package/npm/three [discord]: https://img.shields.io/discord/685241246557667386 [discord-url]: https://discord.gg/56GBJwAnUS",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 23,
+      "full_name": "evanw/esbuild",
+      "url": "https://github.com/evanw/esbuild",
+      "description": "An extremely fast bundler for the web",
+      "language": "Go",
+      "stars": 40361,
+      "forks": 1448,
+      "stars_today": 4,
+      "topics": [
+        "bundler",
+        "commonjs",
+        "compiler",
+        "css",
+        "esm",
+        "javascript",
+        "jsx",
+        "minifier",
+        "react",
+        "tsx",
+        "typescript"
+      ],
+      "license": "MIT",
+      "created_at": "2016-06-14T16:08:50Z",
+      "updated_at": "2026-12-24T07:27:32Z",
+      "open_issues": 771,
+      "default_branch": "main",
+      "readme_excerpt": "<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"./images/wordmark-dark.svg\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"./images/wordmark-light.svg\"> <img alt=\"esbuild: An extremely fast JavaScript bundler\" src=\"./images/wordmark-light.svg\"> </picture> <br> <a href=\"https://esbuild.github.io/\">Website</a> | <a href=\"https://esbuild.github.io/getting-started/\">Getting started</a> | <a href=\"https://esbuild.github.io/api/\">Documentation</a> | <a href=\"https://esbuild.github.io/plugins/\">Plugins</a> | <a href=\"https://esbuild.github.io/faq/\">FAQ</a> </p> ## Why? Our current build tools for the web are 10-100x slower than they could be: <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"./images/benchmark-dark.svg\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"./images/benchmark-light.svg\"> <img alt=\"Bar chart with benchmark results\" src=\"./images/benchmark-light.svg\"> </picture> </p> The main goal of the esbuild bundler project is to bring about a new era of build tool performance, and create an easy-to-use modern bundler along the way. Major features: - Extreme speed without needing a cache - [JavaScript](https://esbuild.github.io/content-types/#javascript), [CSS](https://esbuild.github.io/content-types/#css), [TypeScript](https://esbuild.github.io/content-types/#typescript), and [JSX](https://esbuild.github.io/content-types/#jsx) built-in - A straightforward [API](https://esbuild.github.io/api/) for CLI, JS, and Go - Bundles ESM and CommonJS modules - Bundles CSS including [CSS modules](https://github.com/css-modules/css-modules) - Tree shaking, [minification](https://esbuild.github.io/api/#minify), and [source maps](https://esbuild.github.io/api/#sourcemap) - [Local server](https://esbuild.github.io/api/#serve), [watch mode](https://esbuild.github.io/api/#watch), and [plugins](https://esbuild.github.io/plugins/) Check out the [getting started](https://esbuild.github.io/getting-started/) instructions if you want to give esbuild a try.",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    }
+  ],
+  "industry_analysis": {
+    "analysis_version": 6,
+    "available": true,
+    "error": "模型不可用，已用项目资料、确定性数据与人工维护的行业框架生成；未进行外部网页研究。原始错误：行业分类重试后仍失败：JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "key_judgments": [
+      "当日 7/23 个项目可从资料确认与 AI 直接相关；其余 16 个不应被包装成 AI 趋势。",
+      "开发者关注主要集中在：其他数字产品与工具（14 个）、AI 智能体与数字劳动力（3 个）、软件运行诊断工具（1 个）。",
+      "排名第一的 mlflow/mlflow 代表“AI 智能体与数字劳动力”受到显著关注，但热度仍不等于商业采用。",
+      "多个项目的价值不在模型参数更大，而在让 AI 能理解业务资料、持续执行或进入具体工作场景。",
+      "今天最需要验证的不是演示效果，而是真实用户是否持续使用、错误是否可控以及是否形成清晰付费价值。"
+    ],
+    "hot_characteristics": [
+      "其他数字产品与工具（14 个项目）",
+      "AI 智能体与数字劳动力（3 个项目）",
+      "软件运行诊断工具（1 个项目）",
+      "无摄像头空间与生命体征感知（1 个项目）",
+      "AI 安全、权限与治理（1 个项目）",
+      "AI 编程智能体（1 个项目）"
+    ],
+    "product_business_signals": [
+      "其他数字产品与工具是今天最集中的供给方向，适合继续观察是否出现真实客户案例。",
+      "开源热度可用于发现需求和竞争者，但不能代替收入、留存、部署量或研究评测。",
+      "能进入现有工作流、减少明确成本并提供可控结果的项目，更可能形成产品机会。"
+    ],
+    "watch_next": [
+      "观察 其他数字产品与工具 是否连续多日出现，而不是单日项目爆发。",
+      "优先寻找项目方公布的真实使用案例、稳定版本和可重复评测。",
+      "核实高热项目的许可证、数据来源、隐私和企业使用边界。"
+    ],
+    "repositories": [
+      {
+        "full_name": "mlflow/mlflow",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 1 名，当日新增 14 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 mlflow 描述为“The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 mlflow 的潜在使用者而言，在项目方所述的“The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 1 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mlflow/mlflow",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mlflow/mlflow",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 97,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/mlflow/mlflow",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "pydantic/pydantic",
+        "one_line_summary": "围绕“Data validation using Python type hints”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Data validation using Python type hints",
+        "solution": "围绕“Data validation using Python type hints”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 2 名，当日新增 34 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 pydantic 描述为“Data validation using Python type hints”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Data validation using Python type hints 它的办法是：围绕“Data validation using Python type hints”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Data validation using Python type hints”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 pydantic 的潜在使用者而言，在项目方所述的“Data validation using Python type hints”场景中，可直接查看和试验项目方所述的“Data validation using Python type hints”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 2 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/pydantic/pydantic",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Data validation using Python type hints",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/pydantic/pydantic",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 94,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/pydantic/pydantic",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "apache/kafka",
+        "one_line_summary": "围绕“Apache Kafka - A distributed event streaming platform”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Apache Kafka - A distributed event streaming platform",
+        "solution": "围绕“Apache Kafka - A distributed event streaming platform”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 3 名，当日新增 17 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 kafka 描述为“Apache Kafka - A distributed event streaming platform”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Apache Kafka - A distributed event streaming platform 它的办法是：围绕“Apache Kafka - A distributed event streaming platform”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Apache Kafka - A distributed event streaming platform”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 kafka 的潜在使用者而言，在项目方所述的“Apache Kafka - A distributed event streaming platform”场景中，可直接查看和试验项目方所述的“Apache Kafka - A distributed event streaming platform”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 3 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/apache/kafka",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Apache Kafka - A distributed event streaming platform",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/apache/kafka",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 91,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/apache/kafka",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "solidjs/solid",
+        "one_line_summary": "围绕“A declarative, efficient, and flexible JavaScript library for building user interfaces.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+        "solution": "围绕“A declarative, efficient, and flexible JavaScript library for building user interfaces.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 4 名，当日新增 1 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 solid 描述为“A declarative, efficient, and flexible JavaScript library for building user interfaces.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：A declarative, efficient, and flexible JavaScript library for building user interfaces. 它的办法是：围绕“A declarative, efficient, and flexible JavaScript library for building user interfaces.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“A declarative, efficient, and flexible JavaScript library for building user interfaces.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 solid 的潜在使用者而言，在项目方所述的“A declarative, efficient, and flexible JavaScript library for building user interfaces.”场景中，可直接查看和试验项目方所述的“A declarative, efficient, and flexible JavaScript library for building user interfaces.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 4 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/solidjs/solid",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/solidjs/solid",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 88,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/solidjs/solid",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "sveltejs/svelte",
+        "one_line_summary": "围绕“web development for the rest of us”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：web development for the rest of us",
+        "solution": "围绕“web development for the rest of us”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 5 名，当日新增 24 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 svelte 描述为“web development for the rest of us”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：web development for the rest of us 它的办法是：围绕“web development for the rest of us”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“web development for the rest of us”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 svelte 的潜在使用者而言，在项目方所述的“web development for the rest of us”场景中，可直接查看和试验项目方所述的“web development for the rest of us”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 5 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/sveltejs/svelte",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "web development for the rest of us",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/sveltejs/svelte",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 85,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/sveltejs/svelte",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "golang/go",
+        "one_line_summary": "围绕“The Go programming language”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：The Go programming language",
+        "solution": "围绕“The Go programming language”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 6 名，当日新增 45 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 go 描述为“The Go programming language”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：The Go programming language 它的办法是：围绕“The Go programming language”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“The Go programming language”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 go 的潜在使用者而言，在项目方所述的“The Go programming language”场景中，可直接查看和试验项目方所述的“The Go programming language”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 6 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/golang/go",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The Go programming language",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/golang/go",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 82,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/golang/go",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "dmlc/xgboost",
+        "one_line_summary": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "industry_direction": "软件运行诊断工具",
+        "target_users": [
+          "维护数字产品的技术团队",
+          "负责系统稳定性的运维人员"
+        ],
+        "problem_solved": "系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。",
+        "solution": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "why_now": "该项目位列当日 Trending 第 7 名，当日新增 5 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "运行关系追踪",
+        "technology_impact": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "主要服务技术团队，与 AI 行业的直接商业关联有限。",
+        "ai_relevance": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "plain_language_explanation": "项目方把 xgboost 描述为“Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala,”。通俗地说，它希望解决的是：系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。 它的办法是：把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "scenario_examples": [
+          "例如线上服务异常占用资源时，快速找到启动它的任务和负责人。"
+        ],
+        "practical_benefits": [
+          "对 xgboost 的潜在使用者而言，在项目方所述的“Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala,”场景中，缩短故障定位时间",
+          "减少误关关键服务或反复排查的风险"
+        ],
+        "industry_implications": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "who_should_care": "维护数字产品的技术团队、负责系统稳定性的运维人员",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 7 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/dmlc/xgboost",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library,  for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/dmlc/xgboost",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 79,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/dmlc/xgboost",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "vllm-project/vllm",
+        "one_line_summary": "围绕“A high-throughput and memory-efficient inference and serving engine for LLMs”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：A high-throughput and memory-efficient inference and serving engine for LLMs",
+        "solution": "围绕“A high-throughput and memory-efficient inference and serving engine for LLMs”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 8 名，当日新增 55 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 vllm 描述为“A high-throughput and memory-efficient inference and serving engine for LLMs”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：A high-throughput and memory-efficient inference and serving engine for LLMs 它的办法是：围绕“A high-throughput and memory-efficient inference and serving engine for LLMs”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“A high-throughput and memory-efficient inference and serving engine for LLMs”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 vllm 的潜在使用者而言，在项目方所述的“A high-throughput and memory-efficient inference and serving engine for LLMs”场景中，可直接查看和试验项目方所述的“A high-throughput and memory-efficient inference and serving engine for LLMs”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 8 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/vllm-project/vllm",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/vllm-project/vllm",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 76,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/vllm-project/vllm",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "n8n-io/n8n",
+        "one_line_summary": "围绕“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ",
+        "solution": "围绕“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 9 名，当日新增 139 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 n8n 描述为“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code,”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ 它的办法是：围绕“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 n8n 的潜在使用者而言，在项目方所述的“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code,”场景中，可直接查看和试验项目方所述的“Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integ”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 9 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/n8n-io/n8n",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/n8n-io/n8n",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 73,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/n8n-io/n8n",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "electron/electron",
+        "one_line_summary": "围绕“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
+        "solution": "围绕“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 10 名，当日新增 17 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 electron 描述为“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS 它的办法是：围绕“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 electron 的潜在使用者而言，在项目方所述的“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”场景中，可直接查看和试验项目方所述的“:electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 10 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/electron/electron",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/electron/electron",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 70,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/electron/electron",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "eslint/eslint",
+        "one_line_summary": "围绕“Find and fix problems in your JavaScript code.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Find and fix problems in your JavaScript code.",
+        "solution": "围绕“Find and fix problems in your JavaScript code.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 11 名，当日新增 4 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 eslint 描述为“Find and fix problems in your JavaScript code.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Find and fix problems in your JavaScript code. 它的办法是：围绕“Find and fix problems in your JavaScript code.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Find and fix problems in your JavaScript code.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 eslint 的潜在使用者而言，在项目方所述的“Find and fix problems in your JavaScript code.”场景中，可直接查看和试验项目方所述的“Find and fix problems in your JavaScript code.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 11 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/eslint/eslint",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Find and fix problems in your JavaScript code.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/eslint/eslint",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 67,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/eslint/eslint",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "ruvnet/RuView",
+        "one_line_summary": "利用日常 Wi-Fi 信号变化推断人体存在、活动和部分生命体征，而不采集视频画面。",
+        "industry_direction": "无摄像头空间与生命体征感知",
+        "target_users": [
+          "养老与家庭照护产品团队",
+          "智能家居和空间安全运营者"
+        ],
+        "problem_solved": "摄像头监测存在隐私和遮挡问题，普通空间又缺少低成本的实时存在与动作感知。",
+        "solution": "利用日常 Wi-Fi 信号变化推断人体存在、活动和部分生命体征，而不采集视频画面。",
+        "why_now": "该项目位列当日 Trending 第 12 名，当日新增 649 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "Wi-Fi 射频空间感知",
+        "technology_impact": "环境中已有的无线信号可能成为低侵入式感知入口，影响照护、安防和智能空间产品。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "医疗级准确性、多人环境、墙体干扰、误报和知情同意都需要严格验证。",
+        "ai_relevance": "环境中已有的无线信号可能成为低侵入式感知入口，影响照护、安防和智能空间产品。",
+        "plain_language_explanation": "项目方把 RuView 描述为“π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence”。通俗地说，它希望解决的是：摄像头监测存在隐私和遮挡问题，普通空间又缺少低成本的实时存在与动作感知。 它的办法是：利用日常 Wi-Fi 信号变化推断人体存在、活动和部分生命体征，而不采集视频画面。",
+        "scenario_examples": [
+          "例如独居老人家中在不安装摄像头的情况下检测异常静止，并通知照护人员复核。"
+        ],
+        "practical_benefits": [
+          "对 RuView 的潜在使用者而言，在项目方所述的“π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence”场景中，在部分场景减少摄像头带来的隐私压力",
+          "利用现有无线环境降低新增感知硬件的部署门槛"
+        ],
+        "industry_implications": "环境中已有的无线信号可能成为低侵入式感知入口，影响照护、安防和智能空间产品。",
+        "who_should_care": "养老与家庭照护产品团队、智能家居和空间安全运营者",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 12 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ruvnet/RuView",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/ruvnet/RuView",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 64,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/ruvnet/RuView",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "gohugoio/hugo",
+        "one_line_summary": "围绕“The world’s fastest framework for building websites.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：The world’s fastest framework for building websites.",
+        "solution": "围绕“The world’s fastest framework for building websites.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 13 名，当日新增 14 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 hugo 描述为“The world’s fastest framework for building websites.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：The world’s fastest framework for building websites. 它的办法是：围绕“The world’s fastest framework for building websites.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“The world’s fastest framework for building websites.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 hugo 的潜在使用者而言，在项目方所述的“The world’s fastest framework for building websites.”场景中，可直接查看和试验项目方所述的“The world’s fastest framework for building websites.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 13 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/gohugoio/hugo",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The world’s fastest framework for building websites.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/gohugoio/hugo",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 61,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/gohugoio/hugo",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "one_line_summary": "围绕“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "solution": "围绕“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 14 名，当日新增 1249 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 ui-ux-pro-max-skill 描述为“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. 它的办法是：围绕“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 ui-ux-pro-max-skill 的潜在使用者而言，在项目方所述的“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”场景中，可直接查看和试验项目方所述的“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 14 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 58,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "mongodb/mongo",
+        "one_line_summary": "围绕“The MongoDB Database”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：The MongoDB Database",
+        "solution": "围绕“The MongoDB Database”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 15 名，当日新增 7 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 mongo 描述为“The MongoDB Database”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：The MongoDB Database 它的办法是：围绕“The MongoDB Database”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“The MongoDB Database”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 mongo 的潜在使用者而言，在项目方所述的“The MongoDB Database”场景中，可直接查看和试验项目方所述的“The MongoDB Database”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 15 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mongodb/mongo",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The MongoDB Database",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mongodb/mongo",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 55,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/mongodb/mongo",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "keycloak/keycloak",
+        "one_line_summary": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "industry_direction": "AI 安全、权限与治理",
+        "target_users": [
+          "企业安全与合规负责人",
+          "准备部署智能体的组织"
+        ],
+        "problem_solved": "智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。",
+        "solution": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "why_now": "该项目位列当日 Trending 第 16 名，当日新增 23 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "智能体零信任治理",
+        "technology_impact": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "治理工具不能消除模型判断错误，组织仍需明确审批与责任人。",
+        "ai_relevance": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "plain_language_explanation": "项目方把 keycloak 描述为“Open Source Identity and Access Management For Modern Applications and Services”。通俗地说，它希望解决的是：智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。 它的办法是：通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "scenario_examples": [
+          "例如智能体可以起草退款操作，但超过额度必须由员工批准。"
+        ],
+        "practical_benefits": [
+          "对 keycloak 的潜在使用者而言，在项目方所述的“Open Source Identity and Access Management For Modern Applications and Services”场景中，降低智能体误操作的影响范围",
+          "让企业更容易审计谁在何时执行了什么"
+        ],
+        "industry_implications": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "who_should_care": "企业安全与合规负责人、准备部署智能体的组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 16 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/keycloak/keycloak",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Open Source Identity and Access Management For Modern Applications and Services",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/keycloak/keycloak",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 52,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/keycloak/keycloak",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "kalil0321/reverse-api-engineer",
+        "one_line_summary": "围绕“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "solution": "围绕“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 17 名，当日新增 851 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 reverse-api-engineer 描述为“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. 它的办法是：围绕“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 reverse-api-engineer 的潜在使用者而言，在项目方所述的“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”场景中，可直接查看和试验项目方所述的“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 17 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/kalil0321/reverse-api-engineer",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/kalil0321/reverse-api-engineer",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 49,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/kalil0321/reverse-api-engineer",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "NVIDIA/NOCA",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 18 名，当日新增 2957 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 NOCA 描述为“NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows o”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 NOCA 的潜在使用者而言，在项目方所述的“NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows o”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 18 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/NVIDIA/NOCA",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/NVIDIA/NOCA",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 46,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/NVIDIA/NOCA",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "earendil-works/pi",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 19 名，当日新增 526 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 pi 描述为“AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 pi 的潜在使用者而言，在项目方所述的“AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 19 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/earendil-works/pi",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/earendil-works/pi",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 43,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/earendil-works/pi",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "appwrite/appwrite",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 20 名，当日新增 34 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 appwrite 描述为“The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Re”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 appwrite 的潜在使用者而言，在项目方所述的“The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Re”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 20 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/appwrite/appwrite",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/appwrite/appwrite",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 40,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/appwrite/appwrite",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "alibaba/open-code-review",
+        "one_line_summary": "结合固定规则和语言模型，对代码改动给出逐行检查意见。",
+        "industry_direction": "AI 辅助代码质量检查",
+        "target_users": [
+          "管理软件质量的产品与安全团队",
+          "需要审查大量改动的研发组织"
+        ],
+        "problem_solved": "人工代码审查时间有限，重复缺陷和安全问题可能在快速发布中被遗漏。",
+        "solution": "结合固定规则和语言模型，对代码改动给出逐行检查意见。",
+        "why_now": "该项目位列当日 Trending 第 21 名，当日新增 414 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "规则检查与 AI 审查结合",
+        "technology_impact": "AI 编程价值正在延伸到质量把关，而不是只负责生成代码。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "误报会增加审查负担，漏报仍可能进入生产；最终责任不能交给模型。",
+        "ai_relevance": "AI 编程价值正在延伸到质量把关，而不是只负责生成代码。",
+        "plain_language_explanation": "项目方把 open-code-review 描述为“Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic”。通俗地说，它希望解决的是：人工代码审查时间有限，重复缺陷和安全问题可能在快速发布中被遗漏。 它的办法是：结合固定规则和语言模型，对代码改动给出逐行检查意见。",
+        "scenario_examples": [
+          "例如发布前自动标出空指针、并发和注入风险，再由工程师确认是否真实存在。"
+        ],
+        "practical_benefits": [
+          "对 open-code-review 的潜在使用者而言，在项目方所述的“Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic”场景中，减少审查人员重复寻找常见缺陷的时间",
+          "让高风险改动更早进入人工重点检查范围"
+        ],
+        "industry_implications": "AI 编程价值正在延伸到质量把关，而不是只负责生成代码。",
+        "who_should_care": "管理软件质量的产品与安全团队、需要审查大量改动的研发组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 21 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/alibaba/open-code-review",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/alibaba/open-code-review",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 37,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/alibaba/open-code-review",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "mrdoob/three.js",
+        "one_line_summary": "通过语音理解、生成或语音指令把 AI 带入实时工作场景。",
+        "industry_direction": "语音 AI 与自然交互",
+        "target_users": [
+          "客服与销售团队",
+          "需要免手操作的普通用户"
+        ],
+        "problem_solved": "键盘和复杂界面限制了 AI 在移动、驾驶和实时服务中的使用。",
+        "solution": "通过语音理解、生成或语音指令把 AI 带入实时工作场景。",
+        "why_now": "该项目位列当日 Trending 第 22 名，当日新增 150 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "实时语音交互",
+        "technology_impact": "语音可能成为比聊天框更自然的 AI 使用入口。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "口音、噪声、隐私和错误执行会直接影响体验与信任。",
+        "ai_relevance": "语音可能成为比聊天框更自然的 AI 使用入口。",
+        "plain_language_explanation": "项目方把 three.js 描述为“JavaScript 3D Library.”。通俗地说，它希望解决的是：键盘和复杂界面限制了 AI 在移动、驾驶和实时服务中的使用。 它的办法是：通过语音理解、生成或语音指令把 AI 带入实时工作场景。",
+        "scenario_examples": [
+          "例如销售人员在路上口述客户记录，系统整理后等待确认。"
+        ],
+        "practical_benefits": [
+          "对 three.js 的潜在使用者而言，在项目方所述的“JavaScript 3D Library.”场景中，减少打字和手动录入",
+          "让 AI 能进入移动和实时服务场景"
+        ],
+        "industry_implications": "语音可能成为比聊天框更自然的 AI 使用入口。",
+        "who_should_care": "客服与销售团队、需要免手操作的普通用户",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 22 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mrdoob/three.js",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "JavaScript 3D Library.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mrdoob/three.js",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 34,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/mrdoob/three.js",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "evanw/esbuild",
+        "one_line_summary": "围绕“An extremely fast bundler for the web”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：An extremely fast bundler for the web",
+        "solution": "围绕“An extremely fast bundler for the web”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 23 名，当日新增 4 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 esbuild 描述为“An extremely fast bundler for the web”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：An extremely fast bundler for the web 它的办法是：围绕“An extremely fast bundler for the web”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“An extremely fast bundler for the web”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 esbuild 的潜在使用者而言，在项目方所述的“An extremely fast bundler for the web”场景中，可直接查看和试验项目方所述的“An extremely fast bundler for the web”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 23 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/evanw/esbuild",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "An extremely fast bundler for the web",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/evanw/esbuild",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 31,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/evanw/esbuild",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      }
+    ]
+  },
+  "trend_7d": {
+    "window_days": 7,
+    "observed_days": 7,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 4,
+        "project_count": 3
+      },
+      {
+        "theme": "轻量 AI 编程执行工具",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 金融研究助手",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 智能体工作系统",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 人脸合成与内容生成",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "无摄像头空间与生命体征感知",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 39,
+        "project_count": 28
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 4,
+        "project_count": 3
+      },
+      {
+        "theme": "轻量 AI 编程执行工具",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 2,
+        "project_count": 1
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 天气与气候预测",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 2,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 39,
+        "project_count": 28
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 21,
+        "project_count": 12
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 17,
+        "project_count": 7
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 6,
+        "project_count": 4
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 4,
+        "project_count": 3
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "AI 上下文与可追责决策基础设施",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "轻量 AI 编程执行工具",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 39
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 21
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 21
+      },
+      {
+        "name": "软件产品团队",
+        "count": 17
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 17
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 6
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 6
+      },
+      {
+        "name": "维护数字产品的技术团队",
+        "count": 4
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 111
+      }
+    ]
+  },
+  "trend_30d": {
+    "window_days": 30,
+    "observed_days": 27,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "AI 上下文与可追责决策基础设施",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "轻量 AI 编程执行工具",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 天气与气候预测",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "企业智能体共享记忆",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "法律 AI 与专业服务研究",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 智能体工作系统",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 金融研究助手",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [],
+    "cooling": [
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 28,
+        "project_count": 7
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 15,
+        "project_count": 5
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 11,
+        "project_count": 1
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 9,
+        "project_count": 1
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 9,
+        "project_count": 1
+      },
+      {
+        "theme": "社交平台公开信息采集",
+        "appearances": 9,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 110,
+        "project_count": 54
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 97,
+        "project_count": 33
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 56,
+        "project_count": 15
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 28,
+        "project_count": 7
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 20,
+        "project_count": 6
+      },
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 15,
+        "project_count": 5
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 110
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 97
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 97
+      },
+      {
+        "name": "软件产品团队",
+        "count": 56
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 56
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 28
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 28
+      },
+      {
+        "name": "知识密集型企业",
+        "count": 20
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 399
+      }
+    ]
+  },
+  "day_over_day": {
+    "available": true,
+    "previous_date": "2026-12-23",
+    "new": [
+      "apache/kafka",
+      "appwrite/appwrite",
+      "dmlc/xgboost",
+      "electron/electron",
+      "eslint/eslint",
+      "evanw/esbuild",
+      "gohugoio/hugo",
+      "golang/go",
+      "kalil0321/reverse-api-engineer",
+      "keycloak/keycloak",
+      "mlflow/mlflow",
+      "mongodb/mongo",
+      "mrdoob/three.js",
+      "n8n-io/n8n",
+      "pydantic/pydantic",
+      "ruvnet/RuView",
+      "solidjs/solid",
+      "sveltejs/svelte",
+      "vllm-project/vllm"
+    ],
+    "retained": [
+      "NVIDIA/NOCA",
+      "alibaba/open-code-review",
+      "earendil-works/pi",
+      "nextlevelbuilder/ui-ux-pro-max-skill"
+    ],
+    "exited": [
+      "1jehuang/jcode",
+      "HKUDS/Vibe-Trading",
+      "Jakubantalik/transitions.dev",
+      "Leonxlnx/cinetic",
+      "MengTo/Skills",
+      "NVIDIA/garak",
+      "deepseek-ai/3FS",
+      "fastrepl/anarlog",
+      "google-research/harness2",
+      "google/GNM",
+      "google/skills",
+      "hacksider/Deep-Live-Cam",
+      "openhackai/OpenHack",
+      "sickn33/agentic-awesome-skills",
+      "twbs/bootstrap",
+      "vitejs/vite"
+    ],
+    "risers": [
+      {
+        "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "previous_rank": 14,
+        "rank": 14,
+        "change": 0
+      },
+      {
+        "full_name": "earendil-works/pi",
+        "previous_rank": 16,
+        "rank": 19,
+        "change": -3
+      },
+      {
+        "full_name": "alibaba/open-code-review",
+        "previous_rank": 9,
+        "rank": 21,
+        "change": -12
+      },
+      {
+        "full_name": "NVIDIA/NOCA",
+        "previous_rank": 1,
+        "rank": 18,
+        "change": -17
+      }
+    ],
+    "attention_changes": [
+      {
+        "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "previous_stars_today": 432,
+        "stars_today": 1249,
+        "change": 817
+      },
+      {
+        "full_name": "NVIDIA/NOCA",
+        "previous_stars_today": 2518,
+        "stars_today": 2957,
+        "change": 439
+      },
+      {
+        "full_name": "alibaba/open-code-review",
+        "previous_stars_today": 63,
+        "stars_today": 414,
+        "change": 351
+      },
+      {
+        "full_name": "earendil-works/pi",
+        "previous_stars_today": 321,
+        "stars_today": 526,
+        "change": 205
+      }
+    ]
+  }
+}
