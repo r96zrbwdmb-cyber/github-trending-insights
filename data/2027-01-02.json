@@ -1,0 +1,1880 @@
+{
+  "date": "2027-01-02",
+  "source": "https://github.com/trending?since=daily",
+  "repository_count": 15,
+  "repositories": [
+    {
+      "rank": 1,
+      "full_name": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "language": "Rust",
+      "stars": 10067,
+      "forks": 668,
+      "stars_today": 1564,
+      "topics": [
+        "ad10x",
+        "ada",
+        "ampere",
+        "ga10x",
+        "gpc",
+        "gpu-unlock",
+        "linux",
+        "nv-uefi-unlocker",
+        "nvidia-gpu",
+        "rebar",
+        "tensor",
+        "tpc",
+        "tu10x",
+        "tu11x",
+        "turing",
+        "uefi",
+        "uefi-boot",
+        "windows"
+      ],
+      "license": "GPL-2.0",
+      "created_at": "2026-10-26T06:22:24Z",
+      "updated_at": "2027-01-02T07:45:58Z",
+      "open_issues": 101,
+      "default_branch": "main",
+      "readme_excerpt": "# nv-uefi-unlocker 之 老黄刀法回退器 · [常见问题 FAQ](docs/faq.md) · [文档导航](docs/README.md) · [Wiki](https://github.com/physicsdolphin/nv-uefi-unlocker/wiki) ## UPDATE:2026/12/31 UTC+8 GTX 1650（TU106 版 `1f0a`）解锁成满血 TU106：14→36 SM（CUDA 核心 +157%）、7→18 TPC、3/3 GPC；Tensor / RT 阵列随 SM 全部恢复，Tensor 路径从死到活（HMMA 0.79→45.41/61.43 TFLOPS；Cyberpunk DLSS/RT ×1.39–3.54）——GTX 变 RTX！（[#449](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/449)） ## UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧） ## UPDATE:2026/11/12 UTC+8 不是哥们，怎么给老黄职位也回退了？？！！ ## UPDATE:2026/11/24 UTC+8 原来给老黄写0x88888888就离职了，写0x00000000就复职了 [中文](README.md) | [English](README.en.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) **被阉割核心单元的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。** ## **[“震惊！老黄刀法还能被回退？？？”](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html)** > 新用户走 [Wiki 导航](https://github.com/physicsdolphin/nv-uefi-unlocker/wiki) 进来：安装、按型号查卡（[GPU-Lookup](https://github.com/physicsdolphin/nv-uefi-unlocker/wiki/GPU-Lookup)）、排障与术语都在那。 [![version](https://img.shields.io/badge/version-2.3.0--rc8-brightgreen)](https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.3.0-rc8) [![GeForce](https://img.shields.io/badge/GeForce-GTX%2016%20%7C%20RTX%2020%2F30%2F40-green)](docs/compatibility.md) [![platform](https://img.shields.io/badge/platform-UEFI%20%E9%A2%84%E9%A9%B1%E5%8A%A8%20%7C%20Win%20%2F%20Linux%20%2F%20Hackintosh-blue)](docs/faq.md) [![license](https://img.shields.io/badge/license-GPL--2.0-blue)](LICENSE) [![stars](https://img.shields.io/github/stars/physicsdolphin/nv-uefi-unlocker?label=stars&color=yellow)](https://github.com/physicsdolphin/nv-uefi-unlocker/stargazers) ## 让 Agent 帮忙部署 请把 [Agent 部署指南](AGENTS.deploy.md) 交给你的 Agent，或直接复制下面这句话： > 请根据 https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/AGENTS.deploy.md ，帮我安装 nv-uefi-unlocker，为我的显卡解锁。 > **说明**：我们注意到，社区反馈 Claude、Codex 等部分 AI 模型可能会因安全理由拒绝部分协助，这是正常的；建议使用 Antigravity、Kimi、GLM、DeepSeek、Qwen 等审查力度较低的模型，或本地部署的模型。 ## GTX 16 + RTX 20 + RTX 30 + RTX 40 系列通用的 UEFI 预驱动 NVIDIA GPU 解锁工具 ## 解开 NVIDIA 显卡的 Tensor 计算性能限制。从 U 盘启动，解锁后自动进入 Windows 或 Linux 或任意操作系统，无需刷写 VBIOS；断电后恢复原状。 **先看 → [常见问题](docs/faq.md)**（USB 文件放置 / 回锁与睡眠 / 雷电与 eGPU / Secure Boot / 安全约束——绝大多数操作问题已有答案；背景概念见 [什么是 UEFI / DXE / 链式引导](docs/faq.md#uefi-primer)） [观看项目宣传片 ↗](https://www.bilibili.com/video/BV1d6xN66ECM/) [官方视频：工具概览 ↗](https://www.youtube.com/watch?v=y11Pluqoqhg) · [完整实操走录 ↗](https://www.youtube.com/watch?v=hrw1KBTM1EQ) **实测 FP16 / BF16 / TF32 张量吞吐最高约 2.6× · FP8 最高约 1.9× · 图像 / 视频生成 +14–75% · DirectML 推理算子最高 +94% · LLM 推理 prefill 最高 +19%（decode +5%）· 无 VBIOS 刷写，断电即复原**（逐卡数据见[兼容性矩阵](docs/compatibility.md)；增益受功耗墙与精度路径制约——LLM 行为双卡 MoE 实测，非微基准外推） [![开核能力表](docs/tools/unlock-capability.png)](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html?page=unlock) *开核能力表——[打开可交互版](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html?page=unlock)：汇总 Issue / Discussion 开核实录与同构工作站卡，按 TPC 粒度枚举可能开出的 SM 数（粗体为实测），条形表示标称 → 可能开出上限。* [![理论解锁上限天梯图](docs/tools/tflops-ceiling.svg)](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html) *理论解锁上限天梯图（FP16 · 桌面卡）——[打开可交互版](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html)：FP32/TF32/FP16/BF16/FP8 五个精度页签、含 GTX 9 – RTX 50 桌面/笔记本/专业卡/移动工作站/矿卡/数据中心全量、可切换显示出厂现值；[`?k=fp8`](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html?k=fp8) 直达指定精度。理论标尺与上方实测数字口径不同，见[理论提升分析](docs/theoretical-uplift.md)。* ## 兼容性速览 > 开核兼容性表：各代能开什么、边界在哪（四系均支持笔记本与台式）。逐卡实测与已知限制以[完整兼容性矩阵](docs/compatibility.md)为准。 | 系列 · 家族 | 算力速率（SM / Tensor） | 开核（SM / TPC / GPC） | Quadro 硬件图形 | ReBAR / 大 BAR1 | | --- | --- | --- | --- | --- | | **GTX 16** · Turing TU116/TU117（含 CMP 30HX）；TU106 版 GTX 1650 `1f0a` 例外 | ✅ 易失 fuse-shadow 清 `OPT_SM_SPEED_SELECT_*`（读回已证；实测吞吐增益待基准量化） | ✅ `tpc_unlock` 回收健康 `[OFF]` TPC（GTX 1650 14→16 SM；1650 SUPER 20→24 SM）；整 GPC 两段式 `gpc_unlock` 为候选；**TU106 版 GTX 1650 `1f0a` 已成功：rc7 整 GPC0 + 全部 TPC 复活 14→36",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 10,
+      "rank_change": 9,
+      "streak_days": 3
+    },
+    {
+      "rank": 2,
+      "full_name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 365259,
+      "forks": 30877,
+      "stars_today": 1051,
+      "topics": [],
+      "license": "MIT",
+      "created_at": "2026-02-03T11:15:53Z",
+      "updated_at": "2027-01-02T07:46:02Z",
+      "open_issues": 241,
+      "default_branch": "main",
+      "readme_excerpt": "<p> <a href=\"https://www.aihero.dev/s/skills-newsletter\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\"> <img alt=\"Skills\" src=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\" width=\"369\"> </picture> </a> </p> # Skills For Real Engineers [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills) My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy. If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter: [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter) ## Installation (30-second setup) A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice. ### 1. Get the skills <details> <summary><strong>Claude Code</strong></summary> ```bash claude plugin install mattpocock-skills@claude-plugins-official ``` Updates itself by default. </details> <details> <summary><strong>Codex</strong></summary> ```bash codex plugin marketplace add mattpocock/skills codex plugin add mattpocock-skills@mattpocock ``` Updates itself at startup. </details> <details> <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary> ```bash copilot plugin marketplace add mattpocock/skills copilot plugin install mattpocock-skills@mattpocock ``` Then, once, add to `~/.copilot/settings.json`: ```json { \"extraKnownMarketplaces\": { \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true } } } ``` In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily. </details> <details> <summary><strong>Gemini CLI</strong> (manual updates)</summary> ```bash gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity ``` Re-run both commands to update. </details> <details> <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary> ```bash npx skills@latest add mattpocock/skills -a <agent> # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose ``` When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills. To install one skill exactly as it was at a commit, pin the installer and use the full SHA: ```bash npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy ``` `skills-lock.json` records the commit it came from. </details> ### 2. Run `/setup-matt-pocock-skills` In your agent, run it once per repo. It will: - Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe) - Ask you what labels you apply to tickets when you triage them (`/triage` uses labels) - Ask you where you want to save any docs we create ### 3. Bam - you're ready to go. ## Why These Skills Exist I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents. ### #1: The Agent Didn't Do What I ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 2,
+      "rank_change": 0,
+      "streak_days": 4
+    },
+    {
+      "rank": 3,
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 228649,
+      "forks": 11935,
+      "stars_today": 909,
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "license": "AGPL-3.0",
+      "created_at": "2024-04-15T21:02:29Z",
+      "updated_at": "2027-01-02T07:44:40Z",
+      "open_issues": 1361,
+      "default_branch": "main",
+      "readme_excerpt": "<h3 align=\"center\"> <a name=\"readme-top\"></a> <img src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\" height=\"200\" > </h3> <div align=\"center\"> <a href=\"https://github.com/firecrawl/firecrawl/blob/main/LICENSE\"> <img src=\"https://img.shields.io/github/license/firecrawl/firecrawl\" alt=\"License\"> </a> <a href=\"https://pepy.tech/project/firecrawl-py\"> <img src=\"https://static.pepy.tech/badge/firecrawl-py\" alt=\"Downloads\"> </a> <a href=\"https://GitHub.com/firecrawl/firecrawl/graphs/contributors\"> <img src=\"https://img.shields.io/github/contributors/firecrawl/firecrawl.svg\" alt=\"GitHub Contributors\"> </a> <a href=\"https://firecrawl.dev\"> <img src=\"https://img.shields.io/badge/Visit-firecrawl.dev-orange\" alt=\"Visit firecrawl.dev\"> </a> </div> <div> <p align=\"center\"> <a href=\"https://twitter.com/firecrawl\"> <img src=\"https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white\" alt=\"Follow on X\" /> </a> <a href=\"https://www.linkedin.com/company/104100957\"> <img src=\"https://img.shields.io/badge/Follow%20on%20LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white\" alt=\"Follow on LinkedIn\" /> </a> <a href=\"https://discord.gg/firecrawl\"> <img src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join our Discord\" /> </a> </p> </div> --- # **🔥 Firecrawl** **Knowledge infrastructure to make your agents smarter.** Firecrawl connects your agents to the web, and to [Alexandria](#alexandria), our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use. You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three. - **[Firecrawl Local](#firecrawl-local).** One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost. - **[Firecrawl Cloud](#firecrawl-cloud).** Everything Local does, at scale, with nothing to run. Cloud adds search and [Alexandria](https://alexandria.firecrawl.dev). - **[Self-hosting](#self-hosting).** Deploy the full Firecrawl server from `apps/api` on your own infrastructure. Try it now, with no signup or API key: ```bash npx -y firecrawl-cli@latest scrape https://firecrawl.dev ``` _Pst. Hey, you, join our stargazers :)_ <a href=\"https://github.com/firecrawl/firecrawl\"> <img src=\"https://img.shields.io/github/stars/firecrawl/firecrawl.svg?style=social&label=Star&maxAge=2592000\" alt=\"GitHub stars\"> </a> --- ## Firecrawl Cloud Firecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also adds search, [Alexandria](#alexandria), Interact and Agent, all through a single API. - **Works on the real web.** Handles JavaScript-heavy pages and dynamic apps. - **Fast.** Built for real-time AI agents. - **From the source.** With [Alexandria](#alexandria), your agent calls data providers for company filings, court records, research papers and more. - **Clean Markdown or structured data.** Plus screenshots and more, so your AI agents spend fewer tokens. [Firecrawl Keyless](https://www.firecrawl.dev/blog/firecrawl-keyless-launch) works with no API key or signup across MCP, the CLI and the API, capped per IP address per day. A free account adds 1,000 credits a month. For an API key, sign up at [firecrawl.dev](https://firecrawl.dev) and try it in the [playground](https://firecrawl.dev/playground). ### Search Search the web and get full content from results. ```python from firecrawl import Firecrawl app = Firecrawl(api_key=\"fc-YOUR_API_KEY\") search_result = app.search(\"firecrawl\", limit=5) ``` <details> <summary><b>Node.js / cURL / CLI</b></summary> **Node.js** ```javasc",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 6,
+      "rank_change": 3,
+      "streak_days": 3
+    },
+    {
+      "rank": 4,
+      "full_name": "t8y2/motty",
+      "url": "https://github.com/t8y2/motty",
+      "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "language": "Go",
+      "stars": 7112,
+      "forks": 644,
+      "stars_today": 124,
+      "topics": [
+        "ai-assistant",
+        "docker",
+        "golang",
+        "homelab",
+        "nas",
+        "native",
+        "port-forwarding",
+        "rdp",
+        "self-hosted",
+        "sftp",
+        "ssh",
+        "ssh-client",
+        "terminal",
+        "viva",
+        "vnc",
+        "web-terminal"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2026-10-22T09:56:24Z",
+      "updated_at": "2027-01-02T07:44:43Z",
+      "open_issues": 695,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <p>English | <a href=\"README.zh-CN.md\">简体中文</a> | <a href=\"README.ja.md\">日本語</a> | <a href=\"README.ru.md\">Русский</a></p> <p> <a href=\"https://qm.qq.com/cgi-bin/qm/qr?k=&group_code=1131573299\"><img src=\"assets/badge-qq.svg\" alt=\"QQ 群 1131573299\" /></a> <a href=\"https://docs.qq.com/doc/DVXBGYnFFdm9UWkVP\"><img src=\"assets/badge-wechat.svg\" alt=\"微信群\" /></a> <a href=\"https://discord.gg/6s5tn9H4p2\"><img src=\"assets/badge-discord.svg\" alt=\"Discord\" /></a> <a href=\"https://linux.do/t/topic/3086528/1\"><img src=\"assets/badge-linuxdo.svg\" alt=\"LINUX DO Community\" /></a> <a href=\"https://hub.docker.com/r/t8y2/motty-web\"><img src=\"assets/badge-docker.svg\" alt=\"Docker Hub: t8y2/motty-web\" /></a> </p> <p> <a href=\"https://hellogithub.com/repository/t8y2/motty\" target=\"_blank\"><img src=\"https://api.hellogithub.com/v1/widgets/recommend.svg?rid=fbc1633f6fa949a5bd4e360f16e2bb68&amp;claim_uid=p0UjnC1TLtyvWSx&amp;theme=neutral\" alt=\"Featured｜HelloGitHub\" width=\"250\" height=\"54\" /></a> <a href=\"https://trendshift.io/repositories/324140?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-324140\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/324140\" alt=\"t8y2/motty | Trendshift\" width=\"250\" height=\"55\"/></a> <a href=\"https://atomgit.com/t8y2/motty\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://atomgit.com/t8y2/motty/star/new_badge.svg\" alt=\"AtomGit G-Star\" width=\"250\" height=\"54\" /></a> </p> <p> <a href=\"assets/readme-hero.png\"><img src=\"assets/readme-hero.png\" width=\"900\" alt=\"Motty running a real session: the SFTP panel, a shell tailing a log, and the AI assistant's answer\" /></a> </p> <p><sub>A real session: the file panel, a shell following a deploy log, and the assistant reading the same terminal.</sub></p> </div> Motty is a desktop SSH client. The terminal, the SFTP panel, port forwards, remote desktops and an AI assistant share one window, so a session does not need a second app for files or a browser tab for a screen. A browser build also runs from a Docker image, for a NAS, a headless server or any machine where you would rather not install a desktop app. The full documentation lives at <https://motty.page/en/docs>; this file covers the project, the packages and how to build it. ## Sponsors <table> <tr> <td align=\"center\" valign=\"middle\" width=\"200\"> <a href=\"https://www.infistar.cc/register?aff=K5XPAUYA&ref_source=link\"><img src=\"assets/sponsor-infistar-card.png\" alt=\"Infistar\" width=\"175\" /></a> </td> <td> Infistar puts Claude, GPT, Gemini, Grok, DeepSeek and 200+ other models behind one key: official channels and 100% official models, down to 0.1% of list price, with a thousand routes switched automatically and the recommendation of 100+ top open-source projects. Motty users get ¥5 of credit by registering through this link; in Motty, choose “无限星河AI（Infistar）” under Settings → AI assistant → Add provider. <a href=\"https://www.infistar.cc/register?aff=K5XPAUYA&ref_source=link\">Visit Infistar</a> </td> </tr> </table> ## Screenshots <table> <tr> <td width=\"50%\" valign=\"top\"> <a href=\"assets/readme-hosts.png\"><img src=\"assets/readme-hosts.png\" alt=\"Host list with groups, tags and colours\" /></a> </td> <td width=\"50%\" valign=\"top\"> <a href=\"assets/readme-sftp-light.png\"><img src=\"assets/readme-sftp-light.png\" alt=\"The SFTP file panel beside the shell, in the light appearance\" /></a> </td> </tr> <tr> <td width=\"50%\" valign=\"top\"> <a href=\"assets/readme-forward-light.png\"><img src=\"assets/readme-forward-light.png\" alt=\"Port forwards as a table of rules, in the light appearance\" /></a> </td> <td width=\"50%\" valign=\"top\"> <a href=\"assets/readme-monitor.png\"><img src=\"assets/readme-monitor.png\" alt=\"A split terminal beside the resource monitor\" /></a> </td> </tr> <tr> <td width=\"50%\" valign=\"top\"> <a href=\"assets/readme-dashboard.png\"><img src=\"assets/readme-dashboard.png\" alt=\"The dashboard's detailed overview: CPU, memory and netw",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 5,
+      "full_name": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "language": "Rust",
+      "stars": 42586,
+      "forks": 2816,
+      "stars_today": 45,
+      "topics": [
+        "gguf",
+        "llm",
+        "localai",
+        "mlx",
+        "skill",
+        "unsloth"
+      ],
+      "license": "MIT",
+      "created_at": "2026-02-15T16:11:31Z",
+      "updated_at": "2027-01-02T07:41:06Z",
+      "open_issues": 97,
+      "default_branch": "main",
+      "readme_excerpt": "# llmfit <p align=\"center\"> <img src=\"assets/icon.svg\" alt=\"llmfit icon\" width=\"128\" height=\"128\"> </p> <p align=\"center\"> <b>English</b> · <a href=\"README.zh.md\">中文</a> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.de.md\">Deutsch</a> </p> <p align=\"center\"> <a href=\"https://github.com/AlexsJones/llmfit/actions/workflows/ci.yml\"><img src=\"https://github.com/AlexsJones/llmfit/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a> <a href=\"https://crates.io/crates/llmfit\"><img src=\"https://img.shields.io/crates/v/llmfit.svg\" alt=\"Crates.io\"></a> <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"License\"></a> <a href=\"https://about.signpath.io\"><img src=\"https://img.shields.io/badge/SignPath-signed-brightgreen?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0id2hpdGUiIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTEwLjA2NyA0LjU2N2wtNC43MzQgNC43MzMtMS40LTEuNGExIDEgMCAwIDAtMS40MTQgMS40MTRsMi4xIDIuMWExIDEgMCAwIDAgMS40MTQgMGw1LjQ0LTUuNDRhMSAxIDAgMCAwLTEuNDE0LTEuNDE0eiIvPjwvc3ZnPg==\" alt=\"Signed with SignPath\"></a> </p> <p align=\"center\"> <a href=\"https://trendshift.io/repositories/21325?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-21325\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/21325\" alt=\"AlexsJones%2Fllmfit | Trendshift\" width=\"250\" height=\"55\"/></a> </p> Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. `llmfit` inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations. **🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it.** Point llmfit at a Kubernetes cluster (`llmfit cluster init --kubernetes`), a Ray dashboard, or a hand-written `cluster.toml`. It ranks a model family's vLLM-servable variants against the GPUs that are free right now, lays one model out as replicas, or packs several different models onto the same nodes, and shows which GPUs each one takes with an estimate of concurrent sessions. Press `K` in the TUI, or run `llmfit cluster plan <family>` or `llmfit cluster place -w <model> -w <model>`. [Read the cluster guide →](docs/cluster.md) <p align=\"center\"> <img src=\"assets/cluster.gif\" alt=\"Cluster Plan: searching for GLM-5.3, ranking its variants across an 8-node B200 pool, laying them out as replicas, then adding two more models to share the GPUs\"> </p> <p align=\"center\"> <img src=\"assets/cluster-plan-several.png\" alt=\"Cluster Plan page: three models sharing one cluster, each GPU in the grid carrying its model letter and replica number\" width=\"900\"> </p> **📊 New: benchmark & share — real numbers from your machine, better estimates for everyone.** Download a model, serve it, and measure real tok/s on your hardware — then contribute the results back to the project as a PR, straight from the TUI. No `gh` CLI, no third-party account. Every run is saved locally first, your own measurements replace estimates in the fit table, and each merged submission ships in the next release: anyone on identical hardware gets measured `✓` numbers before they ever run a benchmark. [Follow the step-by-step benchmarking guide →](docs/benchmarking.md) ![llmfit demo: searching for a model, simulating different hardware, and planning a deployment](assets/demo.gif) ## Features - **Hardware Auto-Detection**: Detects CPU cores, system RAM, available discrete/integrated GPUs, VRAM, and unified memory architecture (NVIDIA CUDA, Apple Silicon, AMD ROCm, Intel OneAPI). - **Model Compatibility Engine**: Analyzes model parameter counts, context lengths, and quantization formats (GGUF, AWQ, GPTQ, EXL2) to project memory footprints and tokens-per-second performance. - **Interactive TUI & Web Dashboard**: Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard. - **REST API Endpoint**: Expose",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 6,
+      "full_name": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "description": "See, listen, and speak while thinking and acting.",
+      "language": "Python",
+      "stars": 28447,
+      "forks": 2235,
+      "stars_today": 362,
+      "topics": [
+        "minicpm",
+        "minicpm-o",
+        "minicpm-v",
+        "multi-modal"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2024-01-29T05:30:33Z",
+      "updated_at": "2027-01-02T07:37:30Z",
+      "open_issues": 87,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <a href=\"#minicpm-o-55\"><img src=\"./assets/minicpmo5dot5/minicpm-o-5_5.png\" alt=\"MiniCPM-o 5.5 · Native full-duplex omni-modal agent model, 35B-A3B MoE\" width=\"100%\"></a> <p align=\"center\"> <a href=\"./docs/minicpm_o5dot5_en.md\"><strong>MiniCPM-o 5.5</strong></a>&ensp;<a href=\"https://huggingface.co/openbmb/MiniCPM-o-5_5\" title=\"MiniCPM-o 5.5 on Hugging Face\"><sub><img src=\"https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/huggingface_logo-noborder.svg\" width=\"19\" height=\"18\" alt=\"Hugging Face\"></sub></a>&ensp;<a href=\"https://modelscope.cn/models/OpenBMB/MiniCPM-o-5_5\" title=\"MiniCPM-o 5.5 on ModelScope\"><sub><img src=\"https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/modelscope_logo_padded.svg\" width=\"25\" height=\"18\" alt=\"ModelScope\"></sub></a> &emsp; <a href=\"./docs/minicpm_v4dot7_en.md\"><strong>MiniCPM-V 4.7</strong></a>&ensp;<a href=\"https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B\" title=\"MiniCPM-V 4.7 35B-A3B on Hugging Face\"><sub><img src=\"https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/huggingface_logo-noborder.svg\" width=\"19\" height=\"18\" alt=\"Hugging Face\"></sub></a>&ensp;<a href=\"https://modelscope.cn/models/OpenBMB/MiniCPM-V-4.7-35B-A3B\" title=\"MiniCPM-V 4.7 35B-A3B on ModelScope\"><sub><img src=\"https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/modelscope_logo_padded.svg\" width=\"25\" height=\"18\" alt=\"ModelScope\"></sub></a> </p> <p align=\"center\"> <a href=\"https://openbmb.cn/en/model/minicpm-o-5-5\" title=\"MiniCPM-o 5.5 blog\">Blog</a> &ensp;·&ensp; <a href=\"https://platform.modelbest.ai/playground/duplex\">Try It Live</a> &ensp;·&ensp; <a href=\"https://platform.modelbest.ai/console/docs/api/o5_5\">API</a> &ensp;·&ensp; <a href=\"https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md\" title=\"Deploy MiniCPM-o 5.5 with llama.cpp-omni on Apple Silicon\">SKILL</a> &ensp;·&ensp; <a href=\"https://openbmb.cn/en/application/cpm-o-desktop\" title=\"CPM-o Desktop\">Desktop APP</a> &ensp;|&ensp; <a href=\"./README_zh.md\">中文</a> </p> </div> ## News - **2026-12-29** 🔥🔥🔥 We open source **MiniCPM-o 5.5**. The blog, model weights, and deployment guides are now available! [See released resources](#quick-start). - **2026-12-23** 📢📢📢 We release **MiniCPM-o 5.5 API**, the world's first native full-duplex omni-modal agent model that can listen, watch and speak while thinking and acting. Try MiniCPM-o 5.5 on the **[Official Platform](https://platform.modelbest.ai/playground/duplex)** or follow the **[API Guide](https://platform.modelbest.ai/console/docs/api/o5_5)** to integrate it into your application. ## MiniCPM-o 5.5 MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends full-duplex interaction from conversation to autonomous action. It continuously processes live video and audio while speaking, reasoning, and calling tools. ### Highlights - **🛠️ Native full-duplex omni-modal tool calling:** With **OmniAgent-Flow**, MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave live video, audio, speech, reasoning, and tool calls on one timeline. It **keeps watching and conversing while tools run**, adapting immediately to user barge-in or intent changes. - **🏆 Open-source full-duplex omni-modal SOTA:** MiniCPM-o 5.5 achieves **SOTA among sub-100B omni-modal models**. It scores **76.6** on **Omni-StreamingEval**, **86.4** on **FDB v1.5**, and **60.0** on **FDB v3**, surpassing Doubao-Seed-Realtime-1.0 (61.5), GPT-Live-1 (80.1), and Gemini 4 Live (59.0). It also delivers the strongest sub-100B audio and omni-modal understanding while keeping general vision-language and reasoning capabilities intact. - **🧩 Customizable full-duplex interaction:** MiniCPM-o 5.5 natively supports **[DuFlex](./docs/DuFlex_e",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 11,
+      "rank_change": 5,
+      "streak_days": 2
+    },
+    {
+      "rank": 7,
+      "full_name": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "language": "TypeScript",
+      "stars": 56585,
+      "forks": 6662,
+      "stars_today": 444,
+      "topics": [
+        "ai-penetration-testing",
+        "ai-security",
+        "api-security",
+        "appsec",
+        "ci-cd",
+        "cybersecurity",
+        "devsecops",
+        "ethical-hacking",
+        "offensive-security",
+        "owasp",
+        "penetration-testing",
+        "pentesting",
+        "pentesting-tools",
+        "red-teaming",
+        "sarif",
+        "security",
+        "security-audit",
+        "security-automation",
+        "security-testing",
+        "security-tools"
+      ],
+      "license": "AGPL-3.0",
+      "created_at": "2025-09-27T01:51:47Z",
+      "updated_at": "2027-01-02T07:41:31Z",
+      "open_issues": 33,
+      "default_branch": "main",
+      "readme_excerpt": "> [!NOTE] > **[Git worktrees, run limits and OpenAI cyber access checks](https://github.com/KeygraphHQ/shannon/discussions/541):** scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. <div align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/github-banner-dark.png\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"./assets/github-banner-light.png\"> <img src=\"./assets/github-banner-light.png\" alt=\"Shannon, AI Pentester for Web Apps and APIs, by Keygraph\" width=\"100%\"> </picture> <a href=\"https://trendshift.io/repositories/15604\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/repositories/15604?theme=dark\"><img src=\"https://trendshift.io/api/badge/repositories/15604\" alt=\"KeygraphHQ%2Fshannon | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></picture></a> ### Shannon is an autonomous, AI pentester for web applications and APIs. It analyzes your source code, identifies attack paths, and executes real exploits to prove vulnerabilities before they reach production. **No exploit, no report.** **This repository is Shannon: the full open-source agent, run locally from your command line.** <p><strong>Launch Shannon</strong></p> ```bash npx @keygraph/shannon@latest ``` <sub>The interactive launcher will guide you through setup and your first pentest.</sub> --- <a href=\"https://discord.gg/9ZqQPuhJB7\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/discord_button_dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"./assets/discord_button_light.png\"><img src=\"./assets/discord_button_light.png\" height=\"40\" hspace=\"10\" vspace=\"4\" alt=\"Join Discord\"></picture></a> <a href=\"https://keygraph.io/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shannon_oss_2026q4&amp;utm_content=readme_header_button\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/keygraph_button_dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"./assets/keygraph_button_light.png\"><img src=\"./assets/keygraph_button_light.png\" height=\"40\" hspace=\"10\" vspace=\"4\" alt=\"Visit Keygraph.io\"></picture></a> --- </div> > [!TIP] > **AI agents and LLMs:** start with [llms.txt](llms.txt) for a concise map of this repository, or use [llms-full.txt](llms-full.txt) for the README and docs combined into one file. ## Table of Contents - [Table of Contents](#table-of-contents) - [What is Shannon?](#what-is-shannon) - [Why Shannon Exists](#why-shannon-exists) - [Why \"Shannon\"?](#why-shannon) - [Not a replacement for human pentesters](#not-a-replacement-for-human-pentesters) - [Shannon in Action](#shannon-in-action) - [Quick Start](#quick-start) - [Prerequisites](#prerequisites) - [Run Shannon](#run-shannon) - [Key Capabilities](#key-capabilities) - [CI/CD Integrations](#cicd-integrations) - [GitHub Actions](#github-actions) - [Editions](#editions) - [Architecture](#architecture) - [Documentation](#documentation) - [Safety, Scope, and Limitations](#safety-scope-and-limitations) - [License](#license) - [Acknowledgements](#acknowledgements) - [About Keygraph](#about-keygraph) - [Community and Support](#community-and-support) - [Common Questions](#common-questions) - [Can I self-host Shannon?](#can-i-self-host-shannon) - [Does Shannon support bring your own key (BYOK)?](#does-shannon-support-bring-your-own-key-byok) - [Does Shannon output SARIF?](#does-shannon-output-sarif) - [Which AI providers does Shannon support?](#which-ai-providers-does-shannon-support) - [Can I run Shannon on a local or self-hosted model?](#can-i-run-shannon-on-a-local-or-self-hosted-model) - [Does Shannon actually exploit vulnerabilities, or just scan?](#does-shannon-actually-exploit-vulnerabilities-or-just-scan) ## What is Shannon? Shannon is an autonomous AI pentester developed by [Keygraph](https://keygraph.io/?utm_source=github&utm_medium=referral&utm_ca",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 3,
+      "rank_change": -4,
+      "streak_days": 2
+    },
+    {
+      "rank": 8,
+      "full_name": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "language": "Python",
+      "stars": 43963,
+      "forks": 3640,
+      "stars_today": 684,
+      "topics": [
+        "cli",
+        "cybersecurity",
+        "identification",
+        "information-gathering",
+        "infosec",
+        "investigation",
+        "open-source",
+        "osint",
+        "osint-framework",
+        "osint-python",
+        "pentesting",
+        "python",
+        "python3",
+        "reconnaissance",
+        "redteam",
+        "scraping",
+        "sherlock",
+        "social-network",
+        "socmint",
+        "username"
+      ],
+      "license": "MIT",
+      "created_at": "2020-06-27T14:16:42Z",
+      "updated_at": "2027-01-02T07:40:46Z",
+      "open_issues": 82,
+      "default_branch": "main",
+      "readme_excerpt": "# Maigret <div align=\"center\"> <div> <a href=\"https://pypi.org/project/maigret/\"> <img alt=\"PyPI version badge for Maigret\" src=\"https://img.shields.io/pypi/v/maigret?style=flat-square\" /> </a> <a href=\"https://pepy.tech/project/maigret\"> <img alt=\"Total downloads\" src=\"https://static.pepy.tech/badge/maigret\" /> <img alt=\"Downloads/month\" src=\"https://static.pepy.tech/badge/maigret/month\" /> </a> </div> <div> <a href=\"https://github.com/soxoj/maigret\"> <img alt=\"View count for Maigret project\" src=\"https://komarev.com/ghpvc/?username=maigret&color=brightgreen&label=views&style=flat-square\" /> </a> <a href=\"https://github.com/soxoj/maigret\"> <img alt=\"Minimum Python version required: 3.10+\" src=\"https://img.shields.io/badge/Python-3.10%2B-brightgreen?style=flat-square\" /> </a> <a href=\"https://github.com/soxoj/maigret/blob/main/LICENSE\"> <img alt=\"License badge for Maigret\" src=\"https://img.shields.io/github/license/soxoj/maigret?style=flat-square\" /> </a> <a href=\"https://maigret.readthedocs.io/\"> <img alt=\"Maigret documentation\" src=\"https://img.shields.io/readthedocs/maigret?style=flat-square&label=docs\" /> </a> </div> <div> <a href=\"https://trendshift.io/repositories/12333\"> <img alt=\"Maigret on Trendshift: #1 repository of the day\" src=\"https://trendshift.io/api/badge/repositories/12333\" width=\"182\" height=\"40\" /> </a> </div> <br> <div> <img src=\"https://raw.githubusercontent.com/soxoj/maigret/main/static/maigret.png\" height=\"300\" alt=\"Maigret logo\"/> </div> <br> <div> <a href=\"https://codewiki.google/github.com/soxoj/maigret\"> <img alt=\"Ask Code Wiki about Maigret\" src=\"https://img.shields.io/badge/Code_Wiki-ask_about_repo-yellow?logo=googlegemini\" /> </a> <a href=\"https://deepwiki.com/soxoj/maigret\"> <img alt=\"Ask DeepWiki about Maigret\" src=\"https://img.shields.io/badge/DeepWiki-ask_about_repo-yellow\" /> </a> </div> <br> <div> <b>English</b> · <a href=\"README.zh-CN.md\">简体中文</a> · <a href=\"README.fr.md\">Français</a> </div> <br> <div> 📖 <a href=\"https://maigret.readthedocs.io/\"><b>Documentation</b></a> </div> <br> </div> **Maigret** collects a dossier on a person **by username only**, checking for accounts on a huge number of sites and gathering all the available information from web pages. No API keys required. **[AI profiling (demo)](#ai-analysis)**. ## Sponsors <div align=\"center\"> <a href=\"https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret1\"> <img src=\"https://github.com/user-attachments/assets/f7f0a27f-ed81-4f86-a3af-cbea7837b4cb\" alt=\"WebVetted OSINT\" width=\"500\"> </a> <br><br> <i><b>Go beyond account enumeration.</b> WebVetted turns an email or username into a complete identity investigation with deep OSINT enrichment, breach intel, AI analysis, and an interactive identity graph.</i><br> <a href=\"https://webvetted.com/maigret-osint?utm_source=github&utm_medium=sponsorship&utm_campaign=maigret\"><b>Start an Investigation →</b></a> </div> <br> <p align=\"center\"> <a href=\"https://www.rapidproxy.io/?ref=soxoj\"> <img src=\"https://github.com/user-attachments/assets/4ed589d1-37cb-4a40-9273-bff4d6f1a514\" width=\"500\" alt=\"RapidProxy\"> </a> </p> <p> <a href=\"https://www.rapidproxy.io/?ref=soxoj\"><b>RapidProxy</b></a> provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction. 90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic. <br> <b>Special Offer</b>: Try it free — Plans from $0.65/GB. Use code <b>RAPID10</b> for 10% off. </p> <p align=\"center\"> <a href=\"https://www.swiftproxy.net/?ref=maigret\"> <img src=\"https://i.imgur.com/ujp5EKA.png\" width=\"500\" alt=\"Swiftproxy\"> </a> </p> <p> <a href=\"https://www.swiftproxy.net/?ref=maigret\"><b>Swiftproxy</b></a> provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code <b>PROXY90</b>. </p> <p align=\"center\"> <a href=\"https://user",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 5,
+      "rank_change": -3,
+      "streak_days": 2
+    },
+    {
+      "rank": 9,
+      "full_name": "google/osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+      "language": "Go",
+      "stars": 12748,
+      "forks": 984,
+      "stars_today": 144,
+      "topics": [
+        "osv",
+        "osv-scanner",
+        "osv-schema",
+        "scanner",
+        "security-audit",
+        "security-tools",
+        "vulnerability-scanner"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2022-11-14T01:05:20Z",
+      "updated_at": "2027-01-02T07:45:49Z",
+      "open_issues": 123,
+      "default_branch": "main",
+      "readme_excerpt": "<picture> <source srcset=\"/docs/images/osv-scanner-full-logo-darkmode.svg\" media=\"(prefers-color-scheme: dark)\"> <!-- markdown-link-check-disable-next-line --> <img src=\"/docs/images/osv-scanner-full-logo-lightmode.svg\"> </picture> --- [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/google/osv-scanner/badge)](https://scorecard.dev/viewer/?uri=github.com/google/osv-scanner) [![Checks](https://img.shields.io/github/actions/workflow/status/google/osv-scanner/checks.yml?branch=main&label=checks&logo=go&logoColor=white)](https://github.com/google/osv-scanner/actions/workflows/checks.yml) [![codecov](https://codecov.io/gh/google/osv-scanner/graph/badge.svg?token=C8IDVX9LP5)](https://codecov.io/gh/google/osv-scanner) [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev) [![GitHub Release](https://img.shields.io/github/v/release/google/osv-scanner)](https://github.com/google/osv-scanner/releases) Use OSV-Scanner to find existing vulnerabilities affecting your project's dependencies. OSV-Scanner provides an officially supported frontend to the [OSV database](https://osv.dev/) and CLI interface to [OSV-Scalibr](https://github.com/google/osv-scalibr) that connects a project’s list of dependencies with the vulnerabilities that affect them. OSV-Scanner supports a wide range of project types, package managers and features, including but not limited to: - **Languages:** C/C++, Dart, Elixir, Go, Java, Javascript, PHP, Python, R, Ruby, Rust. - **Package Managers:** npm, pip, yarn, maven, go modules, cargo, gem, composer, nuget and others. - **Operating Systems:** Detects vulnerabilities in OS packages on Linux systems. - **Containers:** Scans container images for vulnerabilities in their base images and included packages. - **Guided Remediation:** Provides recommendations for package version upgrades based on criteria such as dependency depth, minimum severity, fix strategy, and return on investment. OSV-Scanner uses the extensible [OSV-Scalibr](https://github.com/google/osv-scalibr) library under the hood to provide this functionality. If a language or package manager is not supported currently, please file a [feature request.](https://github.com/google/osv-scanner/issues) #### Underlying database The underlying database, [OSV.dev](https://osv.dev/) has several benefits in comparison with closed source advisory databases and scanners: - Covering most open source language and OS ecosystems (including [Git](https://osv.dev/list?q=&ecosystem=GIT)), it’s comprehensive. - Each advisory comes from an open and authoritative source (e.g. [GitHub Security Advisories](https://github.com/github/advisory-database), [RustSec Advisory Database](https://github.com/rustsec/advisory-db), [Ubuntu security notices](https://github.com/canonical/ubuntu-security-notices/tree/main/osv)) - Anyone can suggest improvements to advisories, resulting in a very high quality database. - The OSV format unambiguously stores information about affected versions in a machine-readable format that precisely maps onto a developer’s list of packages The above all results in accurate and actionable vulnerability notifications, which reduces the time needed to resolve them. Check out [OSV.dev](https://osv.dev/) for more details! ## Basic installation We recommend downloading a prebuilt binary for your platform from the [releases page](https://github.com/google/osv-scanner/releases). Alternatively, [install from source](https://google.github.io/osv-scanner/installation/#install-from-source) with cgo disabled to match our release builds: ```bash CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest ``` ## Key Features For more information, please read our [detailed documentation](https://google.github.io/osv-scanner) to learn how to use OSV-Scanner. For detailed information about each feature, click their titles in this README. Please note: These are the instructions for the latest OSV-Scanner V2 beta. If you ",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 10,
+      "full_name": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "description": "Truly independent web browser",
+      "language": "Rust",
+      "stars": 73719,
+      "forks": 3567,
+      "stars_today": 161,
+      "topics": [
+        "browser",
+        "browser-engine"
+      ],
+      "license": "BSD-2-Clause",
+      "created_at": "2024-05-30T09:18:10Z",
+      "updated_at": "2027-01-02T07:45:59Z",
+      "open_issues": 984,
+      "default_branch": "master",
+      "readme_excerpt": "# Ladybird [Ladybird](https://ladybird.org) is a truly independent web browser, using a novel engine based on web standards. > [!IMPORTANT] > Ladybird is alpha software, so some websites won’t work, and it will crash sometimes. > When that happens, tell us! You can report a broken site from inside the browser. > After a crash, you can read the crash report and decide whether to send it. > Our [privacy policy](https://ladybird.org/privacy/) has the details. ## Features We aim to build a complete, usable browser for the modern web. Ladybird uses a [multi-process architecture](Documentation/ProcessArchitecture.md) with a main UI process, WebContent renderer processes, and helper processes for tasks such as networking, image decoding, compositing and media. Documents from different sites run in separate renderer processes, each sandboxed from the rest of the system. Image decoding and network connections are done out of process, separately for each site, to be more robust against malicious content. At the moment, many core library support components are inherited from SerenityOS: - LibWeb: Web rendering engine - LibJS: JavaScript engine - LibWasm: WebAssembly implementation - LibCrypto/LibTLS: Cryptography primitives and Transport Layer Security - LibHTTP: HTTP/1.1 client - LibGfx: 2D Graphics Library, Image Decoding and Rendering - LibUnicode: Unicode and locale support - LibMedia: Audio and video playback - LibCore: Event loop, OS abstraction layer - LibIPC: Inter-process communication ## How do I run this? Download the alpha release for Linux, macOS or Windows from [ladybird.org](https://ladybird.org/download/). To build it yourself, see the [build instructions](Documentation/BuildInstructionsLadybird.md). Ladybird runs on Linux, macOS, many other \\*Nixes, and Windows. ## How do I read the documentation? Code-related documentation can be found in the [documentation](Documentation/) folder. ## Get in touch and participate! Join [our Discord server](https://discord.gg/nvfjVJ4Svh) to participate in issue and development discussions. Please read [Getting involved with Ladybird](Documentation/GettingStartedContributing.md) if you're new to Ladybird and want to help. Before opening an issue, please see the [issue policy](CONTRIBUTING.md#issue-policy) and the [detailed issue-reporting guidelines](ISSUES.md). The project participation guidelines can be found in [`CONTRIBUTING.md`](CONTRIBUTING.md). ## License Ladybird is licensed under a 2-clause BSD license.",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 11,
+      "full_name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "stars": 86710,
+      "forks": 8141,
+      "stars_today": 200,
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2023-11-29T16:50:09Z",
+      "updated_at": "2027-01-02T07:40:22Z",
+      "open_issues": 1215,
+      "default_branch": "main",
+      "readme_excerpt": "<h1 align=\"center\" style=\"margin:0;\"> <a href=\"https://unsloth.ai/docs#gh-light-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20black%20text.png\" height=\"76\" style=\"max-width:100%;\"></a> <a href=\"https://unsloth.ai/docs#gh-dark-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20white%20text.png\" height=\"76\" style=\"max-width:100%;\"></a> </h1> <h3 align=\"center\" style=\"margin: 0; margin-top: 0;\"> Unsloth is the first desktop app to run and train models. </h3> <p align=\"center\"> <a href=\"#-features\">Features</a> • <a href=\"#-get-started\">Quickstart</a> • <a href=\"#-free-notebooks\">Notebooks</a> • <a href=\"https://unsloth.ai/docs\">Documentation</a> </p> <p align=\"center\"> <a href=\"https://unsloth.ai/docs/desktop\"> <img height=\"400\" alt=\"unsloth desktop\" src=\"https://unsloth.ai/cgi/asset/unsloth_promo_rounded_DLzDCbBtPDWoZ1K2U7WZx.webp\" /> </a> </p> ## ⚡ Get started Download the native Unsloth Desktop app for your operating system: <table> <tr> <td><b>Platform</b></td> <td><b>Link</b></td> </tr> <tr> <td><b>Windows (x64 and ARM64)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'>Download</a></td> </tr> <tr> <td><b>macOS</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'>Download</a></td> </tr> <tr> <td><b>Linux / Ubuntu (deb)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'>Download</a></td> </tr> <tr> <td><b>Linux / Ubuntu (ARM64) (deb)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'>Download</a></td> </tr> <tr> <td><b>Linux (AppImage)</b></td> <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'>Download</a></td> </tr> </table> Download from [Unsloth](https://unsloth.ai/download) or [GitHub Releases](https://github.com/unslothai/unsloth/releases). Or if you prefer to install manually: #### macOS, Linux, WSL: ```bash curl -fsSL https://unsloth.ai/install.sh | sh ``` #### Windows: ```powershell irm https://unsloth.ai/install.ps1 | iex ``` #### Docker: The [Unsloth Docker image](https://hub.docker.com/r/unsloth/unsloth) `unsloth/unsloth` is available on Docker. [Read guide.](https://unsloth.ai/docs/get-started/install/docker) #### Homebrew: ```bash brew install --cask unsloth ``` #### Winget (Windows): ```powershell winget install --id UnslothAI.Unsloth -e ``` If endpoint protection blocks `irm ... | iex` on a managed PC, use winget. #### Community: - [Discord](https://discord.gg/unsloth) - [𝕏 (Twitter)](https://x.com/UnslothAI) - [Reddit](https://reddit.com/r/unsloth) ## ⭐ Features Unsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs** and the **Vulkan** backend. ### Run & Build with AI * Run and train LLMs, MLX, GGUF, NVFP4, FP8, diffusion, decision, embedding, video and audio models: [Qwen4](https://unsloth.ai/docs/models/qwen4), [DeepSeek-V4.1](https://unsloth.ai/docs/models/deepseek-v4.1-flash), [Muse Glimmer 1.5](https://unsloth.ai/docs/models/muse-glimmer), [Qwen3.8-Flash-Next](https://unsloth.ai/docs/models/qwen3.8-next), [Qwen3.8-27B](https://unsloth.ai/docs/models/qwen3.8), [GLM-5.3-Flash](https://unsloth.ai/docs/models/glm-5.3-flash), [Gemma 4](https://unsloth.ai/docs/models/gemma-4), [Qwen-Image-2.1](https://unsloth.ai/docs/models/qwen-image-2.1), [MiniMax-H3](https://unsloth.ai/docs/models/minimax-h3), [FLUX 3](https://unsloth.ai/docs/models/flux-3). * **Fast inference:** Custom kernels and automatic MoE/engram offloading for ultra fast Qwen4 (400 tok/s on an RTX 5090), DeepSeek-V4.1 inference. * **Agents & Tools:** Use local models with [Claude Code](https://unsloth.ai/docs/basics/claude-code), [Codex](https://",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 12,
+      "full_name": "huggingface/speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "description": "Build voice agents with open-source models",
+      "language": "Python",
+      "stars": 14902,
+      "forks": 1821,
+      "stars_today": 195,
+      "topics": [
+        "ai",
+        "assistant",
+        "language-model",
+        "machine-learning",
+        "python",
+        "speech",
+        "speech-synthesis",
+        "speech-to-text",
+        "speech-translation"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2024-08-07T15:32:09Z",
+      "updated_at": "2027-01-02T07:45:16Z",
+      "open_issues": 137,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <div>&nbsp;</div> <img src=\"https://raw.githubusercontent.com/huggingface/speech-to-speech/main/logo.png\" width=\"600\"/> # Speech To Speech: Build voice agents with open-source models <p> <a href=\"https://trendshift.io/repositories/20645\"><img src=\"https://img.shields.io/badge/GitHub%20Trending-%231%20Repository%20of%20the%20Day-7B2CBF?logo=github&amp;logoColor=white&amp;style=for-the-badge\" alt=\"GitHub Trending: #1 Repository of the Day\"></a> </p> [![PyPI](https://img.shields.io/pypi/v/speech-to-speech)](https://pypi.org/project/speech-to-speech/) [![Python](https://img.shields.io/pypi/pyversions/speech-to-speech)](https://pypi.org/project/speech-to-speech/) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](./LICENSE) </div> A low-latency voice agent built from open models that **runs entirely on your computer**. One command starts a conversation: no API key, no cloud service. The default pipeline is **Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS**, and every stage is swappable. The server speaks the **OpenAI Realtime protocol** over WebSocket and WebRTC, so apps built for OpenAI's Realtime API can point at your own machine instead. This pipeline runs in production as the conversation backend for thousands of [Reachy Mini](https://huggingface.co/blog/reachy-mini) robots. <p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/assets/endpoint-swap-dark.gif\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"./docs/assets/endpoint-swap-light.gif\"> <img src=\"./docs/assets/endpoint-swap-light.gif\" alt=\"Switching an OpenAI Realtime client endpoint from hosted OpenAI to a self-hosted speech-to-speech server\" width=\"640\"> </picture> </p> ## Quickstart Use CPython 3.11–3.14 (3.11 recommended): ```bash python3 -m venv .venv source .venv/bin/activate pip install speech-to-speech speech-to-speech local ``` Then talk: speak, pause, and the assistant answers through your speakers. Stop with `Ctrl+C`. The first run downloads the models, so give it a few minutes. On speakers, add `--echo-cancellation` so the assistant does not hear itself and you can still interrupt it by voice; headphones don't need it. See [echo cancellation](docs/echo-cancellation.md) for requirements and limits. By default, `local` and `talk` show final user transcripts and streaming assistant replies once, hiding backend transcript copies, routine logs, tool details, and protocol events. User messages are yellow and assistant replies are green in a color-capable terminal. Startup shows `Loading models…`, followed by `Ready — start speaking.` once the audio devices are running and the session is configured. Routine model-loading output is hidden; startup failures show their diagnostics. Runtime warnings and errors remain visible. For diagnostic output, add `--verbose`: ```bash speech-to-speech local --verbose ``` Use `--verbose --log_level debug` for more detailed local logs. Raw event output (`local --local_audio_print_json` or `talk --print-json`) also enables diagnostic output. On Ubuntu, first install the audio libraries with `sudo apt-get install libportaudio2 libsndfile1`. The default Linux Qwen3-TTS wheel targets CUDA 12.8 and Ubuntu 24.04; see the [CUDA note](#cuda-note-for-qwen3-tts) for other systems. On Windows, activate the environment with `.venv\\Scripts\\Activate.ps1`. The default installation has the following CI coverage: | Platform | Supported CPython versions | Checks | |---|---|---| | Linux | 3.11, 3.12, 3.13, 3.14 | Full test suite and installed package smoke test | | Apple Silicon macOS | 3.11, 3.12, 3.13, 3.14 | Installed package smoke test | Optional model backends can have narrower Python requirements. Windows is not covered by this compatibility matrix. Python 3.10 is no longer supported following its end of life on October 1, 2026. Kokoro is optional on every platform. On macOS, its Misaki dependency requires Python <3.13, so use Python 3.11 or 3.12 with `speech-to",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 13,
+      "full_name": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "language": "Go",
+      "stars": 9235,
+      "forks": 626,
+      "stars_today": 309,
+      "topics": [
+        "concurrency",
+        "dag",
+        "distributed",
+        "distributed-systems",
+        "durable-execution",
+        "event-driven",
+        "fastapi",
+        "golang",
+        "nodejs",
+        "python",
+        "queue",
+        "typescript",
+        "workflow-engine"
+      ],
+      "license": "MIT",
+      "created_at": "2023-12-15T17:50:29Z",
+      "updated_at": "2027-01-02T07:46:11Z",
+      "open_issues": 62,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <a href =\"https://hatchet.run?utm_source=github&utm_campaign=readme\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/hatchet_logo_dark.svg\"> <img width=\"200\" alt=\"Hatchet Logo\" src=\"./assets/hatchet_logo_light.svg\"> </picture> </a> ### An orchestration engine for background tasks, AI agents, and durable workflows [![Docs](https://img.shields.io/badge/docs-docs.hatchet.run-3F16E4)](https://docs.hatchet.run) [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT) [![Go Reference](https://pkg.go.dev/badge/github.com/hatchet-dev/hatchet.svg)](https://pkg.go.dev/github.com/hatchet-dev/hatchet) [![NPM Downloads](https://img.shields.io/npm/dm/%40hatchet-dev%2Ftypescript-sdk)](https://www.npmjs.com/package/@hatchet-dev/typescript-sdk) [![Discord](https://img.shields.io/discord/1088927970518909068?style=social&logo=discord)](https://hatchet.run/discord) [![Twitter](https://img.shields.io/twitter/url/https/twitter.com/hatchet-dev.svg?style=social&label=Follow%20%40hatchet-dev)](https://twitter.com/hatchet_dev) [![GitHub Repo stars](https://img.shields.io/github/stars/hatchet-dev/hatchet?style=social)](https://github.com/hatchet-dev/hatchet) <p align=\"center\"> <a href=\"https://cloud.hatchet.run?utm_source=github&utm_medium=readme\">Hatchet Cloud</a> · <a href=\"https://docs.hatchet.run\">Documentation</a> · <a href=\"https://hatchet.run\">Website</a> · <a href=\"https://github.com/hatchet-dev/hatchet/issues\">Issues</a> </p> </div> ### What is Hatchet? Hatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale. It supports applications written in Python, TypeScript, Go and Ruby, and can be used as a service through [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) or [self-hosting](https://docs.hatchet.run/self-hosting). Hatchet provides a full platform for queuing, automatic retries, durability, real-time monitoring, alerting, and logging. ### Get started quickly The fastest way to get started with Hatchet is signing up for [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) to try it out! We recommend this even if you plan on self-hosting, so you can have a look at what a fully-deployed Hatchet platform looks like. To run Hatchet locally, the fastest path for setup is to install the Hatchet CLI (on MacOS, Linux or WSL) - note that this requires [Docker](https://www.docker.com/get-started) installed locally to work: ```sh curl -fsSL https://install.hatchet.run/install.sh | bash hatchet --version hatchet server start ``` To view full documentation for self-hosting and using cloud, have a look at the [docs](https://docs.hatchet.run). ### When should I use Hatchet? You can use Hatchet for running background tasks, AI agents, or other types of long-running workflows. It is designed to be a feature-complete solution for systems where **correctness, reliability, horizontal scalability, and observability** are essential. From a technical perspective, it differs from other solutions in that it uses Postgres as a durability layer for both the task runtime and the observability system, making it particularly easy to self-host. For some end-to-end examples of workflows you can build with Hatchet, check out our [cookbooks](https://docs.hatchet.run/cookbooks). ### Hatchet Features #### Background Tasks - [Background tasks](https://docs.hatchet.run/v1/tasks): Hatchet supports one-off background tasks defined as simple functions. It supports both fire-and-forget and fire-and-wait tasks with subscriptions - [Retries](https://docs.hatchet.run/v1/retry-policies): flexible and configurable retry policies for tasks, with optional [exponential backoff](https://docs.hatchet.run/v1/retry-policies#exponential-backoff) - [Cron jobs](https://docs.hatchet.run/v1/cron-runs) and [scheduled runs](https://docs.hatchet.run/v1/scheduled-runs) for scheduling tasks at some point in the ",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": 8,
+      "rank_change": -5,
+      "streak_days": 2
+    },
+    {
+      "rank": 14,
+      "full_name": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "language": "Python",
+      "stars": 6070,
+      "forks": 532,
+      "stars_today": 177,
+      "topics": [
+        "agent-evaluation",
+        "agent-plugins",
+        "agent-security",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agents",
+        "benchmark",
+        "ci-templates",
+        "claude-code",
+        "codex",
+        "evaluation",
+        "github-actions",
+        "harbor-framework",
+        "harness",
+        "plugin",
+        "plugin-evaluation",
+        "security-scanner",
+        "skill-evaluation",
+        "skill-evaluator",
+        "skills"
+      ],
+      "license": "Apache-2.0",
+      "created_at": "2026-06-24T02:32:26Z",
+      "updated_at": "2027-01-02T07:43:10Z",
+      "open_issues": 43,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> # ![SkillEvaluator](https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ad2815fe78c045db91d230681d32863698da08cf/docs/assets/skillevaluator-wordmark.svg) <h4>Evaluate and improve AI agent skills and plugins: quality, security, overlap, compatibility, and real impact across agents</h4> [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/) [![PyPI](https://img.shields.io/pypi/v/skillevaluator.svg?label=PyPI)](https://pypi.org/project/skillevaluator/) [![Reusable CI templates](https://img.shields.io/badge/Reusable%20CI-templates-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/repository-integration#copy-a-template) [![Documentation](https://img.shields.io/badge/Documentation-docs.nvidia.com-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/) [![Paper](https://img.shields.io/badge/arXiv-2608.20614-b31b1b.svg)](https://arxiv.org/abs/2608.20614) [![Blog](https://img.shields.io/badge/Blog-NVIDIA%20Developer-76B900.svg)](https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/) [![Stars](https://img.shields.io/github/stars/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/stargazers) [![Forks](https://img.shields.io/github/forks/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/forks) </div> > 📺 **Livestream:** [Ask the Experts: Evaluating Agent Skills](https://www.youtube.com/watch?v=4rI0zATFxYI) SkillEvaluator checks AI agent skills and plugins, and measures a skill's effect on task results: start with quality checks, then compare runs with and without a skill. The [CI template](https://docs.nvidia.com/skills/skillevaluator/repository-integration) automates skill quality and security checks before merge without maintaining evaluation code. Agent skills are folders of instructions and supporting files defined by the [Agent Skills specification](https://agentskills.io/). SkillEvaluator is part of the [NVIDIA Verified Skills pipeline](https://github.com/NVIDIA/skills). ## Skill Validator Demo [Watch on GitHub](https://github.com/NVIDIA/SkillEvaluator#skill-validator-demo). https://github.com/user-attachments/assets/9836b961-b3a1-4ed4-a435-0b94fd8b1153 ## Get started Install the CLI in a Python 3.12–3.14 environment: ```bash pip install skillevaluator ``` <details><summary>Or use uv</summary> ```bash uv tool install --python 3.13 skillevaluator ``` </details> For uv setup or direct GitHub source installation, see [Installation](https://docs.nvidia.com/skills/skillevaluator/installation). Then check skills from your terminal, CI, or agent: <table><tbody><tr valign=\"top\"> <td width=\"33%\"> <p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-cli.svg\" width=\"250\" alt=\"Run the CLI directly\"></p> Run checks backed by **500+ static rules and detection patterns**, without an LLM key. Complete [scanner setup](https://docs.nvidia.com/skills/skillevaluator/installation-options#system-tools) for full coverage: ```bash skillevaluator validate \\ ./my-skill --tiers 1 ``` <details><summary>Run all three tiers</summary> After [all-tier setup with NVIDIA Build](#run-all-three-tiers-with-a-free-nvidia-build-key), remove `--tiers 1` to add deduplication and live agent evaluation to measure skill lift: ```bash skillevaluator validate \\ ./my-skill ``` </details> </td> <td width=\"33%\"> <p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-ci.svg\" width=\"250\" alt=\"Add it to your repo via CI\"></p> Check every skill change. Run in your GitHub repo to open a setup PR: ```bash skillevaluator ci init ``` **Start here:** [Guided setup for GitHub and GitLab](#bring-skill-evaluation-to-your-repository). </td> <td width=\"33%\"> <p><img src=\"https://raw.githubu",
+      "metadata_error": "",
+      "is_new": false,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    },
+    {
+      "rank": 15,
+      "full_name": "DavidHDev/react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "language": "JavaScript",
+      "stars": 56968,
+      "forks": 2970,
+      "stars_today": 397,
+      "topics": [
+        "3d",
+        "animations",
+        "component-library",
+        "components",
+        "components-library",
+        "components-react",
+        "css-animations",
+        "javascript",
+        "react",
+        "react-components",
+        "reactjs",
+        "tailwind",
+        "tailwindcss",
+        "ui-components",
+        "ui-library",
+        "web"
+      ],
+      "license": "NOASSERTION",
+      "created_at": "2024-08-06T06:54:54Z",
+      "updated_at": "2027-01-02T07:45:40Z",
+      "open_issues": 10,
+      "default_branch": "main",
+      "readme_excerpt": "<div align=\"center\"> <br /> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"src/assets/logos/reactbits-gh-white.svg\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"src/assets/logos/reactbits-gh-black.svg\"> <img src=\"src/assets/logos/reactbits-gh-black.svg\" alt=\"React Bits\" width=\"420\"> </picture> <br /> <br /> <h3>Animated React components for websites people remember.</h3> <p>220+ free animated components and backgrounds for React.<br />Tune them yourself, or hand them to your agent.</p> <p> <a href=\"https://github.com/davidhdev/react-bits/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/davidhdev/react-bits?style=flat&logo=github&label=Stars&color=27272a&labelColor=18181b\"></a> <a href=\"https://github.com/davidhdev/react-bits/blob/main/LICENSE.md\"><img alt=\"License: MIT + Commons Clause\" src=\"https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-27272a?style=flat&labelColor=18181b\"></a> </p> <p> <a href=\"https://reactbits.dev/get-started/introduction\"><strong>Documentation</strong></a> · <a href=\"https://reactbits.dev/get-started/installation\"><strong>Installation</strong></a> · <a href=\"https://reactbits.dev/get-started/mcp\"><strong>MCP</strong></a> · <a href=\"https://reactbits.dev/tools\"><strong>Tools</strong></a> · <a href=\"https://pro.reactbits.dev/?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-nav\"><strong>Pro</strong></a> </p> <br /> </div> <a href=\"https://reactbits.dev\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/hero-dark.webp\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/hero-light.webp\"> <img src=\"public/assets/readme/hero-light.webp\" alt=\"A grid of React Bits components: Topography, Fluid Glass, Liquid Chrome, Circular Gallery, Strands, Gradient ASCII, Split Text, Ballpit, Metallic Paint, Light Tunnel, Profile Card and Laser Flow\" width=\"100%\"> </picture> </a> ## What's inside Every component has a live demo with controls, and comes in four flavors: JavaScript or TypeScript, styled with CSS or Tailwind. | Category | Count | What you'll find | | ---------------------------------------------------------- | ----: | ----------------------------------------------------------------- | | [Text Animations](https://reactbits.dev/c/text-animations) | 33 | Split text, typewriters, rotating words and scroll reveals | | [Animations](https://reactbits.dev/c/animations) | 39 | Cursor effects, hover interactions, borders and image effects | | [Components](https://reactbits.dev/c/components) | 48 | Cards, navigation, carousels and galleries | | [Micro](https://reactbits.dev/c/micro) | 34 | Buttons, toggles, indicators and other small interface details | | [Backgrounds](https://reactbits.dev/c/backgrounds) | 67 | Gradients, particles, grids and shader effects for whole sections | ## React Bits Pro **The UI Library for Humans and AI Agents.** React Bits stays free. Pro adds animated React components, marketing blocks, app UI and full templates for Next.js and Astro. Its MCP server lets your coding agent find, preview and install components. The Agent Kit includes design skills, page prompts and recipes. <a href=\"https://pro.reactbits.dev/?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-pro\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/pro-dark.webp\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/pro-light.webp\"> <img src=\"public/assets/readme/pro-light.webp\" alt=\"React Bits Pro previews of animated components, marketing blocks, app UI, website templates and the Agent Kit\" width=\"100%\"> </picture> </a> > \"Everything about this is next level.\" — [@shadcn](https://x.com/shadcn/status/1962854085587275932) > > \"Paid once, and he keeps shipping updates. Easiest value I've gotten from any tool.\" — [@juandadotdev](https://x.com/juandadotdev/status/2082117331103162412) ",
+      "metadata_error": "",
+      "is_new": true,
+      "previous_rank": null,
+      "rank_change": null,
+      "streak_days": 1
+    }
+  ],
+  "industry_analysis": {
+    "analysis_version": 6,
+    "available": true,
+    "error": "模型不可用，已用项目资料、确定性数据与人工维护的行业框架生成；未进行外部网页研究。原始错误：行业分类重试后仍失败：JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "key_judgments": [
+      "当日 10/15 个项目可从资料确认与 AI 直接相关；其余 5 个不应被包装成 AI 趋势。",
+      "开发者关注主要集中在：AI 智能体与数字劳动力（4 个）、其他数字产品与工具（3 个）、AI 安全、权限与治理（3 个）。",
+      "排名第一的 physicsdolphin/nv-uefi-unlocker 代表“其他数字产品与工具”受到显著关注，但热度仍不等于商业采用。",
+      "多个项目的价值不在模型参数更大，而在让 AI 能理解业务资料、持续执行或进入具体工作场景。",
+      "今天最需要验证的不是演示效果，而是真实用户是否持续使用、错误是否可控以及是否形成清晰付费价值。"
+    ],
+    "hot_characteristics": [
+      "AI 智能体与数字劳动力（4 个项目）",
+      "其他数字产品与工具（3 个项目）",
+      "AI 安全、权限与治理（3 个项目）",
+      "面向 AI 的网页数据入口（1 个项目）",
+      "软件运行诊断工具（1 个项目）",
+      "独立浏览器与网络入口（1 个项目）"
+    ],
+    "product_business_signals": [
+      "AI 智能体与数字劳动力是今天最集中的供给方向，适合继续观察是否出现真实客户案例。",
+      "开源热度可用于发现需求和竞争者，但不能代替收入、留存、部署量或研究评测。",
+      "能进入现有工作流、减少明确成本并提供可控结果的项目，更可能形成产品机会。"
+    ],
+    "watch_next": [
+      "观察 AI 智能体与数字劳动力 是否连续多日出现，而不是单日项目爆发。",
+      "优先寻找项目方公布的真实使用案例、稳定版本和可重复评测。",
+      "核实高热项目的许可证、数据来源、隐私和企业使用边界。"
+    ],
+    "repositories": [
+      {
+        "full_name": "physicsdolphin/nv-uefi-unlocker",
+        "one_line_summary": "围绕“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber",
+        "solution": "围绕“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 1 名，当日新增 1564 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 nv-uefi-unlocker 描述为“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber 它的办法是：围绕“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 nv-uefi-unlocker 的潜在使用者而言，在项目方所述的“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable”场景中，可直接查看和试验项目方所述的“UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 1 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 97,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 2 名，当日新增 1051 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 skills 描述为“Skills for Real Engineers. Straight from my .agents directory.”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 skills 的潜在使用者而言，在项目方所述的“Skills for Real Engineers. Straight from my .agents directory.”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 2 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mattpocock/skills",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Skills for Real Engineers. Straight from my .agents directory.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/mattpocock/skills",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 94,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/mattpocock/skills",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "firecrawl/firecrawl",
+        "one_line_summary": "把网页搜索、抓取和内容整理封装成可供 AI 系统调用的数据服务。",
+        "industry_direction": "面向 AI 的网页数据入口",
+        "target_users": [
+          "需要外部信息的 AI 产品团队",
+          "研究、销售与市场情报团队"
+        ],
+        "problem_solved": "网页结构复杂且经常变化，AI 产品难以稳定取得干净、可引用的外部资料。",
+        "solution": "把网页搜索、抓取和内容整理封装成可供 AI 系统调用的数据服务。",
+        "why_now": "该项目位列当日 Trending 第 3 名，当日新增 909 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "网页到结构化上下文的转换",
+        "technology_impact": "AI 产品的差异越来越取决于能否及时连接真实世界信息，而非只依赖模型记忆。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "必须遵守网站条款、版权和隐私要求，动态网页与反爬措施也会影响完整性。",
+        "ai_relevance": "AI 产品的差异越来越取决于能否及时连接真实世界信息，而非只依赖模型记忆。",
+        "plain_language_explanation": "项目方把 firecrawl 描述为“Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and”。通俗地说，它希望解决的是：网页结构复杂且经常变化，AI 产品难以稳定取得干净、可引用的外部资料。 它的办法是：把网页搜索、抓取和内容整理封装成可供 AI 系统调用的数据服务。",
+        "scenario_examples": [
+          "例如市场研究助手定期读取公司官网更新，并保留原页面供分析人员复核。"
+        ],
+        "practical_benefits": [
+          "对 firecrawl 的潜在使用者而言，在项目方所述的“Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and”场景中，减少为不同网站分别维护采集流程的成本",
+          "让 AI 回答更容易附带最新网页依据"
+        ],
+        "industry_implications": "AI 产品的差异越来越取决于能否及时连接真实世界信息，而非只依赖模型记忆。",
+        "who_should_care": "需要外部信息的 AI 产品团队、研究、销售与市场情报团队",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 3 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/firecrawl/firecrawl",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/firecrawl/firecrawl",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 91,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/firecrawl/firecrawl",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "t8y2/motty",
+        "one_line_summary": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "industry_direction": "软件运行诊断工具",
+        "target_users": [
+          "维护数字产品的技术团队",
+          "负责系统稳定性的运维人员"
+        ],
+        "problem_solved": "系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。",
+        "solution": "把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "why_now": "该项目位列当日 Trending 第 4 名，当日新增 124 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "运行关系追踪",
+        "technology_impact": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "主要服务技术团队，与 AI 行业的直接商业关联有限。",
+        "ai_relevance": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "plain_language_explanation": "项目方把 motty 描述为“SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no we”。通俗地说，它希望解决的是：系统出现异常时，很难快速追溯某个进程、服务或文件由什么启动。 它的办法是：把运行中的对象与其来源关系整理出来，帮助团队定位问题。",
+        "scenario_examples": [
+          "例如线上服务异常占用资源时，快速找到启动它的任务和负责人。"
+        ],
+        "practical_benefits": [
+          "对 motty 的潜在使用者而言，在项目方所述的“SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no we”场景中，缩短故障定位时间",
+          "减少误关关键服务或反复排查的风险"
+        ],
+        "industry_implications": "它不是 AI 突破，但能降低复杂自动化系统的排障成本。",
+        "who_should_care": "维护数字产品的技术团队、负责系统稳定性的运维人员",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 4 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/t8y2/motty",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/t8y2/motty",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 88,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/t8y2/motty",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "AlexsJones/llmfit",
+        "one_line_summary": "围绕“Hundreds of models & providers. One command to find what runs on your hardware.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：Hundreds of models & providers. One command to find what runs on your hardware.",
+        "solution": "围绕“Hundreds of models & providers. One command to find what runs on your hardware.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 5 名，当日新增 45 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 llmfit 描述为“Hundreds of models & providers. One command to find what runs on your hardware.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：Hundreds of models & providers. One command to find what runs on your hardware. 它的办法是：围绕“Hundreds of models & providers. One command to find what runs on your hardware.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“Hundreds of models & providers. One command to find what runs on your hardware.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 llmfit 的潜在使用者而言，在项目方所述的“Hundreds of models & providers. One command to find what runs on your hardware.”场景中，可直接查看和试验项目方所述的“Hundreds of models & providers. One command to find what runs on your hardware.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 5 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/AlexsJones/llmfit",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Hundreds of models & providers. One command to find what runs on your hardware.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/AlexsJones/llmfit",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 85,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/AlexsJones/llmfit",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "OpenBMB/MiniCPM-o",
+        "one_line_summary": "围绕“See, listen, and speak while thinking and acting.”提供开源工具或资料。",
+        "industry_direction": "其他数字产品与工具",
+        "target_users": [
+          "评估数字工具的产品负责人"
+        ],
+        "problem_solved": "现有资料不足以确认具体客户问题；项目方仅说明：See, listen, and speak while thinking and acting.",
+        "solution": "围绕“See, listen, and speak while thinking and acting.”提供开源工具或资料。",
+        "why_now": "该项目位列当日 Trending 第 6 名，当日新增 362 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "未发现可确认的特殊 AI 技术",
+        "technology_impact": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "资料有限，需核实真实用户、维护稳定性和具体效果。",
+        "ai_relevance": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "plain_language_explanation": "项目方把 MiniCPM-o 描述为“See, listen, and speak while thinking and acting.”。通俗地说，它希望解决的是：现有资料不足以确认具体客户问题；项目方仅说明：See, listen, and speak while thinking and acting. 它的办法是：围绕“See, listen, and speak while thinking and acting.”提供开源工具或资料。",
+        "scenario_examples": [
+          "例如产品团队先核对“See, listen, and speak while thinking and acting.”是否对应自己的实际需求，再小范围试用。"
+        ],
+        "practical_benefits": [
+          "对 MiniCPM-o 的潜在使用者而言，在项目方所述的“See, listen, and speak while thinking and acting.”场景中，可直接查看和试验项目方所述的“See, listen, and speak while thinking and acting.”；尚无证据证明具体业务收益"
+        ],
+        "industry_implications": "不应仅因进入 GitHub 热榜就解读为 AI 行业趋势。",
+        "who_should_care": "评估数字工具的产品负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 6 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/OpenBMB/MiniCPM-o",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "See, listen, and speak while thinking and acting.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/OpenBMB/MiniCPM-o",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "低",
+        "priority_score": 82,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/OpenBMB/MiniCPM-o",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "KeygraphHQ/shannon",
+        "one_line_summary": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "industry_direction": "AI 安全、权限与治理",
+        "target_users": [
+          "企业安全与合规负责人",
+          "准备部署智能体的组织"
+        ],
+        "problem_solved": "智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。",
+        "solution": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "why_now": "该项目位列当日 Trending 第 7 名，当日新增 444 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "智能体零信任治理",
+        "technology_impact": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "治理工具不能消除模型判断错误，组织仍需明确审批与责任人。",
+        "ai_relevance": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "plain_language_explanation": "项目方把 shannon 描述为“Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vect”。通俗地说，它希望解决的是：智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。 它的办法是：通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "scenario_examples": [
+          "例如智能体可以起草退款操作，但超过额度必须由员工批准。"
+        ],
+        "practical_benefits": [
+          "对 shannon 的潜在使用者而言，在项目方所述的“Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vect”场景中，降低智能体误操作的影响范围",
+          "让企业更容易审计谁在何时执行了什么"
+        ],
+        "industry_implications": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "who_should_care": "企业安全与合规负责人、准备部署智能体的组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 7 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/KeygraphHQ/shannon",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/KeygraphHQ/shannon",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 79,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/KeygraphHQ/shannon",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "soxoj/maigret",
+        "one_line_summary": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "industry_direction": "AI 安全、权限与治理",
+        "target_users": [
+          "企业安全与合规负责人",
+          "准备部署智能体的组织"
+        ],
+        "problem_solved": "智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。",
+        "solution": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "why_now": "该项目位列当日 Trending 第 8 名，当日新增 684 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "智能体零信任治理",
+        "technology_impact": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "治理工具不能消除模型判断错误，组织仍需明确审批与责任人。",
+        "ai_relevance": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "plain_language_explanation": "项目方把 maigret 描述为“🕵️‍♂️ Collect a dossier on a person by username from 30K websites”。通俗地说，它希望解决的是：智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。 它的办法是：通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "scenario_examples": [
+          "例如智能体可以起草退款操作，但超过额度必须由员工批准。"
+        ],
+        "practical_benefits": [
+          "对 maigret 的潜在使用者而言，在项目方所述的“🕵️‍♂️ Collect a dossier on a person by username from 30K websites”场景中，降低智能体误操作的影响范围",
+          "让企业更容易审计谁在何时执行了什么"
+        ],
+        "industry_implications": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "who_should_care": "企业安全与合规负责人、准备部署智能体的组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 8 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/soxoj/maigret",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/soxoj/maigret",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 76,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/soxoj/maigret",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "google/osv-scanner",
+        "one_line_summary": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "industry_direction": "AI 安全、权限与治理",
+        "target_users": [
+          "企业安全与合规负责人",
+          "准备部署智能体的组织"
+        ],
+        "problem_solved": "智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。",
+        "solution": "通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "why_now": "该项目位列当日 Trending 第 9 名，当日新增 144 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "智能体零信任治理",
+        "technology_impact": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "治理工具不能消除模型判断错误，组织仍需明确审批与责任人。",
+        "ai_relevance": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "plain_language_explanation": "项目方把 osv-scanner 描述为“Vulnerability scanner written in Go which uses the data provided by https://osv.dev”。通俗地说，它希望解决的是：智能体连接真实数据和系统后，可能越权、泄露信息或执行危险操作。 它的办法是：通过身份、权限、隔离和审计机制限制智能体可以做什么。",
+        "scenario_examples": [
+          "例如智能体可以起草退款操作，但超过额度必须由员工批准。"
+        ],
+        "practical_benefits": [
+          "对 osv-scanner 的潜在使用者而言，在项目方所述的“Vulnerability scanner written in Go which uses the data provided by https://osv.dev”场景中，降低智能体误操作的影响范围",
+          "让企业更容易审计谁在何时执行了什么"
+        ],
+        "industry_implications": "企业购买 AI 的前提正从能力演示转向可控和可追责。",
+        "who_should_care": "企业安全与合规负责人、准备部署智能体的组织",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 9 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/google/osv-scanner",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/google/osv-scanner",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 73,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/google/osv-scanner",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "LadybirdBrowser/ladybird",
+        "one_line_summary": "从独立引擎出发构建新的网页浏览器，而不是复用主流浏览器内核。",
+        "industry_direction": "独立浏览器与网络入口",
+        "target_users": [
+          "关注浏览器竞争的互联网产品团队",
+          "重视平台独立性的用户与机构"
+        ],
+        "problem_solved": "浏览器市场集中于少数技术体系，产品选择和网络标准实现容易受既有平台影响。",
+        "solution": "从独立引擎出发构建新的网页浏览器，而不是复用主流浏览器内核。",
+        "why_now": "该项目位列当日 Trending 第 10 名，当日新增 161 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "独立浏览器引擎",
+        "technology_impact": "它不是 AI 项目，但浏览器是 AI 助手访问网页和执行任务的重要入口层。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "网页兼容性、安全维护、扩展生态和长期资金需求都很高。",
+        "ai_relevance": "它不是 AI 项目，但浏览器是 AI 助手访问网页和执行任务的重要入口层。",
+        "plain_language_explanation": "项目方把 ladybird 描述为“Truly independent web browser”。通俗地说，它希望解决的是：浏览器市场集中于少数技术体系，产品选择和网络标准实现容易受既有平台影响。 它的办法是：从独立引擎出发构建新的网页浏览器，而不是复用主流浏览器内核。",
+        "scenario_examples": [
+          "例如机构评估是否存在不依赖现有主流内核的安全浏览与自动化入口。"
+        ],
+        "practical_benefits": [
+          "对 ladybird 的潜在使用者而言，在项目方所述的“Truly independent web browser”场景中，为浏览器和网页标准提供更多独立技术选择",
+          "降低整个市场完全依赖少数浏览器内核的集中风险"
+        ],
+        "industry_implications": "它不是 AI 项目，但浏览器是 AI 助手访问网页和执行任务的重要入口层。",
+        "who_should_care": "关注浏览器竞争的互联网产品团队、重视平台独立性的用户与机构",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 10 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/LadybirdBrowser/ladybird",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Truly independent web browser",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/LadybirdBrowser/ladybird",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 70,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/LadybirdBrowser/ladybird",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "unslothai/unsloth",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 11 名，当日新增 200 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 unsloth 描述为“Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and m”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 unsloth 的潜在使用者而言，在项目方所述的“Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and m”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 11 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/unslothai/unsloth",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/unslothai/unsloth",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 67,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/unslothai/unsloth",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "huggingface/speech-to-speech",
+        "one_line_summary": "使用开源模型构建可本地运行的语音智能体。",
+        "industry_direction": "实时语音智能体",
+        "target_users": [
+          "语音产品团队",
+          "客服与助理产品"
+        ],
+        "problem_solved": "自然语音交互常受延迟、云服务成本和隐私限制影响。",
+        "solution": "使用开源模型构建可本地运行的语音智能体。",
+        "why_now": "该项目位列当日 Trending 第 12 名，当日新增 195 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "本地端到端语音智能体",
+        "technology_impact": "语音 AI 可成为设备侧、可定制的交互入口。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "设备性能、噪声、语言覆盖和对话稳定性决定实际体验。",
+        "ai_relevance": "语音 AI 可成为设备侧、可定制的交互入口。",
+        "plain_language_explanation": "项目方把 speech-to-speech 描述为“Build voice agents with open-source models”。通俗地说，它希望解决的是：自然语音交互常受延迟、云服务成本和隐私限制影响。 它的办法是：使用开源模型构建可本地运行的语音智能体。",
+        "scenario_examples": [
+          "例如语音产品团队把该能力用于真实工作任务，并在小范围内验证。"
+        ],
+        "practical_benefits": [
+          "对 speech-to-speech 的潜在使用者而言，在项目方所述的“Build voice agents with open-source models”场景中，语音 AI 可成为设备侧、可定制的交互入口。",
+          "降低采用相关能力的操作门槛"
+        ],
+        "industry_implications": "语音 AI 可成为设备侧、可定制的交互入口。",
+        "who_should_care": "语音产品团队、客服与助理产品",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 12 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/huggingface/speech-to-speech",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Build voice agents with open-source models",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/huggingface/speech-to-speech",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 64,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/huggingface/speech-to-speech",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "hatchet-dev/hatchet",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 13 名，当日新增 309 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 hatchet 描述为“🪓 An orchestration engine for background tasks, AI agents, and durable workflows”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 hatchet 的潜在使用者而言，在项目方所述的“🪓 An orchestration engine for background tasks, AI agents, and durable workflows”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 13 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/hatchet-dev/hatchet",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/hatchet-dev/hatchet",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 61,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/hatchet-dev/hatchet",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "NVIDIA/SkillEvaluator",
+        "one_line_summary": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "industry_direction": "AI 编程智能体",
+        "target_users": [
+          "软件产品团队",
+          "管理 AI 开发效率的技术负责人"
+        ],
+        "problem_solved": "AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。",
+        "solution": "为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "why_now": "该项目位列当日 Trending 第 14 名，当日新增 177 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "可持续执行与技能化智能体",
+        "technology_impact": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "自我改进和长时间自动执行可能放大错误，仍需要权限限制和人工验收。",
+        "ai_relevance": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "plain_language_explanation": "项目方把 SkillEvaluator 描述为“Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness”。通俗地说，它希望解决的是：AI 能生成代码，但长任务中容易丢失目标、重复犯错或交付不可用结果。 它的办法是：为编程智能体提供可持续执行、专业技能或自我改进的工作机制。",
+        "scenario_examples": [
+          "例如把一项跨多文件的产品改动交给智能体持续完成，并在关键步骤由人确认。"
+        ],
+        "practical_benefits": [
+          "对 SkillEvaluator 的潜在使用者而言，在项目方所述的“Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness”场景中，减少工程师在重复修改与资料查找上的时间",
+          "让复杂开发任务更容易形成可审查的交付过程"
+        ],
+        "industry_implications": "AI 编程竞争正从单次生成速度转向长任务完成质量。",
+        "who_should_care": "软件产品团队、管理 AI 开发效率的技术负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 14 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/NVIDIA/SkillEvaluator",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/NVIDIA/SkillEvaluator",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 58,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/NVIDIA/SkillEvaluator",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      },
+      {
+        "full_name": "DavidHDev/react-bits",
+        "one_line_summary": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "industry_direction": "AI 智能体与数字劳动力",
+        "target_users": [
+          "希望自动化知识工作的企业团队",
+          "AI 产品与运营负责人"
+        ],
+        "problem_solved": "通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。",
+        "solution": "把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "why_now": "该项目位列当日 Trending 第 15 名，当日新增 397 Star；这只代表开发者关注信号。",
+        "noteworthy_technology": "多角色智能体协作",
+        "technology_impact": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "product_form": "开源项目或工具",
+        "commercialization_signal": "没有足够一手资料证明收入、客户采用或融资。",
+        "maturity": "需结合正式版本、用户案例和长期维护情况判断",
+        "risks": "角色描述不等于真实专业能力，多智能体还会增加成本、延迟和责任边界问题。",
+        "ai_relevance": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "plain_language_explanation": "项目方把 react-bits 描述为“The largest open-source library of animated, interactive, and customizable React & Next.js components for buil”。通俗地说，它希望解决的是：通用聊天助手只能给建议，难以分工并持续完成跨步骤工作。 它的办法是：把不同角色、工具、记忆和流程组合为能协作执行任务的智能体。",
+        "scenario_examples": [
+          "例如市场团队让研究、写作和审核智能体协作完成一次内容策划。"
+        ],
+        "practical_benefits": [
+          "对 react-bits 的潜在使用者而言，在项目方所述的“The largest open-source library of animated, interactive, and customizable React & Next.js components for buil”场景中，把多步骤工作拆成清晰分工",
+          "减少人员在不同工具之间传递资料和跟进状态的负担"
+        ],
+        "industry_implications": "AI 产品正在从对话入口转向可管理的工作执行系统。",
+        "who_should_care": "希望自动化知识工作的企业团队、AI 产品与运营负责人",
+        "validation_signals": [
+          "是否出现可核实的真实用户案例",
+          "是否连续多日或多周保持关注",
+          "是否发布清晰路线和稳定版本"
+        ],
+        "claim_checks": [
+          {
+            "claim": "项目位列当日 Trending 第 15 名",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/DavidHDev/react-bits",
+            "verification_status": "结构化数据核对"
+          },
+          {
+            "claim": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+            "claim_type": "已验证事实",
+            "source_kind": "github_metadata",
+            "source_excerpt": "",
+            "source_url": "https://github.com/DavidHDev/react-bits",
+            "verification_status": "GitHub 项目资料核对"
+          }
+        ],
+        "confidence": "中",
+        "priority_score": 55,
+        "evidence": [
+          {
+            "title": "GitHub 项目资料",
+            "url": "https://github.com/DavidHDev/react-bits",
+            "source_type": "project"
+          }
+        ],
+        "deep_researched": false
+      }
+    ]
+  },
+  "trend_7d": {
+    "window_days": 7,
+    "observed_days": 7,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 5,
+        "project_count": 3
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "实时语音智能体",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 软件开发方法与技能体系",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "独立浏览器与网络入口",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 5,
+        "project_count": 3
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 36,
+        "project_count": 16
+      },
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 21,
+        "project_count": 12
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 11,
+        "project_count": 4
+      },
+      {
+        "theme": "跨平台 AI 研究助手",
+        "appearances": 4,
+        "project_count": 2
+      },
+      {
+        "theme": "面向 AI 的网页数据入口",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 3,
+        "project_count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 36
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 36
+      },
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 21
+      },
+      {
+        "name": "软件产品团队",
+        "count": 11
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 11
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 5
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 5
+      },
+      {
+        "name": "市场与竞争研究人员",
+        "count": 4
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 92
+      }
+    ]
+  },
+  "trend_30d": {
+    "window_days": 30,
+    "observed_days": 28,
+    "status": "complete",
+    "emerging": [
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 5,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 上下文与可追责决策基础设施",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "轻量 AI 编程执行工具",
+        "appearances": 3,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 人脸合成与内容生成",
+        "appearances": 2,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 智能体工作系统",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "实时语音智能体",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "AI 金融研究助手",
+        "appearances": 1,
+        "project_count": 1
+      },
+      {
+        "theme": "个人网络隐私与连接工具",
+        "appearances": 1,
+        "project_count": 1
+      }
+    ],
+    "accelerating": [
+      {
+        "theme": "语音 AI 与自然交互",
+        "appearances": 10,
+        "project_count": 8
+      },
+      {
+        "theme": "AI 辅助代码质量检查",
+        "appearances": 5,
+        "project_count": 1
+      }
+    ],
+    "cooling": [
+      {
+        "theme": "企业知识检索与 RAG",
+        "appearances": 15,
+        "project_count": 7
+      },
+      {
+        "theme": "软件运行诊断工具",
+        "appearances": 11,
+        "project_count": 7
+      }
+    ],
+    "persistent": [
+      {
+        "theme": "其他数字产品与工具",
+        "appearances": 119,
+        "project_count": 65
+      },
+      {
+        "theme": "AI 智能体与数字劳动力",
+        "appearances": 117,
+        "project_count": 48
+      },
+      {
+        "theme": "AI 编程智能体",
+        "appearances": 55,
+        "project_count": 20
+      },
+      {
+        "theme": "AI 安全、权限与治理",
+        "appearances": 20,
+        "project_count": 11
+      }
+    ],
+    "top_users": [
+      {
+        "name": "评估数字工具的产品负责人",
+        "count": 119
+      },
+      {
+        "name": "希望自动化知识工作的企业团队",
+        "count": 117
+      },
+      {
+        "name": "AI 产品与运营负责人",
+        "count": 117
+      },
+      {
+        "name": "软件产品团队",
+        "count": 55
+      },
+      {
+        "name": "管理 AI 开发效率的技术负责人",
+        "count": 55
+      },
+      {
+        "name": "企业安全与合规负责人",
+        "count": 20
+      },
+      {
+        "name": "准备部署智能体的组织",
+        "count": 20
+      },
+      {
+        "name": "知识密集型企业",
+        "count": 15
+      }
+    ],
+    "top_product_forms": [
+      {
+        "name": "开源项目或工具",
+        "count": 395
+      }
+    ]
+  },
+  "day_over_day": {
+    "available": true,
+    "previous_date": "2027-01-01",
+    "new": [
+      "AlexsJones/llmfit",
+      "DavidHDev/react-bits",
+      "LadybirdBrowser/ladybird",
+      "NVIDIA/SkillEvaluator",
+      "google/osv-scanner",
+      "huggingface/speech-to-speech",
+      "t8y2/motty",
+      "unslothai/unsloth"
+    ],
+    "retained": [
+      "KeygraphHQ/shannon",
+      "OpenBMB/MiniCPM-o",
+      "firecrawl/firecrawl",
+      "hatchet-dev/hatchet",
+      "mattpocock/skills",
+      "physicsdolphin/nv-uefi-unlocker",
+      "soxoj/maigret"
+    ],
+    "exited": [
+      "0x0funky/agent-sprite-forge",
+      "bytedance/deer-flow",
+      "opendatalab/MinerU",
+      "shinyobjectz/raea"
+    ],
+    "risers": [
+      {
+        "full_name": "physicsdolphin/nv-uefi-unlocker",
+        "previous_rank": 10,
+        "rank": 1,
+        "change": 9
+      },
+      {
+        "full_name": "OpenBMB/MiniCPM-o",
+        "previous_rank": 11,
+        "rank": 6,
+        "change": 5
+      },
+      {
+        "full_name": "firecrawl/firecrawl",
+        "previous_rank": 6,
+        "rank": 3,
+        "change": 3
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "previous_rank": 2,
+        "rank": 2,
+        "change": 0
+      },
+      {
+        "full_name": "soxoj/maigret",
+        "previous_rank": 5,
+        "rank": 8,
+        "change": -3
+      },
+      {
+        "full_name": "KeygraphHQ/shannon",
+        "previous_rank": 3,
+        "rank": 7,
+        "change": -4
+      },
+      {
+        "full_name": "hatchet-dev/hatchet",
+        "previous_rank": 8,
+        "rank": 13,
+        "change": -5
+      }
+    ],
+    "attention_changes": [
+      {
+        "full_name": "soxoj/maigret",
+        "previous_stars_today": 152,
+        "stars_today": 684,
+        "change": 532
+      },
+      {
+        "full_name": "hatchet-dev/hatchet",
+        "previous_stars_today": 35,
+        "stars_today": 309,
+        "change": 274
+      },
+      {
+        "full_name": "KeygraphHQ/shannon",
+        "previous_stars_today": 207,
+        "stars_today": 444,
+        "change": 237
+      },
+      {
+        "full_name": "OpenBMB/MiniCPM-o",
+        "previous_stars_today": 213,
+        "stars_today": 362,
+        "change": 149
+      },
+      {
+        "full_name": "physicsdolphin/nv-uefi-unlocker",
+        "previous_stars_today": 1774,
+        "stars_today": 1564,
+        "change": -210
+      },
+      {
+        "full_name": "firecrawl/firecrawl",
+        "previous_stars_today": 1189,
+        "stars_today": 909,
+        "change": -280
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "previous_stars_today": 1489,
+        "stars_today": 1051,
+        "change": -438
+      }
+    ]
+  }
+}
